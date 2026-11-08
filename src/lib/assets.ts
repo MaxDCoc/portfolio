@@ -1,0 +1,51 @@
+/**
+ * Optimized images produced by `npm run assets` (scripts/optimize-assets.mjs).
+ * Files are named <name>-<width>.webp; each name becomes one responsive image.
+ */
+const urls = import.meta.glob('../assets/shots/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<
+  string,
+  string
+>
+
+/** Intrinsic size of each source, used to reserve space and avoid layout shift. */
+const SIZE: Record<string, [number, number]> = {
+  fabiana: [1440, 900],
+  'climax-desktop': [1440, 900],
+  'climax-mobile': [430, 900],
+  'lockit-home': [430, 900],
+  'lockit-packages': [430, 900],
+  'lockit-code': [430, 900],
+  'lockit-login': [430, 900],
+  voltcare: [1530, 856],
+  portrait: [1, 1],
+  'locker-card': [1, 1],
+  'poster-landscape-dark': [1600, 1000],
+  'poster-landscape-light': [1600, 1000],
+  'poster-portrait-dark': [800, 1674],
+  'poster-portrait-light': [800, 1674],
+}
+
+export interface Img {
+  src: string
+  srcSet: string
+  width: number
+  height: number
+}
+
+export function shot(name: string): Img | undefined {
+  const re = new RegExp(`/${name}-(\\d+)\\.webp$`)
+  const found: { w: number; url: string }[] = []
+  for (const [path, url] of Object.entries(urls)) {
+    const m = re.exec(path)
+    if (m) found.push({ w: Number(m[1]), url })
+  }
+  if (!found.length) return undefined
+  found.sort((a, b) => a.w - b.w)
+  const [width, height] = SIZE[name] ?? [4, 3]
+  return {
+    src: found[found.length - 1].url,
+    srcSet: found.map((f) => `${f.url} ${f.w}w`).join(', '),
+    width,
+    height,
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Maximiliano Cocito | Full stack and embedded engineer</title>
+    <meta
+      name="description"
+      content="Full stack and embedded engineer from Argentina. NestJS, React Native, ESP32 and data pipelines. 2nd place, Huawei ICT Competition global final."
+    />
+    <meta name="author" content="Maximiliano Cocito" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0D11" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--SITE_HEAD-->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Maximiliano Cocito" />
+    <meta property="og:title" content="Maximiliano Cocito | Full stack and embedded engineer" />
+    <meta
+      property="og:description"
+      content="Full stack and embedded engineer from Argentina. NestJS, React Native, ESP32 and data pipelines. 2nd place, Huawei ICT Competition global final."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Maximiliano Cocito | Full stack and embedded engineer" />
+    <meta
+      name="twitter:description"
+      content="Full stack and embedded engineer from Argentina. NestJS, React Native, ESP32 and data pipelines."
+    />
+    <script>
+      /* Apply theme and language before first paint so there is no flash. */
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+          var p = location.pathname;
+          if (p === '/es' || p.indexOf('/es/') === 0) document.documentElement.lang = 'es';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Maximiliano Cocito",
+        "jobTitle": "Full stack and embedded systems engineer",
+        "description": "Full stack and embedded engineer. Builds the database, the API, the app and the firmware of the device it controls.",
+        "email": "mailto:maxcocito@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Resistencia",
+          "addressRegion": "Chaco",
+          "addressCountry": "AR"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Tecnológica Nacional, Facultad Regional Resistencia"
+        },
+        "award": [
+          "2nd place, Huawei ICT Competition Global Final 2024-2025",
+          "1st place, Huawei ICT Competition 2024-2025, Argentina and Latin America, Computing track",
+          "2nd place, Latin American Innovation Rally 2023"
+        ],
+        "knowsLanguage": ["es", "en"],
+        "knowsAbout": ["TypeScript", "NestJS", "React Native", "Python", "FastAPI", "ESP32", "MQTT", "PostgreSQL", "Docker"],
+        "sameAs": ["https://github.com/MaxDCoc", "https://www.linkedin.com/in/maximiliano-cocito"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6">
+        <h1>Maximiliano Cocito</h1>
+        <p>Full stack and embedded engineer. I build the whole system: the database, the API, the app and the firmware of the device it controls.</p>
+        <p>This site needs JavaScript. You can still reach me:</p>
+        <ul>
+          <li><a href="mailto:maxcocito@gmail.com">maxcocito@gmail.com</a></li>
+          <li><a href="https://github.com/MaxDCoc">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/maximiliano-cocito">LinkedIn</a></li>
+          <li><a href="/cv/Maximiliano_Cocito_CV_EN.pdf">CV (English)</a></li>
+        </ul>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

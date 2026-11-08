@@ -1,0 +1,164 @@
+@layer components {
+  .contact__title {
+    max-width: 12ch;
+    font-size: clamp(3rem, 1.4rem + 7.2vw, 8.5rem);
+  }
+  .contact .lead {
+    margin-top: 1.5rem;
+  }
+
+  /* The locker: a dark compartment with the email inside and an orange door on a left hinge. */
+  .locker {
+    position: relative;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    min-height: clamp(12rem, 22vw, 17rem);
+    border-radius: var(--r-card);
+    perspective: 1800px;
+  }
+  .locker__cavity {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    border-radius: var(--r-card);
+    background: var(--bg-sunk);
+    border: 1px solid var(--line-strong);
+    box-shadow: inset 0 1.4rem 2.6rem -1.2rem rgb(var(--shadow-tint) / 0.5);
+  }
+  .locker__email {
+    font-size: clamp(1.5rem, 0.6rem + 3.6vw, 3.6rem);
+    font-weight: 760;
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--line-strong);
+    overflow-wrap: anywhere;
+    transition: text-decoration-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+  .locker__email:hover {
+    color: var(--accent-text);
+    text-decoration-color: var(--accent);
+  }
+
+  .locker__door {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-card);
+    background: var(--accent);
+    color: var(--on-accent);
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    transition: transform 1.5s var(--ease-out);
+    box-shadow: 0 1.2rem 2.4rem -1rem rgb(var(--shadow-tint) / 0.45);
+    pointer-events: none;
+  }
+  .locker[data-open='true'] .locker__door {
+    transform: rotateY(-118deg);
+  }
+  .locker__lcd {
+    position: absolute;
+    top: 1.4rem;
+    left: 1.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--r-field);
+    background: #3a74c4;
+    color: #f6f9ff;
+    font-size: 1.4rem;
+    line-height: 1;
+    backface-visibility: hidden;
+  }
+  .locker__handle {
+    position: absolute;
+    top: 50%;
+    right: 1.6rem;
+    width: 0.6rem;
+    height: 5.2rem;
+    translate: 0 -50%;
+    border-radius: 99px;
+    background: var(--on-accent);
+    opacity: 0.85;
+    backface-visibility: hidden;
+  }
+
+  .contact__cols {
+    display: grid;
+    gap: 2.5rem 3rem;
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+    grid-template-columns: 1fr;
+  }
+  .contact__label {
+    margin-bottom: 1rem;
+    font-size: var(--step--1);
+    font-weight: 640;
+    color: var(--ink-2);
+  }
+  .contact__links {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .contact__clock {
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1;
+  }
+  .contact__gmt {
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .contact__repos {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .contact__repos li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact__repos a {
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .contact__repos a:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+  .contact__repos time {
+    flex: none;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .footer {
+    padding-block: 2rem 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    font-size: var(--step--1);
+  }
+  .footer .link-arrow {
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 900px) {
+    .contact__cols {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+}

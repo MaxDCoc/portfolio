@@ -1,0 +1,352 @@
+@layer components {
+  /*
+   * Covers are drawn with container units (cqw) so every composition scales with the
+   * space it is given, in the stack cards, in the peek preview and on the case page.
+   */
+  .cover {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    overflow: hidden;
+    color: inherit;
+  }
+
+  .phone {
+    position: absolute;
+    margin: 0;
+    width: 24cqw;
+    aspect-ratio: 430 / 900;
+    border-radius: 3.4cqw;
+    border: 0.6cqw solid #0a0910;
+    background: #0a0910;
+    overflow: hidden;
+    box-shadow: 0 2.4cqw 5cqw -1.2cqw rgb(0 0 0 / 0.55);
+  }
+  .phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .browser {
+    position: absolute;
+    margin: 0;
+    left: 6cqw;
+    right: 6cqw;
+    top: 50%;
+    translate: 0 -50%;
+    aspect-ratio: 16 / 10;
+    border-radius: 1.6cqw;
+    border: 0.35cqw solid rgb(255 255 255 / 0.14);
+    overflow: hidden;
+    background: #0b0c10;
+    box-shadow: 0 3cqw 6cqw -2cqw rgb(0 0 0 / 0.6);
+  }
+  .browser img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  /* LockIT! */
+  .cover--lockit {
+    background: radial-gradient(70% 70% at 62% 52%, rgb(255 255 255 / 0.1), transparent 70%);
+  }
+  .cover__locker {
+    position: absolute;
+    right: -2cqw;
+    bottom: -3cqh;
+    width: min(78cqw, 108cqh);
+    height: auto;
+    filter: drop-shadow(0 3cqw 4cqw rgb(0 0 0 / 0.35));
+  }
+  .cover__phone--a {
+    left: 5cqw;
+    top: 9cqh;
+    rotate: -6deg;
+  }
+  .cover__phone--b {
+    left: 25cqw;
+    top: 30cqh;
+    rotate: 4deg;
+    z-index: 1;
+  }
+
+  /* CrowdWisdom */
+  .cover--cw {
+    padding: 7cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1cqw;
+  }
+  .cw__big {
+    font-size: 23cqw;
+    line-height: 0.9;
+    color: var(--accent);
+  }
+  .cw__big s {
+    text-decoration-thickness: 1.1cqw;
+    text-decoration-color: rgb(255 255 255 / 0.85);
+  }
+  .cw__note {
+    font-size: 3.4cqw;
+    opacity: 0.7;
+    margin-bottom: 4cqw;
+  }
+  .cw__facts {
+    display: grid;
+    gap: 3cqw;
+  }
+  .cw__facts div {
+    display: flex;
+    align-items: baseline;
+    gap: 3cqw;
+    padding-top: 2.6cqw;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .cw__facts dt {
+    font-size: 6.4cqw;
+    line-height: 1;
+    min-width: 28cqw;
+  }
+  .cw__facts dd {
+    margin: 0;
+    font-size: 3.2cqw;
+    line-height: 1.25;
+    opacity: 0.72;
+  }
+
+  /* Climax */
+  .cover--climax {
+    background: radial-gradient(60% 70% at 40% 45%, rgb(40 150 220 / 0.22), transparent 70%);
+  }
+  .cover--climax .browser {
+    left: 4cqw;
+    right: 26cqw;
+  }
+  .cover__phone--c {
+    right: 5cqw;
+    bottom: 8cqh;
+    width: 21cqw;
+    rotate: 3deg;
+  }
+
+  /* ChePrecio */
+  .cover--cp {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 6cqw;
+    padding: 8cqw;
+  }
+  .cp__frame {
+    position: relative;
+    width: 62cqw;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+  }
+  .cp__word {
+    font-size: 10cqw;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.02em;
+  }
+  .cp__corner {
+    position: absolute;
+    width: 9cqw;
+    height: 9cqw;
+    border: 0.9cqw solid var(--accent);
+  }
+  .cp__corner--tl {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 2cqw;
+  }
+  .cp__corner--tr {
+    top: 0;
+    right: 0;
+    border-left: 0;
+    border-bottom: 0;
+    border-top-right-radius: 2cqw;
+  }
+  .cp__corner--bl {
+    bottom: 0;
+    left: 0;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-left-radius: 2cqw;
+  }
+  .cp__corner--br {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 2cqw;
+  }
+  .cp__verdicts {
+    display: flex;
+    gap: 2cqw;
+  }
+  .cp__verdicts li {
+    padding: 1.8cqw 4cqw;
+    border-radius: 99cqw;
+    border: 1px solid currentColor;
+    font-size: 3.4cqw;
+    font-weight: 600;
+    opacity: 0.74;
+  }
+  .cp__verdicts li[data-on='true'] {
+    background: var(--accent);
+    color: #0e1014;
+    border-color: var(--accent);
+    opacity: 1;
+  }
+
+  /* Screenshot-only covers */
+  .cover--shot {
+    background: radial-gradient(70% 70% at 50% 50%, rgb(255 255 255 / 0.05), transparent 70%);
+  }
+
+  /* Bienal: QR-like grid */
+  .cover--bienal {
+    display: grid;
+    place-items: center;
+  }
+  .cover--bienal svg {
+    width: 58cqmin;
+    height: 58cqmin;
+    fill: currentColor;
+  }
+
+  /* Diagrams: auctions, GIS, C4.5 */
+  .cover--diagram {
+    display: grid;
+    place-items: center;
+    padding: 5cqw;
+  }
+  .cover--diagram svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .dg-line path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    opacity: 0.45;
+  }
+  .dg-box rect {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    opacity: 0.9;
+  }
+  .dg-box .dg-accent {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .dg-box .dg-yes {
+    fill: color-mix(in oklab, var(--accent) 30%, transparent);
+    stroke: var(--accent);
+  }
+  .dg-box .dg-no {
+    stroke-dasharray: 3 3;
+    opacity: 0.55;
+  }
+  .dg-text text {
+    fill: currentColor;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+  .dg-text .dg-accent-text,
+  .dg-box .dg-accent ~ .dg-text {
+    fill: #0e1014;
+  }
+  .dg-small,
+  .dg-text.dg-small text {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+
+  .gis-layer polygon {
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: rgb(255 255 255 / 0.06);
+  }
+  .gis-layer--1 polygon {
+    fill: color-mix(in oklab, var(--accent) 22%, transparent);
+    stroke: var(--accent);
+  }
+  .gis-layer--2 polygon {
+    fill: rgb(255 255 255 / 0.12);
+  }
+
+  /* SUSI: the path from practice to dashboard */
+  .cover--susi {
+    display: grid;
+    align-content: center;
+    padding: 8cqw;
+  }
+  .cover--susi ol {
+    display: grid;
+    gap: 2.4cqw;
+    counter-reset: step;
+  }
+  .cover--susi li {
+    position: relative;
+    padding-left: 9cqw;
+    font-size: 6.2cqw;
+    font-weight: 740;
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .cover--susi li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 5cqw;
+    height: 0.9cqw;
+    translate: 0 -50%;
+    background: var(--accent);
+    border-radius: 99px;
+  }
+  .cover--susi li:nth-child(n + 2)::after {
+    content: '';
+    position: absolute;
+    left: 2.2cqw;
+    bottom: 100%;
+    width: 0.5cqw;
+    height: 2.6cqw;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  /* Taller */
+  .cover--taller {
+    display: grid;
+    align-content: center;
+    padding: 8cqw;
+  }
+  .taller__big {
+    font-size: 34cqw;
+    line-height: 0.85;
+    color: var(--accent);
+  }
+  .cover--taller ul {
+    margin-top: 4cqw;
+    display: grid;
+    gap: 0.8cqw;
+    font-size: 4.4cqw;
+    font-weight: 620;
+  }
+}

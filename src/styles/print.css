@@ -1,0 +1,111 @@
+/*
+ * Print: the portfolio as a clean document a recruiter can print or save as PDF.
+ * Screen-only chrome disappears, everything that waits for scroll or motion shows as it ends up,
+ * and every link says where it goes.
+ */
+@layer utilities {
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --bg-elev: #fff;
+      --ink: #111;
+      --ink-2: #444;
+      --line: #ccc;
+      --line-strong: #999;
+      --accent-text: #9a4a00;
+    }
+    html,
+    body {
+      background: #fff !important;
+      color: #111 !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Screen-only chrome: navigation, overlays, the 3D stage and calls to action. */
+    .skip-link,
+    .nav,
+    .nav__sentinel,
+    .menu,
+    .curtain,
+    .toast,
+    .palette,
+    .peek,
+    .stage__pin,
+    .stage__doors,
+    .stage__hint,
+    .hero__cta,
+    .lockit__actions,
+    .story__end,
+    .filters {
+      display: none !important;
+    }
+
+    /* Content that scroll or motion would reveal is printed in its final state. */
+    [data-reveal],
+    [style*='visibility'] {
+      visibility: visible !important;
+    }
+    [style*='opacity'] {
+      opacity: 1 !important;
+    }
+    [style*='transform'] {
+      transform: none !important;
+    }
+    .step__card > * {
+      opacity: 1 !important;
+    }
+
+    /* The pinned chapter becomes ordinary flowing text. */
+    .stage__flow {
+      margin-top: 0 !important;
+    }
+    .hero,
+    .lockit__intro,
+    .step {
+      min-height: 0 !important;
+    }
+    .hero {
+      padding-top: 0 !important;
+    }
+    .lockit__intro {
+      padding: 0.8cm 0 0 !important;
+    }
+    .step {
+      padding: 0.3cm 0 !important;
+      break-inside: avoid;
+    }
+    .lockit__card,
+    .step__card {
+      max-width: none !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: none !important;
+      backdrop-filter: none !important;
+    }
+    .lockit__facts {
+      display: grid !important;
+    }
+    .section {
+      padding-block: 0.8cm !important;
+    }
+
+    /* Links say where they go. */
+    a[href^='http']::after,
+    a[href^='mailto:']::after {
+      content: ' (' attr(href) ')';
+      font-size: 0.85em;
+      color: #444;
+      word-break: break-all;
+    }
+    img {
+      max-width: 100% !important;
+      break-inside: avoid;
+    }
+  }
+}

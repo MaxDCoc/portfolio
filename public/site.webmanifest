@@ -1,0 +1,10 @@
+{
+  "name": "Maximiliano Cocito",
+  "short_name": "M. Cocito",
+  "description": "Full stack and embedded engineer. Portfolio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0D11",
+  "theme_color": "#FF8719",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

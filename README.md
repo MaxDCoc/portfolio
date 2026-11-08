@@ -1,0 +1,54 @@
+# Maximiliano Cocito, portfolio
+
+Full stack and embedded engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
+The home page opens with the person (hero, then About), then the final degree project (LockIT!, with the live 3D locker), then the rest of the work.
+
+Design decisions: see [DESIGN.md](DESIGN.md).
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm run build      # type-check + production build into dist/
+npm run preview    # serve dist/ at http://127.0.0.1:4173
+npm test           # unit tests: copy rules, ES/EN parity, routes, formatting
+npm run e2e        # browser journeys + axe accessibility scan (needs a server running; uses Microsoft Edge)
+npm run assets     # raw captures in assets-src/ -> optimized WebP in src/assets/shots/
+npm run posters    # re-captures the live 3D scene as posters (needs `npm run dev` running)
+npm run og         # rebuilds public/og.jpg, the social share image
+```
+
+Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that ships with Windows through
+`playwright-core`, so no browser is downloaded.
+
+## Checks that run clean today
+
+- `tsc --noEmit` with `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
+- 20 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
+  every LCD line fits 16 columns and the 5x7 font, the final project stays out of the work lists, and the phone
+  number is never published.
+- 31 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
+  final project gets close, theme and language switching, the command palette, 404, reduced motion, no horizontal
+  scroll on a phone, and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on a case page.
+- Lighthouse on the production build: accessibility 100, best practices 100, SEO 100.
+
+## Deploy (Vercel)
+
+1. Import the repository in Vercel. Framework preset: Vite. No extra config is needed (`vercel.json` handles SPA rewrites, security headers and asset caching).
+2. Set `VITE_SITE_URL` to the final domain, for example `https://example.com`, with no trailing slash. This turns on canonical and hreflang tags, absolute Open Graph URLs and `sitemap.xml`.
+
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `src/content/` | Every visible string (EN and ES), projects and toolbox. Edit here to change copy. |
+| `src/three/` | The locker scene: GLB loading, door pivots, LCD texture, scroll-driven camera. |
+| `src/components/` | Sections of the page. Each has its own stylesheet next to it. |
+| `src/styles/` | Design tokens, base styles and shared layout. |
+| `public/models/lockit.glb` | The locker, exported from Blender and optimized. |
+| `scripts/optimize-assets.mjs` | Turns raw captures from `assets-src/` into optimized images. |
+
+## Re-exporting the 3D model
+
+The model is exported from the original Blender file with Blender running headless. See the comments at the top of `scripts/export-locker.py` for the exact command.

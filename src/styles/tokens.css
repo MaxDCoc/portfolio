@@ -1,0 +1,81 @@
+/*
+ * Design tokens. One accent (the locker orange), two themes, one radius system.
+ * Cascade layers keep specificity predictable: later layers always win.
+ */
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    /* Type: Bricolage Grotesque for everything, Doto (dot matrix) for numerals and the LCD. */
+    --font-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system,
+      'Segoe UI', sans-serif;
+    --font-dot: 'Doto Variable', 'Doto', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+    --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+    --step-1: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+    --step-2: clamp(1.4375rem, 1.25rem + 0.9vw, 1.9375rem);
+    --step-3: clamp(1.875rem, 1.5rem + 1.8vw, 2.875rem);
+    --step-4: clamp(2.5rem, 1.7rem + 3.6vw, 5rem);
+    --step-5: clamp(3.25rem, 1.6rem + 7vw, 9rem);
+
+    /* Space and layout */
+    --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
+    --wrap: 1480px;
+    --section-y: clamp(5.5rem, 3rem + 9vw, 12rem);
+    --nav-h: 64px;
+
+    /* Shape: pills for interactive things, 20px for cards and plates, 10px for fields. */
+    --r-card: 20px;
+    --r-field: 10px;
+    --r-pill: 999px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-1: 0.18s;
+    --dur-2: 0.35s;
+    --dur-3: 0.7s;
+
+    /* The one accent. */
+    --accent: #ff8719;
+    --accent-press: #e67300;
+    --on-accent: #0e1014;
+
+    /* Stacking scale. Documented here so nobody spams z-index. */
+    --z-stage: 0;
+    --z-flow: 2;
+    --z-nav: 40;
+    --z-overlay: 60;
+    --z-curtain: 80;
+    --z-grain: 90;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --bg: #e9ebee;
+    --bg-elev: #f4f5f7;
+    --bg-sunk: #dcdfe4;
+    --ink: #0e1014;
+    --ink-2: #4a505b;
+    --line: rgb(14 16 20 / 0.14);
+    --line-strong: rgb(14 16 20 / 0.34);
+    --accent-text: #b04a00;
+    --shadow-tint: 30 24 60;
+    --grain: 0.06;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0c0d11;
+    --bg-elev: #14161b;
+    --bg-sunk: #08090c;
+    --ink: #edeef1;
+    --ink-2: #a3a9b5;
+    --line: rgb(237 238 241 / 0.14);
+    --line-strong: rgb(237 238 241 / 0.36);
+    --accent-text: #ff9b45;
+    --shadow-tint: 0 0 0;
+    --grain: 0.09;
+  }
+}

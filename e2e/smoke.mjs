@@ -1,0 +1,221 @@
+/**
+ * Browser smoke test. Drives the real site in Microsoft Edge through playwright-core.
+ *
+ *   npm run build && npm run preview      # terminal 1
+ *   npm run e2e                           # terminal 2   (BASE_URL overrides the address)
+ *
+ * It checks the journeys that matter to a visitor, scans every main route with axe
+ * (WCAG 2.1 A and AA) and saves screenshots to e2e/out/ for a visual review.
+ */
+import { chromium } from 'playwright-core'
+import { mkdir } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const BASE = (process.env.BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
+await mkdir('e2e/out', { recursive: true })
+
+let failures = 0
+const check = (name, ok, detail = '') => {
+  if (!ok) failures++
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '   ' + detail : ''}`)
+}
+
+const browser = await chromium.launch({
+  channel: 'msedge',
+  headless: true,
+  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+})
+
+async function open(path, { theme = 'dark', width = 1440, height = 900, locale = 'en-US', reducedMotion = 'no-preference' } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, locale, reducedMotion })
+  await context.addInitScript(
+    ([t, l]) => {
+      try {
+        localStorage.setItem('theme', t)
+        if (!localStorage.getItem('lang')) localStorage.setItem('lang', l)
+      } catch {
+        /* ignore */
+      }
+    },
+    [theme, path.startsWith('/es') ? 'es' : 'en'],
+  )
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  await page.goto(BASE + path, { waitUntil: 'networkidle' })
+  return { page, context, errors }
+}
+
+const scrollTop = (page, selector) =>
+  page.evaluate((s) => document.querySelector(s)?.getBoundingClientRect().top ?? 9999, selector)
+
+// ---------------------------------------------------------------- home
+{
+  const { page, context, errors } = await open('/')
+  check('home: title', (await page.title()).includes('Maximiliano Cocito'))
+  check('home: h1', (await page.locator('h1').first().innerText()).replace(/\s+/g, ' ').trim() === 'Maximiliano Cocito')
+
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: 'e2e/out/home-dark-hero.png' })
+
+  // The final project chapter loads three.js only when it gets close.
+  await page.evaluate(() => document.getElementById('lockit')?.scrollIntoView())
+  await page.waitForSelector('.stage[data-status="ready"]', { timeout: 45000 }).then(
+    () => check('lockit: 3D scene ready', true),
+    async () => check('lockit: 3D scene ready', false, 'status=' + (await page.evaluate(() => document.querySelector('.stage')?.dataset.status))),
+  )
+  await page.waitForTimeout(2500)
+  await page.screenshot({ path: 'e2e/out/home-dark-lockit.png' })
+
+  // nav links scroll to sections
+  for (const [name, id] of [['About', 'about'], ['Final project', 'lockit'], ['Work', 'work'], ['Track record', 'record'], ['Contact', 'contact']]) {
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name }).click()
+    await page.waitForTimeout(2200)
+    const top = await scrollTop(page, `#${id}`)
+    check(`nav: ${name} scrolls to #${id}`, top > -120 && top < 220, `top=${Math.round(top)}`)
+  }
+
+  // theme toggle
+  const before = await page.evaluate(() => document.documentElement.dataset.theme)
+  await page.getByRole('button', { name: /Switch to (light|dark) theme/ }).click()
+  await page.waitForTimeout(1200)
+  const after = await page.evaluate(() => document.documentElement.dataset.theme)
+  check('theme: toggles', before !== after, `${before} -> ${after}`)
+
+  // doors can be opened without a mouse (dev server exposes the scene)
+  await page.evaluate(() => {
+    const el = document.getElementById('lockit')
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
+  })
+  await page.waitForTimeout(800)
+  const hasHook = await page.evaluate(() => !!window.__locker)
+  if (hasHook) {
+    await page.getByRole('button', { name: /Open or close the bottom door/ }).evaluate((el) => el.click())
+    await page.waitForTimeout(1600)
+    const open = await page.evaluate(() => window.__locker.doors.get('large').amount)
+    check('locker: keyboard button opens the bottom door', open > 0.5, `amount=${open.toFixed(2)}`)
+  } else {
+    console.log('SKIP  locker door check (production build has no debug hook)')
+  }
+
+  check('home: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+  await context.close()
+}
+
+// ---------------------------------------------------------------- command palette and routes
+{
+  const { page, context, errors } = await open('/')
+  await page.waitForTimeout(1500)
+  await page.keyboard.press('Control+K')
+  await page.getByRole('combobox').waitFor({ timeout: 5000 })
+  await page.screenshot({ path: 'e2e/out/palette.png' })
+  await page.getByRole('combobox').fill('lockit')
+  await page.keyboard.press('Enter')
+  await page.waitForURL('**/work/lockit', { timeout: 8000 }).then(
+    () => check('palette: search + enter opens the LockIT! case', true),
+    () => check('palette: search + enter opens the LockIT! case', false),
+  )
+  await page.waitForTimeout(1800)
+  check('case: h1 is the project title', (await page.locator('h1').first().innerText()).includes('LockIT!'))
+  await page.screenshot({ path: 'e2e/out/case-lockit.png' })
+
+  await page.getByRole('link', { name: 'All projects' }).click()
+  await page.waitForURL(`${BASE}/#work`, { timeout: 8000 }).catch(() => undefined)
+  await page.waitForTimeout(2200)
+  check('case: back link returns to the work section', new URL(page.url()).pathname === '/')
+
+  await page.goto(BASE + '/work/does-not-exist', { waitUntil: 'networkidle' })
+  check('404: shows a not found page', (await page.locator('h1').first().innerText()).toLowerCase().includes('not found'))
+  check('routes: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+  await context.close()
+}
+
+// ---------------------------------------------------------------- Spanish
+{
+  const { page, context, errors } = await open('/es/', { locale: 'es-AR' })
+  await page.waitForTimeout(1500)
+  check('es: html lang', (await page.evaluate(() => document.documentElement.lang)) === 'es')
+  check('es: hero copy is Spanish', (await page.locator('.hero__lead').innerText()).startsWith('Construyo'))
+  await page.screenshot({ path: 'e2e/out/home-es.png' })
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.waitForURL(`${BASE}/`, { timeout: 8000 }).then(
+    () => check('es: language switch returns to /', true),
+    () => check('es: language switch returns to /', false, page.url()),
+  )
+  check('es: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+  await context.close()
+}
+
+// ---------------------------------------------------------------- reduced motion
+{
+  const { page, context, errors } = await open('/', { reducedMotion: 'reduce' })
+  await page.waitForTimeout(2000)
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => getComputedStyle(e).visibility === 'hidden').length)
+  check('reduced motion: every headline is visible', hidden === 0, `hidden=${hidden}`)
+  const smooth = await page.evaluate(() => document.documentElement.classList.contains('lenis'))
+  check('reduced motion: smooth scrolling is off', !smooth)
+  await page.screenshot({ path: 'e2e/out/home-reduced-motion.png' })
+  check('reduced motion: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+  await context.close()
+}
+
+// ---------------------------------------------------------------- print (saves e2e/out/print.pdf for a visual review)
+{
+  const { page, context, errors } = await open('/', { theme: 'light' })
+  await page.waitForTimeout(1500)
+  await page.emulateMedia({ media: 'print' })
+  const state = await page.evaluate(() => ({
+    nav: getComputedStyle(document.querySelector('.nav')).display,
+    pin: getComputedStyle(document.querySelector('.stage__pin')).display,
+    steps: [...document.querySelectorAll('.step__title')].filter((e) => e.getBoundingClientRect().height > 0).length,
+  }))
+  check('print: navigation and the 3D stage are hidden', state.nav === 'none' && state.pin === 'none', JSON.stringify(state))
+  check('print: all six story steps are printed', state.steps === 6, `steps=${state.steps}`)
+  await page.pdf({ path: 'e2e/out/print.pdf', format: 'A4', printBackground: true })
+  check('print: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+  await context.close()
+}
+
+// ---------------------------------------------------------------- no horizontal overflow on a phone
+for (const path of ['/', '/es/', '/work/lockit', '/work/crowdwisdom', '/work/c45']) {
+  const { page, context } = await open(path, { width: 390, height: 844 })
+  await page.waitForTimeout(1200)
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  check(`mobile: no horizontal scroll on ${path}`, overflow <= 1, `overflow=${overflow}`)
+  if (path === '/') await page.screenshot({ path: 'e2e/out/mobile-home.png' })
+  await context.close()
+}
+
+// ---------------------------------------------------------------- accessibility (axe)
+const axeSource = require.resolve('axe-core/axe.min.js')
+for (const [label, path, theme] of [
+  ['home dark', '/', 'dark'],
+  ['home light', '/', 'light'],
+  ['home es', '/es/', 'dark'],
+  ['case', '/work/crowdwisdom', 'dark'],
+]) {
+  const { page, context } = await open(path, { theme })
+  await page.waitForTimeout(2500)
+  await page.addScriptTag({ path: axeSource })
+  const result = await page.evaluate(() =>
+    window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }),
+  )
+  const serious = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+  check(
+    `a11y: ${label} has no serious or critical violations`,
+    serious.length === 0,
+    serious.map((v) => `${v.id}(${v.nodes.length})`).join(', '),
+  )
+  for (const v of result.violations.filter((x) => !serious.includes(x))) {
+    console.log(`      note  ${label}: ${v.id} [${v.impact}] x${v.nodes.length}`)
+  }
+  await context.close()
+}
+
+await browser.close()
+console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`)
+process.exit(failures === 0 ? 0 : 1)

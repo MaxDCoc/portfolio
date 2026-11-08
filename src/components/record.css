@@ -1,0 +1,129 @@
+@layer components {
+  .bento {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'global global latam rally'
+      'global global papers papers'
+      'research research cert cert';
+  }
+
+  .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 15rem;
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+    border-radius: var(--r-card);
+    overflow: clip;
+  }
+  .cell__num {
+    font-size: clamp(3.2rem, 6.4vw, 6.5rem);
+    line-height: 0.9;
+  }
+  .cell__num--xl {
+    font-size: clamp(6rem, 16vw, 15rem);
+    margin-bottom: 1.25rem;
+  }
+  /* Values with a unit word ("2 papers", "2 years") need a smaller numeral so they stay on one line. */
+  .cell--papers .cell__num,
+  .cell--research .cell__num,
+  .cell--cert .cell__num {
+    font-size: clamp(2.6rem, 4.6vw, 4.8rem);
+    white-space: nowrap;
+  }
+  .cell__title {
+    font-size: var(--step-1);
+    font-weight: 700;
+    font-variation-settings: 'wdth' 92;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .cell__body {
+    margin-top: 0.5rem;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    opacity: 0.78;
+    max-width: 44ch;
+  }
+
+  .cell--global {
+    grid-area: global;
+    min-height: 31rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .cell--latam {
+    grid-area: latam;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cell--rally {
+    grid-area: rally;
+    border: 1px solid var(--line-strong);
+  }
+  .cell--papers {
+    grid-area: papers;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+  }
+  .cell--research {
+    grid-area: research;
+    background-color: var(--bg-sunk);
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1.3px);
+    background-size: 15px 15px;
+  }
+  .cell--cert {
+    grid-area: cert;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 34%, var(--bg-elev)), var(--bg-elev) 72%);
+  }
+
+  .cell__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .cell__list {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+  .cell__list li::before {
+    content: '“';
+  }
+  .cell__list li::after {
+    content: '”';
+  }
+
+  @media (max-width: 1023px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        'global global'
+        'latam rally'
+        'papers papers'
+        'research cert';
+    }
+    .cell--global {
+      min-height: 22rem;
+    }
+  }
+  @media (max-width: 599px) {
+    .bento {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'global' 'latam' 'rally' 'papers' 'research' 'cert';
+    }
+    .cell__row {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+}
