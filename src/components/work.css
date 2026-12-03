@@ -1,4 +1,8 @@
 @layer components {
+  /* The page background, kept under its own name because each card redefines --bg as its plate. */
+  .work {
+    --page-bg: var(--bg);
+  }
   .work__head {
     display: grid;
     gap: 1.5rem;
@@ -31,6 +35,16 @@
   }
   .fcard[data-tone='light'] {
     --accent-text: #b04a00;
+  }
+  /* The veil that dims a card while the next one slides over it. Driven by --dim from Work.tsx. */
+  .fcard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--page-bg);
+    opacity: var(--dim, 0);
+    pointer-events: none;
   }
 
   .fcard__body {
@@ -75,6 +89,8 @@
   }
   .fcard__num {
     font-size: var(--step-3);
+    /* Heavier dots at this size, so the figures read at a glance. */
+    font-weight: 900;
     line-height: 1;
     color: var(--accent-text);
   }

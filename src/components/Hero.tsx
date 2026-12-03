@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, DownloadSimple } from '@phosphor-icons/react'
+import { ArrowDown, ArrowRight, DownloadSimple } from '@phosphor-icons/react'
 import { Link } from '../lib/router'
 import { useI18n } from '../lib/i18n'
 import { localTime } from '../lib/format'
@@ -48,6 +48,7 @@ export function Hero() {
           <Link className="hero__proof" to="/" hash="record">
             <span className="hero__proof-value dot">{t.hero.proofValue}</span>
             <span className="hero__proof-text">{t.hero.proof}</span>
+            <ArrowDown size={18} weight="bold" aria-hidden="true" />
           </Link>
         </div>
 
@@ -60,7 +61,7 @@ export function Hero() {
               className="hero__portrait"
               src={portrait.src}
               srcSet={portrait.srcSet}
-              sizes="(min-width: 900px) 31rem, 90vw"
+              sizes="(min-width: 900px) 35rem, 90vw"
               width={1024}
               height={1024}
               alt={t.hero.photoAlt}
@@ -68,10 +69,11 @@ export function Hero() {
               decoding="async"
             />
           )}
+          {/* Two lines, like the 16x2 display on the real locker. */}
           <figcaption className="hero__plate">
             <span>{t.hero.based}</span>
-            <span className="hero__clock">
-              <span className="dot">{localTime(lang, SITE.timeZone, now)}</span> {SITE.gmt}
+            <span>
+              {localTime(lang, SITE.timeZone, now)} {SITE.gmt}
             </span>
           </figcaption>
         </figure>

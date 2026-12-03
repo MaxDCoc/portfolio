@@ -8,20 +8,11 @@ import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
 import { gsap, loadFlip } from '../lib/smooth'
 import { isCoarsePointer, prefersReducedMotion } from '../lib/motion'
+import { plateOf } from '../lib/plates'
 import { Cover } from './Covers'
 import { Magnetic } from './Magnetic'
 import { RevealText } from './Reveal'
 import './work.css'
-
-/** Plate colors belong to each project, not to the page theme: they are the project's own cover. */
-const PLATE: Record<string, { bg: string; fg: string; tone: 'dark' | 'light' }> = {
-  lockit: { bg: '#2a2050', fg: '#f3f0ff', tone: 'dark' },
-  crowdwisdom: { bg: '#0f1713', fg: '#e9f3ed', tone: 'dark' },
-  climax: { bg: '#071a33', fg: '#e8f3ff', tone: 'dark' },
-  cheprecio: { bg: '#dfe3ea', fg: '#10131a', tone: 'light' },
-}
-const DEFAULT_PLATE = { bg: '#14161b', fg: '#edeef1', tone: 'dark' as const }
-const plateOf = (slug: string) => PLATE[slug] ?? DEFAULT_PLATE
 
 function FeaturedCard({ project, index }: { project: Project; index: number }) {
   const { t, lang, pick } = useI18n()
@@ -117,9 +108,10 @@ export function Work() {
         cards.forEach((card, i) => {
           const next = cards[i + 1]
           if (!next) return
+          // The card stays opaque and a veil dims it. Fading the card itself let the one below show through.
           gsap.to(card, {
             scale: 0.93,
-            opacity: 0.45,
+            '--dim': 0.6,
             transformOrigin: '50% 0%',
             ease: 'none',
             scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 28%', scrub: true },
@@ -170,7 +162,7 @@ export function Work() {
     return () => window.removeEventListener('pointermove', move)
   }, [])
 
-  const peekPlate = peek ? plateOf(peek) : DEFAULT_PLATE
+  const peekPlate = plateOf(peek)
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title" ref={rootRef}>

@@ -26,7 +26,6 @@ const en = {
     closeMenu: 'Close menu',
     external: 'opens in a new tab',
     filter: 'Filter projects by type',
-    toolboxTabs: 'Toolbox groups',
     toggleDoor: 'Open or close the {name}',
     doors: {
       small1: 'top left door',
@@ -117,7 +116,7 @@ const en = {
   },
   work: {
     title: 'Selected work',
-    lead: 'Three more projects in depth. The rest are below.',
+    lead: 'Three more projects in depth. The rest are in the index below.',
     more: 'More projects',
     filters: {
       all: 'All',
@@ -142,6 +141,7 @@ const en = {
     team: 'Team',
     context: 'Context',
     built: 'What I built',
+    does: 'What it does',
     decision: 'A decision that mattered',
     stack: 'Stack',
     links: 'Links',
@@ -218,7 +218,7 @@ const en = {
     doorLabel: 'The locker door opens to reveal the email address.',
   },
   footer: {
-    built: 'Built by hand with React, three.js and GSAP.',
+    built: 'Built with React, three.js and GSAP.',
     top: 'Back to top',
     rights: '© 2026 Maximiliano Cocito',
   },
@@ -270,7 +270,6 @@ const es: Dict = {
     closeMenu: 'Cerrar menú',
     external: 'se abre en una pestaña nueva',
     filter: 'Filtrar proyectos por tipo',
-    toolboxTabs: 'Grupos de herramientas',
     toggleDoor: 'Abrir o cerrar la {name}',
     doors: {
       small1: 'puerta superior izquierda',
@@ -361,7 +360,7 @@ const es: Dict = {
   },
   work: {
     title: 'Proyectos seleccionados',
-    lead: 'Tres proyectos más en profundidad. El resto, más abajo.',
+    lead: 'Tres proyectos más en profundidad. El resto está en el índice de abajo.',
     more: 'Más proyectos',
     filters: {
       all: 'Todos',
@@ -386,6 +385,7 @@ const es: Dict = {
     team: 'Equipo',
     context: 'Contexto',
     built: 'Qué construí',
+    does: 'Qué hace',
     decision: 'Una decisión que importó',
     stack: 'Stack',
     links: 'Enlaces',
@@ -462,7 +462,7 @@ const es: Dict = {
     doorLabel: 'La puerta del locker se abre y muestra el email.',
   },
   footer: {
-    built: 'Hecho a mano con React, three.js y GSAP.',
+    built: 'Hecho con React, three.js y GSAP.',
     top: 'Volver arriba',
     rights: '© 2026 Maximiliano Cocito',
   },

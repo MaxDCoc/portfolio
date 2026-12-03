@@ -6,6 +6,7 @@ import { PROJECT_SLUGS, type ProjectSlug } from './slugs'
  * Every claim below comes from the CV, the project READMEs or the code itself.
  * Where the CV credits a teammate ("with a teammate", "with a team") the copy says "we"
  * or uses a neutral subject, so it never claims more than the CV does.
+ * Faro, carpincho and flota-ops are described from their READMEs, in a neutral voice (`neutral: true`).
  */
 const GH = 'https://github.com/MaxDCoc'
 
@@ -365,6 +366,158 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
     },
     decision: null,
     links: [{ kind: 'code', href: `${GH}/SUSI`, label: l('Source on GitHub', 'Código en GitHub') }],
+  },
+
+  'flota-ops': {
+    slug: 'flota-ops',
+    title: 'flota-ops',
+    featured: false,
+    neutral: true,
+    period: l('2026', '2026'),
+    kinds: ['data', 'infra'],
+    tagline: l(
+      'Six n8n workflows and a Python ETL that run the paperwork of a repair shop serving company fleets.',
+      'Seis flujos de n8n y un ETL en Python que llevan el papeleo de un taller que atiende flotas de empresas.',
+    ),
+    context: l(
+      'A repair shop tracks expiry dates in spreadsheets, takes bookings over WhatsApp and receives a supplier price list that changes format every day. In flota-ops those tasks run on their own. All the data is fictional.',
+      'Un taller lleva los vencimientos en planillas, toma los turnos por WhatsApp y recibe una lista de precios del proveedor que cambia de formato cada día. En flota-ops esas tareas corren solas. Todos los datos son ficticios.',
+    ),
+    role: l('Personal project', 'Proyecto personal'),
+    status: l('Public on GitHub, with CI', 'Público en GitHub, con CI'),
+    team: null,
+    stack: ['n8n', 'Python', 'FastAPI', 'pandas', 'PostgreSQL', 'Docker Compose', 'GitHub Actions'],
+    metrics: [
+      {
+        value: l('6', '6'),
+        label: l('n8n workflows, each run twice in a row to check that nothing duplicates', 'flujos de n8n, cada uno corrido dos veces seguidas para comprobar que nada se duplica'),
+      },
+    ],
+    highlights: {
+      en: [
+        'n8n orchestrates: schedules, a booking webhook, branches, waits and email notices. Python cleans the data, and SQL merges and queries it.',
+        'Running a workflow again does not duplicate anything. Notices carry a key per client and time window, and upserts with ON CONFLICT keep rows unique.',
+        'The supplier price list is cleaned with pandas. Invalid lines go to a rejects table with the reason, and the rest of the batch still loads.',
+        'HTTP calls retry with a wait, and every workflow points to one error workflow that logs the failure and alerts operations.',
+        'Tests cover the ETL and the endpoints. A script checks that every workflow file is valid, wired to the error workflow and free of secrets. All of it runs on GitHub Actions.',
+      ],
+      es: [
+        'n8n orquesta: horarios, un webhook de turnos, ramas, esperas y avisos por email. Python limpia los datos, y SQL los fusiona y consulta.',
+        'Volver a correr un flujo no duplica nada. Los avisos llevan una clave por cliente y ventana de tiempo, y los upserts con ON CONFLICT evitan filas repetidas.',
+        'La lista de precios del proveedor se limpia con pandas. Las líneas inválidas van a una tabla de rechazos con su motivo, y el resto del lote se carga igual.',
+        'Las llamadas HTTP reintentan con espera, y todos los flujos apuntan a un flujo de errores que registra la falla y avisa a operaciones.',
+        'Los tests cubren el ETL y los endpoints. Un script verifica que cada archivo de flujo sea válido, esté conectado al flujo de errores y no tenga secretos. Todo corre en GitHub Actions.',
+      ],
+    },
+    decision: {
+      title: l('Each piece does its own job', 'Cada pieza hace lo suyo'),
+      body: l(
+        'n8n does not clean data or compute anything the database can do. Python transforms, SQL merges and queries, and n8n only orchestrates. The thresholds live in a configuration table, not inside the workflows.',
+        'n8n no limpia datos ni calcula nada que pueda hacer la base. Python transforma, SQL fusiona y consulta, y n8n solo orquesta. Los umbrales viven en una tabla de configuración, no dentro de los flujos.',
+      ),
+    },
+    links: [{ kind: 'code', href: `${GH}/flota-ops`, label: l('Source on GitHub', 'Código en GitHub') }],
+  },
+
+  faro: {
+    slug: 'faro',
+    title: 'Faro',
+    featured: false,
+    neutral: true,
+    period: l('Nov 2026', 'Nov 2026'),
+    kinds: ['web', 'infra'],
+    tagline: l(
+      'An uptime monitor with public status pages: a job queue in Postgres, an incident state machine and live updates.',
+      'Un monitor de disponibilidad con páginas de estado públicas: cola de trabajos en Postgres, máquina de estados de incidentes y actualizaciones en vivo.',
+    ),
+    context: l(
+      'Faro runs HTTP and TCP checks from a separate worker process and publishes the state of each service on a public page. The first version was written with an AI assistant as a starting point. The repository says so, and lists what is still left to build by hand.',
+      'Faro corre chequeos HTTP y TCP desde un proceso worker separado y publica el estado de cada servicio en una página pública. La primera versión se escribió con un asistente de IA como punto de partida. El repositorio lo dice, y enumera lo que todavía falta construir a mano.',
+    ),
+    role: l('Personal project, maintainer', 'Proyecto personal, mantenedor'),
+    status: l('Public on GitHub. CI runs on Node 20, 22 and 24.', 'Público en GitHub. El CI corre en Node 20, 22 y 24.'),
+    team: null,
+    stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'React', 'Vite', 'Zod', 'Docker Compose', 'Prometheus'],
+    metrics: [
+      { value: l('168', '168'), label: l('tests that run against a real PostgreSQL', 'pruebas que corren contra un PostgreSQL real') },
+      { value: l('90', '90'), label: l('days of uptime history on the status page', 'días de historial de disponibilidad en la página de estado') },
+    ],
+    highlights: {
+      en: [
+        'HTTP(S) and TCP checks run from a separate worker. Due checks are claimed with FOR UPDATE SKIP LOCKED and a lease, so several workers can run safely.',
+        'A pure, unit-tested incident state machine opens an incident after consecutive failures, resolves it after consecutive successes and does not flap.',
+        'Slack, Discord and webhook notifications go through a transactional outbox, with exponential backoff and idempotency keys.',
+        'The public status page shows 90-day uptime bars and updates live over Server-Sent Events.',
+        'Hashed API keys protect every write endpoint, the API is documented with OpenAPI and both processes expose Prometheus metrics.',
+      ],
+      es: [
+        'Los chequeos HTTP(S) y TCP corren desde un worker separado. Los chequeos pendientes se toman con FOR UPDATE SKIP LOCKED y un lease, así varios workers pueden correr sin pisarse.',
+        'Una máquina de estados de incidentes, pura y con pruebas unitarias, abre un incidente tras fallas consecutivas, lo resuelve tras éxitos consecutivos y no oscila.',
+        'Las notificaciones a Slack, Discord y webhooks salen por un outbox transaccional, con backoff exponencial y claves de idempotencia.',
+        'La página de estado pública muestra barras de disponibilidad de 90 días y se actualiza en vivo por Server-Sent Events.',
+        'Claves de API con hash protegen cada endpoint de escritura, la API está documentada con OpenAPI y los dos procesos exponen métricas de Prometheus.',
+      ],
+    },
+    decision: {
+      title: l('The queue is a table in Postgres', 'La cola es una tabla en Postgres'),
+      body: l(
+        'The usual answer is a queue service in front of the workers, which is one more thing to run, secure and monitor. Faro keeps the queue in the same Postgres that stores everything else. SKIP LOCKED lets several workers share the table without claiming the same check, and a lease gives a check back to the queue when a worker dies halfway.',
+        'La respuesta habitual es un servicio de colas delante de los workers, que es una cosa más para operar, asegurar y monitorear. Faro guarda la cola en el mismo Postgres que guarda todo lo demás. SKIP LOCKED deja que varios workers compartan la tabla sin tomar el mismo chequeo, y un lease devuelve el chequeo a la cola cuando un worker muere a mitad de camino.',
+      ),
+    },
+    links: [{ kind: 'code', href: `${GH}/faro`, label: l('Source on GitHub', 'Código en GitHub') }],
+  },
+
+  carpincho: {
+    slug: 'carpincho',
+    title: 'carpincho',
+    featured: false,
+    neutral: true,
+    period: l('Nov 2026', 'Nov 2026'),
+    kinds: ['infra'],
+    tagline: l(
+      'A Redis-compatible in-memory database server in Go: the RESP2 protocol, a sharded keyspace and append-only-file persistence.',
+      'Un servidor de base de datos en memoria compatible con Redis, en Go: protocolo RESP2, keyspace en shards y persistencia en un archivo append-only.',
+    ),
+    context: l(
+      'carpincho speaks the Redis wire protocol, so redis-cli and go-redis work against it unchanged. It is a learning-grade project, not a replacement for Redis. It was built with AI assistance as a scaffold to take over, as its README states, and none of the roadmap items is implemented yet.',
+      'carpincho habla el protocolo de Redis, así que redis-cli y go-redis funcionan contra él sin cambios. Es un proyecto para aprender, no un reemplazo de Redis. Se construyó con asistencia de IA como base para hacerlo propio, como dice su README, y todavía no hay ningún ítem del roadmap implementado.',
+    ),
+    role: l('Personal project, maintainer', 'Proyecto personal, mantenedor'),
+    status: l('Public on GitHub, with CI', 'Público en GitHub, con CI'),
+    team: null,
+    stack: ['Go', 'RESP2', 'TCP', 'Docker', 'GitHub Actions'],
+    metrics: [
+      { value: l('256', '256'), label: l('keyspace shards, one lock each', 'shards del keyspace, un lock cada uno') },
+      {
+        value: l('88-97%', '88-97%'),
+        label: l('of Redis 7.4.11 requests per second, without pipelining', 'de las solicitudes por segundo de Redis 7.4.11, sin pipelining'),
+      },
+    ],
+    highlights: {
+      en: [
+        'A streaming RESP2 parser and writer with pipelining and inline commands, hardened with Go native fuzz tests.',
+        'Strings, lists, hashes, sets, key expiry and pub/sub, with replies and error texts that match Redis.',
+        'The keyspace is split into 256 shards with one lock each. Under a 16-core read-heavy mix that measured about 11 times faster than a single global lock.',
+        'An append-only file with three fsync policies, group commit, a replay that tolerates a truncated tail and background compaction.',
+        'Checked against the real tools: redis-cli and redis-benchmark 7.4.11, compared with Redis 7.4.11 in a like-for-like container setup.',
+      ],
+      es: [
+        'Un parser y un writer de RESP2 en streaming, con pipelining y comandos inline, endurecidos con los fuzz tests nativos de Go.',
+        'Strings, listas, hashes, sets, expiración de claves y pub/sub, con respuestas y textos de error iguales a los de Redis.',
+        'El keyspace está dividido en 256 shards con un lock cada uno. Con una carga de mayoría de lecturas en 16 núcleos midió unas 11 veces más rápido que un único lock global.',
+        'Un archivo append-only con tres políticas de fsync, group commit, una recuperación que tolera una cola truncada y compactación en segundo plano.',
+        'Verificado con las herramientas reales: redis-cli y redis-benchmark 7.4.11, comparado con Redis 7.4.11 en contenedores en igualdad de condiciones.',
+      ],
+    },
+    decision: {
+      title: l('Shards instead of one lock', 'Shards en lugar de un solo lock'),
+      body: l(
+        'One global lock is simple, and it makes every command wait for the previous one. carpincho splits the keyspace into 256 shards, each with its own lock, and always takes the locks in the same order when a command touches several keys. The benchmark in the repository puts the gain at about 11 times on 16 cores.',
+        'Un único lock global es simple, y hace que cada comando espere al anterior. carpincho divide el keyspace en 256 shards, cada uno con su lock, y toma los locks siempre en el mismo orden cuando un comando toca varias claves. El benchmark del repositorio ubica la ganancia en unas 11 veces con 16 núcleos.',
+      ),
+    },
+    links: [{ kind: 'code', href: `${GH}/carpincho`, label: l('Source on GitHub', 'Código en GitHub') }],
   },
 
   bienal: {

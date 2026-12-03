@@ -277,7 +277,7 @@
   .story__end {
     width: min(100% - 2 * var(--gutter), var(--wrap));
     margin-inline: auto;
-    min-height: 70dvh;
+    min-height: 46dvh;
     display: flex;
     align-items: center;
     pointer-events: none;

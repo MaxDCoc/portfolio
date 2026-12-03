@@ -22,7 +22,7 @@
     /* Space and layout */
     --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
     --wrap: 1480px;
-    --section-y: clamp(5.5rem, 3rem + 9vw, 12rem);
+    --section-y: clamp(4.75rem, 2.6rem + 7.4vw, 10rem);
     --nav-h: 64px;
 
     /* Shape: pills for interactive things, 20px for cards and plates, 10px for fields. */
@@ -41,6 +41,10 @@
     --accent: #ff8719;
     --accent-press: #e67300;
     --on-accent: #0e1014;
+
+    /* The locker's character LCD. A material of the object, used only on its displays, never as a UI colour. */
+    --lcd: #2f66b3;
+    --on-lcd: #f4f8ff;
 
     /* Stacking scale. Documented here so nobody spams z-index. */
     --z-stage: 0;

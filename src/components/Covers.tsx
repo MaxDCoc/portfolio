@@ -48,7 +48,11 @@ const T = {
   cheap: { en: 'Cheap', es: 'Barato' },
   normal: { en: 'Normal', es: 'Normal' },
   expensive: { en: 'Expensive', es: 'Caro' },
-  portfolio: { en: 'portfolio, 2024', es: 'cartera, 2024' },
+  portfolio: { en: 'backtest portfolio, 2024. Discarded.', es: 'cartera del backtest, 2024. Descartada.' },
+  carpincho: {
+    en: ['256 shards', 'Append-only file', 'Pub/sub', 'Fuzz-tested parser'],
+    es: ['256 shards', 'Archivo append-only', 'Pub/sub', 'Parser probado con fuzzing'],
+  },
   index: { en: 'the index', es: 'el índice' },
   corr: { en: 'conversation vs return, same day to next day', es: 'conversación vs retorno, del mismo día al siguiente' },
   beta: { en: 'portfolio beta', es: 'beta de la cartera' },
@@ -271,6 +275,20 @@ function Taller() {
   )
 }
 
+/** carpincho has no screen to capture: it speaks RESP2 over TCP. The cover lists what the README documents. */
+function Carpincho({ lang }: { lang: Lang }) {
+  return (
+    <div className="cover cover--taller">
+      <p className="dot taller__big taller__big--long">RESP2</p>
+      <ul>
+        {T.carpincho[lang].map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
   switch (slug) {
     case 'lockit': {
@@ -318,6 +336,20 @@ export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
           <Browser name="voltcare" />
         </div>
       )
+    case 'faro':
+      return (
+        <div className="cover cover--shot">
+          <Browser name="faro-dark" />
+        </div>
+      )
+    case 'flota-ops':
+      return (
+        <div className="cover cover--shot">
+          <Browser name="flota-n8n" />
+        </div>
+      )
+    case 'carpincho':
+      return <Carpincho lang={lang} />
     case 'auctions':
       return <Auctions lang={lang} />
     case 'susi':

@@ -73,49 +73,70 @@
     z-index: 1;
   }
 
-  /* CrowdWisdom */
+  /*
+   * CrowdWisdom. One unit (--u) follows whichever side of the frame is shorter, so the same
+   * composition fits the tall stack card, the 4:3 preview and the 16:9 case cover without clipping.
+   */
   .cover--cw {
-    padding: 7cqw;
+    --u: min(1cqw, 1.2cqh);
+    padding: calc(var(--u) * 7);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1cqw;
+    gap: var(--u);
   }
   .cw__big {
-    font-size: 23cqw;
+    font-size: calc(var(--u) * 21);
+    font-weight: 800;
     line-height: 0.9;
     color: var(--accent);
   }
+  /* The result that was thrown away: one clean slash across it, so the digits stay readable. */
   .cw__big s {
-    text-decoration-thickness: 1.1cqw;
-    text-decoration-color: rgb(255 255 255 / 0.85);
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .cw__big s::after {
+    content: '';
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    top: 45%;
+    height: calc(var(--u) * 0.85);
+    border-radius: 99px;
+    background: var(--plate-fg, currentColor);
+    transform: rotate(-9deg);
   }
   .cw__note {
-    font-size: 3.4cqw;
-    opacity: 0.7;
-    margin-bottom: 4cqw;
+    font-size: calc(var(--u) * 3.4);
+    opacity: 0.74;
+    margin-bottom: calc(var(--u) * 4);
   }
   .cw__facts {
     display: grid;
-    gap: 3cqw;
+    gap: calc(var(--u) * 3);
   }
   .cw__facts div {
     display: flex;
     align-items: baseline;
-    gap: 3cqw;
-    padding-top: 2.6cqw;
+    gap: calc(var(--u) * 3);
+    padding-top: calc(var(--u) * 2.6);
     border-top: 1px solid rgb(255 255 255 / 0.18);
   }
   .cw__facts dt {
-    font-size: 6.4cqw;
+    flex: none;
+    min-width: calc(var(--u) * 28);
+    font-size: calc(var(--u) * 6.4);
+    font-weight: 800;
     line-height: 1;
-    min-width: 28cqw;
+    white-space: nowrap;
   }
   .cw__facts dd {
     margin: 0;
-    font-size: 3.2cqw;
+    font-size: calc(var(--u) * 3.2);
     line-height: 1.25;
-    opacity: 0.72;
+    opacity: 0.74;
   }
 
   /* Climax */
@@ -341,6 +362,10 @@
     font-size: 34cqw;
     line-height: 0.85;
     color: var(--accent);
+  }
+  /* Five characters instead of two. */
+  .taller__big--long {
+    font-size: min(22cqw, 30cqh);
   }
   .cover--taller ul {
     margin-top: 4cqw;

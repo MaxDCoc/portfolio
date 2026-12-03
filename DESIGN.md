@@ -1,6 +1,6 @@
 # Decisiones de diseño y construcción
 
-Documento vivo. Registra qué se decidió y por qué, para que cualquier cambio futuro parta de acá. Última revisión: 8 de noviembre de 2026 (ver sección 11).
+Documento vivo. Registra qué se decidió y por qué, para que cualquier cambio futuro parta de acá. Última revisión: 16 de noviembre de 2026 (ver secciones 11 y 12).
 
 ## 1. Lectura del encargo
 
@@ -25,6 +25,7 @@ Señales de contratación (búsquedas sobre qué mira un reclutador en ~30 segun
 ## 3. Identidad
 
 - **Acento único: naranja del locker `#FF8719`.** Es el color real de las puertas del modelo. El violeta del locker vive solo dentro del objeto 3D.
+- **Un material, no un segundo acento: el azul del LCD `#2F66B3`.** Se usa solo en las pantallas (la del retrato del hero y la de la puerta de contacto), con el mismo bisel oscuro que la pantalla real. Nunca en botones ni en texto.
 - **Dos temas** (claro "concreto" `#E9EBEE`, oscuro "turno de noche" `#0C0D11`). Sigue la preferencia del sistema y se puede cambiar con una transición circular.
 - **Tipografía:** Bricolage Grotesque (variable en peso, ancho y tamaño óptico) para todo, y **Doto** (matriz de puntos) solo para cifras y para la pantalla LCD. Evité Inter, Space Grotesk y las serif de moda.
 - **Forma:** botones y chips en píldora, tarjetas con radio 20 px, campos con 10 px. Un solo sistema.
@@ -35,9 +36,9 @@ Señales de contratación (búsquedas sobre qué mira un reclutador en ~30 segun
 1. **Hero personal**: rol, nombre grande, una frase, dos acciones y una sola prueba dura (2.º puesto en la final mundial de Huawei, enlazada a la trayectoria). A la derecha, el retrato parado sobre una puerta naranja de locker con su manija, y una etiqueta tipo placa de equipo con la ciudad y la hora local en vivo. En el celular la cara va primero. Sin WebGL.
 2. **Sobre mí**: segunda sección, para que la información personal quede arriba. Un párrafo grande, dos columnas de texto y una ficha de cuatro datos: dónde vive, qué estudia, idiomas y qué busca.
 3. **Proyecto final, LockIT!**: capítulo propio. Abre con qué es, su parte, el equipo y el paper, un enlace al caso y otro para saltar la historia. Después, escenario fijo con el locker 3D y los 6 pasos de un toque a una puerta abierta. "LockIT!" gigante va detrás del locker.
-4. **Proyectos**: pila pegajosa de 3 casos + índice filtrable con vista previa al pasar el mouse. LockIT! no se repite acá.
+4. **Proyectos**: pila pegajosa de 3 casos + índice filtrable de 11 proyectos con vista previa al pasar el mouse. LockIT! no se repite acá.
 5. **Trayectoria**: bento con 6 celdas exactas.
-6. **Herramientas**: pestañas por capa con logos reales (Simple Icons).
+6. **Herramientas**: ficha técnica con los 9 grupos a la vista, uno por fila, con logos reales (Simple Icons). Sin pestañas: se puede escanear, buscar con Ctrl+F e imprimir.
 7. **Contacto**: la puerta del locker se abre y revela el email.
 
 ## 5. La pieza firme
@@ -54,13 +55,13 @@ Vite + React + TypeScript estricto. three.js sin R3F (control del loop de render
 
 ## 8. Reglas de contenido
 
-Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un compañero", el texto dice "nosotros" o usa sujeto neutro. Lo que no consta (estado de un proyecto) queda en `null` y no se muestra. El teléfono del CV **no** se publica. En español el rol dice "Desarrollador" y no "Ingeniero": el título se recibe en 2027 y en Argentina "Ingeniero" es un título habilitante.
+Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un compañero", el texto dice "nosotros" o usa sujeto neutro. Faro, carpincho y flota-ops se describen desde sus README con voz neutra (`neutral: true` en `projects.ts`): la página dice "Qué hace" y no "Qué construí", y en Faro y carpincho repite lo que el propio README aclara, que la primera versión se escribió con asistencia de IA. Una prueba unitaria impide que esas fichas usen la primera persona. Lo que no consta (estado de un proyecto) queda en `null` y no se muestra. El teléfono del CV **no** se publica. En español el rol dice "Desarrollador" y no "Ingeniero": el título se recibe en 2027 y en Argentina "Ingeniero" es un título habilitante.
 
 ## 9. Verificación (medida, no supuesta)
 
-- Tipos estrictos sin errores. 20 pruebas unitarias. 31 chequeos end-to-end en Edge contra la build de producción (8 de noviembre), incluido **axe (WCAG 2.1 A y AA) en inicio claro, oscuro, en español y en un caso de estudio**, sin violaciones serias ni críticas.
-- **Lighthouse (build de producción): accesibilidad 100, buenas prácticas 100, SEO 100.** Rendimiento 67 en escritorio y 51 en móvil, medido en un Edge sin GPU (el 3D se dibuja por software) y con CPU simulada 4 veces más lenta: sobreestima el costo real del WebGL. Aun así se tomaron medidas: el 3D se carga cuando el navegador está ocioso, los shaders se compilan en paralelo, GSAP SplitText y Flip son diferidos, las páginas de caso y Herramientas van en su propio chunk, la fuente principal se precarga, y los equipos con ahorro de datos o muy poca memoria reciben el render fijo en vez de la escena viva.
-- Pesos: JS inicial 149 KB comprimido, escena 3D 161 KB (diferida), modelo 160 KB, fuente principal 131 KB, imágenes entre 5 y 115 KB.
+- Tipos estrictos sin errores. 23 pruebas unitarias. 42 chequeos end-to-end en Edge contra la build de producción (16 de noviembre), incluido **axe (WCAG 2.1 A y AA) en inicio claro, oscuro, en español y en un caso de estudio**, sin violaciones serias ni críticas.
+- **Lighthouse no se volvió a medir después de los rediseños** (esta máquina no tiene Chrome y el Edge sin GPU se cuelga). La última medición es del 7 de noviembre, anterior a los dos rediseños: accesibilidad 100, buenas prácticas 100, SEO 100. Rendimiento 67 en escritorio y 51 en móvil, medido en un Edge sin GPU (el 3D se dibuja por software) y con CPU simulada 4 veces más lenta: sobreestima el costo real del WebGL. Aun así se tomaron medidas: el 3D se carga cuando el navegador está ocioso, los shaders se compilan en paralelo, GSAP SplitText y Flip son diferidos, las páginas de caso y Herramientas van en su propio chunk, la fuente principal se precarga, y los equipos con ahorro de datos o muy poca memoria reciben el render fijo en vez de la escena viva.
+- Pesos (build del 16 de noviembre, comprimidos con gzip): JS inicial 160 KB más 54 KB de GSAP y Lenis, CSS 10 KB, escena 3D 161 KB (diferida), modelo 160 KB, fuente principal 131 KB, imágenes entre 5 y 115 KB.
 - Respeta `prefers-reduced-motion`: sin scroll suave, sin balanceo del locker, titulares visibles de inmediato.
 
 ## 10. Pendientes que dependen de Max
@@ -71,6 +72,34 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Revisar que la captura del LockIT! del stand sea suya.
 - Confirmar el dato "Busco: trabajo remoto en full stack o embebidos" de Sobre mí (es una inferencia).
 - Confirmar "Desarrollador" en lugar de "Ingeniero" en la versión en español.
+- Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
+- Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
+
+## 12. Mejora integral del 16 de noviembre de 2026
+
+Pedido de Max: mejorar todo el portfolio. Se hizo una auditoría con capturas (escritorio, celular, tema claro y oscuro) antes de tocar nada, en modo "preservar y elevar": la identidad no cambia.
+
+**Defectos corregidos**
+
+- **La pila de proyectos se transparentaba.** La tarjeta que quedaba abajo bajaba su opacidad, y si la de arriba también estaba bajando se leía un texto a través del otro. Ahora las tarjetas son siempre opacas y un velo del color de la página las oscurece (`--dim`).
+- **La portada de CrowdWisdom se cortaba** en la página del caso y la cifra tachada no se leía. Todo el dibujo depende ahora de una sola unidad que sigue el lado más corto del marco, y el tachado es una barra diagonal que deja ver los dígitos.
+- **El LCD de la puerta de contacto se veía espejado** al abrirse. La puerta mantiene su propio espacio 3D y la pantalla se oculta cuando muestra el dorso.
+- **Las cifras en matriz de puntos** usan puntos más gruesos en tamaños chicos.
+- **Aire entre secciones:** el máximo bajó de 12 a 10 rem y el cierre del capítulo de LockIT! ya no deja media pantalla vacía.
+- **El pie decía "hecho a mano".** Ahora dice con qué está hecho, sin esa afirmación.
+
+**Mejoras**
+
+- **Hero:** el retrato ocupa más lugar, la placa pasó a ser un LCD de dos líneas como el del locker real, y la prueba de Huawei va sobre una línea fina en vez de dentro de una tarjeta.
+- **Herramientas:** de pestañas a ficha técnica completa (ver sección 4), con las tecnologías que sumó el CV general y un grupo nuevo de automatización e integración.
+- **Proyectos:** se sumaron Faro, carpincho y flota-ops al índice, con capturas reales de Faro y de flota-ops tomadas de sus repositorios.
+- **Una página HTML por dirección.** La build escribe `/es/`, `/work/<slug>` y `/es/work/<slug>` con su título, descripción, idioma y, cuando hay dominio, su canonical y hreflang. Un enlace compartido muestra el proyecto correcto y no la portada.
+- **Actividad de GitHub:** no cuenta el repo del perfil (un robot lo actualiza a diario) y guarda la respuesta media hora.
+
+**Se evaluó y no se hizo**
+
+- Cambiar la tipografía, el acento o el orden de las secciones: funcionan y son reconocibles.
+- Agregar más animación al hero: la única pieza con movimiento fuerte sigue siendo el locker.
 
 ## 11. Rediseño del 8 de noviembre de 2026
 

@@ -160,6 +160,11 @@
   .gallery__phone img {
     border-radius: 2rem;
   }
+  /* Two wide captures sit side by side, so neither is stretched past its real size. */
+  .gallery:has(.gallery__wide + .gallery__wide) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
+  }
   .case__caption {
     max-width: 62ch;
     font-size: var(--step--1);

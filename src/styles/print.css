@@ -29,6 +29,7 @@
 
     /* Screen-only chrome: navigation, overlays, the 3D stage and calls to action. */
     .skip-link,
+    .fcard::after,
     .nav,
     .nav__sentinel,
     .menu,

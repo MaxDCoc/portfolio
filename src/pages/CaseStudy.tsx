@@ -11,6 +11,7 @@ import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
 import { shot } from '../lib/assets'
 import { TOOLBOX } from '../content/toolbox'
+import { plateOf } from '../lib/plates'
 import './case.css'
 
 interface GalleryItem {
@@ -64,15 +65,42 @@ const GALLERY: Partial<Record<ProjectSlug, { items: GalleryItem[]; caption?: L }
       },
     ],
   },
+  faro: {
+    caption: l(
+      'The demo instance. The history before the first start is synthetic, and every check after that is real.',
+      'La instancia de demostración. El historial previo al primer arranque es sintético, y cada chequeo posterior es real.',
+    ),
+    items: [
+      {
+        shot: 'faro-dark',
+        alt: l(
+          'Faro status page in the dark theme: one service down, three operational, 90-day uptime bars and an open incident',
+          'Página de estado de Faro en el tema oscuro: un servicio caído, tres operativos, barras de disponibilidad de 90 días y un incidente abierto',
+        ),
+      },
+      { shot: 'faro-light', alt: l('The same status page in the light theme', 'La misma página de estado en el tema claro') },
+    ],
+  },
+  'flota-ops': {
+    caption: l(
+      'All the data is fictional: companies, people, licence plates and email addresses.',
+      'Todos los datos son ficticios: empresas, personas, patentes y correos.',
+    ),
+    items: [
+      {
+        shot: 'flota-n8n',
+        alt: l(
+          'The n8n workflow that sends fleet expiry notices every morning',
+          'El flujo de n8n que envía los avisos de vencimientos de flota cada mañana',
+        ),
+      },
+      {
+        shot: 'flota-mail',
+        alt: l('The test inbox with the emails the workflows generate', 'La bandeja de prueba con los emails que generan los flujos'),
+      },
+    ],
+  },
 }
-
-const PLATES: Record<string, { bg: string; fg: string }> = {
-  lockit: { bg: '#2a2050', fg: '#f3f0ff' },
-  crowdwisdom: { bg: '#0f1713', fg: '#e9f3ed' },
-  climax: { bg: '#071a33', fg: '#e8f3ff' },
-  cheprecio: { bg: '#dfe3ea', fg: '#10131a' },
-}
-const DEFAULT_PLATE = { bg: '#14161b', fg: '#edeef1' }
 
 /** Which toolbox icon belongs to a stack entry, by name. */
 const ICON_BY_NAME = new Map(TOOLBOX.flatMap((g) => g.items).map((i) => [i.name.toLowerCase(), i.icon]))
@@ -86,13 +114,15 @@ const STACK_ALIASES: Record<string, string> = {
   'github actions': 'githubactions',
   'tailwind css': 'tailwindcss',
   node: 'nodejs',
+  django: 'django',
+  zod: 'zod',
 }
 
 export function CaseStudy({ slug }: { slug: ProjectSlug }) {
   const { t, lang, pick } = useI18n()
   const p = PROJECTS[slug]
   const next = nextProject(slug)
-  const plate = PLATES[slug] ?? DEFAULT_PLATE
+  const plate = plateOf(slug)
   const gallery = GALLERY[slug]
   const paper = p.links.find((x) => x.kind === 'paper')
   const publication =
@@ -178,7 +208,7 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
 
           <section className="case__block" aria-labelledby="case-built">
             <h2 id="case-built" className="h3">
-              {t.caseStudy.built}
+              {p.neutral ? t.caseStudy.does : t.caseStudy.built}
             </h2>
             <ul className="case__list">
               {p.highlights[lang].map((h) => (

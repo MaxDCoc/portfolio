@@ -21,13 +21,22 @@ const jobs = [
   { out: 'lockit-code', src: 'assets-src/shots/m-lockit-codigo.png', widths: [430, 860] },
   { out: 'lockit-login', src: 'assets-src/shots/m-lockit-login.png', widths: [430, 860] },
   { out: 'voltcare', src: 'assets-src/shots/_volt-500.png', widths: [800, 1530] },
+  // Copied as they are from the public repos (faro/docs/screenshots, flota-ops/docs/capturas).
+  { out: 'faro-dark', src: 'assets-src/shots/d-faro-dark.jpg', widths: [799] },
+  { out: 'faro-light', src: 'assets-src/shots/d-faro-light.jpg', widths: [800] },
+  // The phone capture is a full page: keep the first screen only.
+  { out: 'faro-mobile', src: 'assets-src/shots/m-faro.jpg', widths: [430, 780], extract: { left: 0, top: 0, width: 780, height: 1632 } },
+  // The top strip of the n8n editor is a product announcement, not part of the workflow.
+  { out: 'flota-n8n', src: 'assets-src/shots/d-flota-n8n.jpg', widths: [800], extract: { left: 0, top: 37, width: 800, height: 563 } },
+  { out: 'flota-mail', src: 'assets-src/shots/d-flota-mail.jpg', widths: [800] },
 ]
 
 for (const job of jobs) {
-  const meta = await sharp(job.src).metadata()
-  const widths = [...new Set(job.widths.map((w) => Math.min(w, meta.width)))]
+  const open = () => (job.extract ? sharp(job.src).extract(job.extract) : sharp(job.src))
+  const sourceWidth = job.extract?.width ?? (await sharp(job.src).metadata()).width
+  const widths = [...new Set(job.widths.map((w) => Math.min(w, sourceWidth)))]
   for (const w of widths) {
-    await sharp(job.src)
+    await open()
       .resize({ width: w, kernel: 'lanczos3' })
       .webp({ quality: job.quality ?? 82, effort: 5 })
       .toFile(`${OUT}/${job.out}-${w}.webp`)

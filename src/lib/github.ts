@@ -11,11 +11,11 @@ export interface RepoActivity {
  * the fallback when the GitHub API is rate limited or offline (60 requests/hour per IP).
  */
 const SNAPSHOT: RepoActivity[] = [
-  { name: 'TPI_IA_2026', url: `${SITE.github}/TPI_IA_2026`, pushedAt: '2026-11-07T10:00:00Z' },
+  { name: 'carpincho', url: `${SITE.github}/carpincho`, pushedAt: '2026-11-16T22:00:00Z' },
+  { name: 'faro', url: `${SITE.github}/faro`, pushedAt: '2026-11-16T22:00:00Z' },
+  { name: 'TPI_IA_2026', url: `${SITE.github}/TPI_IA_2026`, pushedAt: '2026-11-16T12:00:00Z' },
+  { name: 'flota-ops', url: `${SITE.github}/flota-ops`, pushedAt: '2026-11-12T15:00:00Z' },
   { name: 'SUSI', url: `${SITE.github}/SUSI`, pushedAt: '2026-10-28T10:00:00Z' },
-  { name: 'DevOps_Practica', url: `${SITE.github}/DevOps_Practica`, pushedAt: '2026-10-26T10:00:00Z' },
-  { name: 'climax', url: `${SITE.github}/climax`, pushedAt: '2026-08-06T10:00:00Z' },
-  { name: 'Dashboard-La-Fabiana', url: `${SITE.github}/Dashboard-La-Fabiana`, pushedAt: '2026-07-07T10:00:00Z' },
 ]
 
 export const ACTIVITY_SNAPSHOT = SNAPSHOT
@@ -28,13 +28,18 @@ interface ApiRepo {
   archived: boolean
 }
 
-const CACHE_KEY = 'gh-activity-v1'
-const CACHE_MS = 10 * 60 * 1000
+const CACHE_KEY = 'gh-activity-v2'
+const CACHE_MS = 30 * 60 * 1000
 
-/** The five most recently pushed repos that are not forks. Never throws. */
+/**
+ * The five most recently pushed repos that are not forks. Never throws.
+ * The profile repository is left out: a daily job commits to it, so it would always sit on top.
+ * The cache lives in localStorage for half an hour, which keeps a returning visitor well inside
+ * the API's 60 requests per hour.
+ */
 export async function fetchActivity(signal?: AbortSignal): Promise<RepoActivity[]> {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
+    const raw = localStorage.getItem(CACHE_KEY)
     if (raw) {
       const cached = JSON.parse(raw) as { at: number; items: RepoActivity[] }
       if (Date.now() - cached.at < CACHE_MS && cached.items.length) return cached.items
@@ -51,12 +56,12 @@ export async function fetchActivity(signal?: AbortSignal): Promise<RepoActivity[
     if (!res.ok) return SNAPSHOT
     const repos = (await res.json()) as ApiRepo[]
     const items = repos
-      .filter((r) => !r.fork && !r.archived)
+      .filter((r) => !r.fork && !r.archived && r.name.toLowerCase() !== SITE.githubUser.toLowerCase())
       .slice(0, 5)
       .map((r) => ({ name: r.name, url: r.html_url, pushedAt: r.pushed_at }))
     if (!items.length) return SNAPSHOT
     try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), items }))
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), items }))
     } catch {
       /* ignore */
     }

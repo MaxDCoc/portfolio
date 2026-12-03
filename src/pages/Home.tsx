@@ -18,7 +18,7 @@ export function Home() {
       <Stage />
       <Work />
       <TrackRecord />
-      <Suspense fallback={<div id="toolbox" style={{ minHeight: '48rem' }} aria-hidden="true" />}>
+      <Suspense fallback={<div id="toolbox" style={{ minHeight: '52rem' }} aria-hidden="true" />}>
         <Toolbox />
       </Suspense>
       <Contact />

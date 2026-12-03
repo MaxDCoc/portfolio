@@ -86,6 +86,15 @@ const scrollTop = (page, selector) =>
   const after = await page.evaluate(() => document.documentElement.dataset.theme)
   check('theme: toggles', before !== after, `${before} -> ${after}`)
 
+  // Every toolbox group is on the page at once: nothing hides behind a tab.
+  const groups = await page.locator('.spec__row').count()
+  const tabs = await page.locator('#toolbox [role="tab"]').count()
+  check('toolbox: every group is visible', groups >= 9 && tabs === 0, `groups=${groups} tabs=${tabs}`)
+
+  // A stacked case card must stay opaque, or the card underneath shows through it.
+  const opacities = await page.evaluate(() => [...document.querySelectorAll('.fcard')].map((c) => getComputedStyle(c).opacity))
+  check('work: stacked cards stay opaque', opacities.length === 3 && opacities.every((o) => o === '1'), opacities.join(','))
+
   // doors can be opened without a mouse (dev server exposes the scene)
   await page.evaluate(() => {
     const el = document.getElementById('lockit')
@@ -131,6 +140,26 @@ const scrollTop = (page, selector) =>
   await page.goto(BASE + '/work/does-not-exist', { waitUntil: 'networkidle' })
   check('404: shows a not found page', (await page.locator('h1').first().innerText()).toLowerCase().includes('not found'))
   check('routes: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+  await context.close()
+}
+
+// ---------------------------------------------------------------- one HTML file per address (production build only)
+{
+  const context = await browser.newContext()
+  const raw = async (path) => (await context.request.get(BASE + path)).text()
+  const home = await raw('/')
+  if (home.includes('/src/main.tsx')) {
+    console.log('SKIP  route pages (the dev server serves one index.html for every address)')
+  } else {
+    const es = await raw('/es/')
+    check('route pages: /es/ is served in Spanish before any script runs', es.includes('<html lang="es"') && es.includes('<title>Maximiliano Cocito | Desarrollador'))
+    const faro = await raw('/work/faro')
+    check('route pages: a case has its own title and description', faro.includes('<title>Faro | Maximiliano Cocito</title>') && faro.includes('An uptime monitor'))
+    const esCase = await raw('/es/work/crowdwisdom')
+    check('route pages: a Spanish case is in Spanish', esCase.includes('<html lang="es"') && esCase.includes('Cinco servicios en contenedores'))
+    const missing = await raw('/work/does-not-exist')
+    check('route pages: an unknown address still gets the app', missing.includes('<div id="root">'))
+  }
   await context.close()
 }
 
@@ -181,7 +210,7 @@ const scrollTop = (page, selector) =>
 }
 
 // ---------------------------------------------------------------- no horizontal overflow on a phone
-for (const path of ['/', '/es/', '/work/lockit', '/work/crowdwisdom', '/work/c45']) {
+for (const path of ['/', '/es/', '/work/lockit', '/work/crowdwisdom', '/work/c45', '/work/faro', '/work/carpincho']) {
   const { page, context } = await open(path, { width: 390, height: 844 })
   await page.waitForTimeout(1200)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)

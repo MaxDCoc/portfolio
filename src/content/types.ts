@@ -38,4 +38,9 @@ export interface Project {
   highlights: L<string[]>
   decision: { title: L; body: L } | null
   links: ProjectLink[]
+  /**
+   * True when the source is the repository's own README and not the CV. The case page then says
+   * "what it does" instead of "what I built", so it never claims more than the README does.
+   */
+  neutral?: boolean
 }

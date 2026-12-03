@@ -52,6 +52,17 @@ describe('projects', () => {
     }
   })
 
+  it('describes README-sourced projects in a neutral voice, with a link to the repository', () => {
+    const neutral = PROJECT_LIST.filter((p) => p.neutral)
+    expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'faro', 'flota-ops'])
+    for (const p of neutral) {
+      expect(p.featured, `${p.slug} is not a featured case`).toBe(false)
+      expect(p.links.some((link) => link.kind === 'code'), `${p.slug} links to its code`).toBe(true)
+      const copy = [p.context.en, p.role.en, ...p.highlights.en, p.decision?.body.en ?? ''].join(' ')
+      expect(/\b(I|we|my|our)\b/.test(copy), `${p.slug} uses a first-person claim`).toBe(false)
+    }
+  })
+
   it('only links to https URLs, and code links point at the owner', () => {
     for (const p of PROJECT_LIST) {
       for (const link of p.links) {
@@ -106,6 +117,22 @@ describe('copy rules', () => {
     for (const lang of ['en', 'es'] as const) {
       expect(UI[lang].hero.lead.split(/\s+/).length).toBeLessThanOrEqual(20)
     }
+  })
+})
+
+describe('toolbox', () => {
+  it('has unique group ids and no tool listed twice in a group', () => {
+    expect(new Set(TOOLBOX.map((g) => g.id)).size).toBe(TOOLBOX.length)
+    for (const group of TOOLBOX) {
+      expect(group.items.length, group.id).toBeGreaterThan(0)
+      expect(new Set(group.items.map((i) => i.name)).size, group.id).toBe(group.items.length)
+    }
+  })
+
+  it('names tools the same way in both languages, with no English connector', () => {
+    // Tool names are shown as they are on the Spanish page, so "X and Y" would read wrong there.
+    const mixed = TOOLBOX.flatMap((g) => g.items).filter((i) => / and /.test(i.name))
+    expect(mixed.map((i) => i.name)).toEqual([])
   })
 })
 
