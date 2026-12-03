@@ -10,3 +10,7 @@ e2e/out
 assets-src/*.json
 assets-src/_*.png
 assets-src/shots$1.png
+
+.vercel
+.env*
+!.env.example
