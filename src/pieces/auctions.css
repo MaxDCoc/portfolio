@@ -1,0 +1,167 @@
+@layer components {
+  .auc {
+    --ok: #4cc38a;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+  :root[data-theme='light'] .auc {
+    --ok: #17784a;
+  }
+
+  .auc__lot,
+  .auc__pipe {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .auc__pipe {
+    background: var(--bg-sunk);
+    border-color: transparent;
+  }
+  .auc__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .auc__name {
+    font-size: var(--step-1);
+    font-weight: 720;
+  }
+  .auc__left {
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--accent-text);
+  }
+  .auc__left .dot {
+    font-weight: 900;
+  }
+  [data-closed] .auc__left {
+    color: var(--ink-2);
+  }
+
+  .auc__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .auc__facts div {
+    display: grid;
+    gap: 0.3rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .auc__facts dt {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .auc__facts dd {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  /* Doto draws glyphs from dots, so the price needs full weight to read as solid as the text beside it. */
+  .auc__facts dd.dot {
+    font-size: var(--step-3);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .auc__bids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .auc__closed {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 640;
+    line-height: 1.4;
+  }
+  .auc__closed svg {
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
+  .auc__log {
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .auc__log li:first-child {
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  .auc__steps {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .auc__steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--ink-2);
+    transition: color 0.3s var(--ease-out);
+  }
+  .auc__steps li[data-state='running'] {
+    color: var(--ink);
+    font-weight: 660;
+  }
+  .auc__steps li[data-state='passed'] {
+    color: var(--ink);
+  }
+  .auc__steps li[data-state='passed'] svg {
+    color: var(--ok);
+  }
+  .auc__steps li[data-state='running'] svg {
+    color: var(--accent-text);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .auc__steps li[data-state='running'] svg {
+      animation: auc-spin 0.9s linear infinite;
+    }
+  }
+  @keyframes auc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .auc__state {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .auc__pipe .piece-btn {
+    justify-self: start;
+  }
+
+  .auc__capstone {
+    grid-column: 1 / -1;
+    max-width: 75ch;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .auc__capstone strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .auc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

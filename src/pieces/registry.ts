@@ -6,5 +6,8 @@ import type { ProjectSlug } from '../content/slugs'
  * piece, and the home page downloads none.
  */
 export const PIECES: Partial<Record<ProjectSlug, LazyExoticComponent<ComponentType>>> = {
+  faro: lazy(() => import('./Faro')),
+  carpincho: lazy(() => import('./Carpincho')),
+  auctions: lazy(() => import('./Auctions')),
   voltcare: lazy(() => import('./VoltCare')),
 }

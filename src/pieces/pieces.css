@@ -80,6 +80,47 @@
     font-weight: 620;
   }
 
+  /* The one button style every piece uses: a pill, with the accent kept for the main action. */
+  .piece-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--step--1);
+    font-weight: 640;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
+  }
+  .piece-btn:hover {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .piece-btn:active {
+    transform: scale(0.97);
+  }
+  .piece-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .piece-btn[data-kind='primary'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .piece-btn[data-kind='primary']:hover:not(:disabled) {
+    background: var(--accent-press);
+    border-color: var(--accent-press);
+  }
+
   /* Pieces built around a screenshot keep the image at full width inside the frame. */
   .piece--image .piece__stage {
     margin-inline: calc(clamp(1rem, 0.6rem + 1.6vw, 2rem) * -0.5);

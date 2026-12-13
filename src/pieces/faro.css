@@ -1,0 +1,178 @@
+@layer components {
+  .faro {
+    --ok: #4cc38a;
+    --bad: #ff6159;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.42fr);
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+  :root[data-theme='light'] .faro {
+    --ok: #17784a;
+    --bad: #c42b2b;
+  }
+
+  .faro__board {
+    display: grid;
+    gap: 1rem;
+  }
+  .faro__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .faro__title {
+    font-size: var(--step-1);
+    font-weight: 720;
+  }
+  .faro__example {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .faro__monitors {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faro__mon {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .faro__mon[data-status='down'] {
+    border-color: var(--bad);
+  }
+  .faro__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .faro__name {
+    font-weight: 700;
+  }
+  .faro__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+    font-weight: 680;
+    color: var(--ink-2);
+  }
+  .faro__status::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  [data-status='up'] .faro__status {
+    color: var(--ok);
+  }
+  [data-status='down'] .faro__status {
+    color: var(--bad);
+  }
+
+  .faro__history {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 3px;
+    height: 2.25rem;
+  }
+  .faro__history span {
+    border-radius: 2px;
+    background: var(--ok);
+  }
+  .faro__history span[data-ok='false'] {
+    background: var(--bad);
+  }
+  .faro__history span[data-empty] {
+    background: var(--line);
+  }
+  /* The newest check arrives with a small drop, so a tap visibly lands. */
+  @media (prefers-reduced-motion: no-preference) {
+    .faro__history span:last-child {
+      animation: faro-check 0.35s var(--ease-out);
+      transform-origin: bottom;
+    }
+  }
+  @keyframes faro-check {
+    from {
+      transform: scaleY(0.3);
+      opacity: 0.4;
+    }
+  }
+
+  .faro__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .faro__streak {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .faro__count {
+    margin-left: 0.35rem;
+    font-size: var(--step-0);
+    font-weight: 720;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .faro__count[data-near] {
+    color: var(--accent-text);
+  }
+  .faro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .faro .piece-btn[data-kind='fail']:hover {
+    border-color: var(--bad);
+  }
+
+  .faro__events {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 14px;
+    background: var(--bg-sunk);
+  }
+  .faro__events-title {
+    font-weight: 720;
+  }
+  .faro__events ol {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .faro__events li {
+    display: grid;
+    gap: 0.15rem;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--ok);
+  }
+  .faro__events li[data-event='opened'] {
+    border-left-color: var(--bad);
+  }
+  .faro__event {
+    font-weight: 680;
+  }
+  .faro__when,
+  .faro__none {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .faro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
