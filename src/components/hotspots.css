@@ -1,0 +1,165 @@
+@layer components {
+  .hotspots {
+    position: relative;
+  }
+  .hotspots__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--r-card) - 6px);
+    border: 1px solid var(--line);
+  }
+
+  .hotspots__spot {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    top: calc(var(--y) * 100%);
+    width: 0;
+    height: 0;
+  }
+
+  .hotspots__dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    translate: -50% -50%;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg) 70%, transparent);
+    transition:
+      rotate 0.3s var(--ease-out),
+      scale 0.2s var(--ease-out);
+  }
+  .hotspots__dot:hover {
+    scale: 1.08;
+  }
+  .hotspots__dot[aria-expanded='true'] {
+    rotate: 45deg;
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .hotspots__dot:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* A soft ring says "this can be opened"; it stops once a card is open, and with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hotspots__dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid var(--accent);
+      animation: hotspot-ring 2.4s var(--ease-out) infinite;
+      animation-delay: calc(var(--i) * 0.3s);
+      pointer-events: none;
+    }
+    .hotspots__dot[aria-expanded='true']::after {
+      display: none;
+    }
+  }
+  @keyframes hotspot-ring {
+    0% {
+      opacity: 0.8;
+      scale: 1;
+    }
+    70%,
+    100% {
+      opacity: 0;
+      scale: 1.9;
+    }
+  }
+
+  .hotspots__card {
+    position: absolute;
+    z-index: 1;
+    width: min(20rem, 70vw);
+    padding: 1rem 2.6rem 1.1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--bg-elev);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 18px 50px rgb(var(--shadow-tint) / 0.28);
+  }
+  .hotspots__card[data-x='start'] {
+    left: -1.1rem;
+  }
+  .hotspots__card[data-x='end'] {
+    right: -1.1rem;
+  }
+  .hotspots__card[data-y='below'] {
+    top: 1.5rem;
+  }
+  .hotspots__card[data-y='above'] {
+    bottom: 1.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hotspots__card {
+      animation: hotspot-card 0.28s var(--ease-out);
+    }
+  }
+  @keyframes hotspot-card {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  .hotspots__title {
+    font-weight: 680;
+    line-height: 1.25;
+  }
+  .hotspots__body {
+    margin-top: 0.35rem;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .hotspots__close {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-pill);
+  }
+  .hotspots__close:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  /*
+   * On a phone the screenshot is too small to hold a card over it, so the open card drops below
+   * the image, across its full width.
+   */
+  @media (max-width: 640px) {
+    .hotspots__dot {
+      width: 28px;
+      height: 28px;
+    }
+    .hotspots__spot:has(.hotspots__card) {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+    .hotspots__spot:has(.hotspots__card) .hotspots__dot {
+      left: calc(var(--x) * 100%);
+      top: calc(var(--y) * 100%);
+    }
+    .hotspots__card,
+    .hotspots__card[data-x],
+    .hotspots__card[data-y] {
+      position: relative;
+      inset: auto;
+      width: auto;
+      margin-top: 0.85rem;
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { Link } from '../lib/router'
 import { shot } from '../lib/assets'
 import { TOOLBOX } from '../content/toolbox'
 import { plateOf } from '../lib/plates'
+import { PieceSlot } from '../pieces/PieceSlot'
 import './case.css'
 
 interface GalleryItem {
@@ -50,17 +51,6 @@ const GALLERY: Partial<Record<ProjectSlug, { items: GalleryItem[]; caption?: L }
         alt: l(
           'Financial perspective: cost over income gauge, total cost by category and monthly evolution',
           'Perspectiva financiera: indicador de costo sobre ingresos, costo total por categoría y evolución mensual',
-        ),
-      },
-    ],
-  },
-  voltcare: {
-    items: [
-      {
-        shot: 'voltcare',
-        alt: l(
-          'Power BI dashboard with MTTR, net revenue, preventive share, revenue composition and demand over time',
-          'Dashboard de Power BI con MTTR, ingresos netos, porcentaje de preventivos, composición de ingresos y demanda en el tiempo',
         ),
       },
     ],
@@ -172,9 +162,15 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
       </header>
 
       <div className="wrap">
-        <div className="case__cover" style={{ '--plate-bg': plate.bg, '--plate-fg': plate.fg } as CSSProperties}>
-          <Cover slug={slug} lang={lang} />
-        </div>
+        {/* The interactive piece takes the cover's place; projects without one keep the cover. */}
+        <PieceSlot
+          slug={slug}
+          fallback={
+            <div className="case__cover" style={{ '--plate-bg': plate.bg, '--plate-fg': plate.fg } as CSSProperties}>
+              <Cover slug={slug} lang={lang} />
+            </div>
+          }
+        />
 
         <dl className="case__facts">
           {facts.map((f) => (

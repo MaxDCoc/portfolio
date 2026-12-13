@@ -149,6 +149,14 @@ const en = {
     gallery: 'Screens',
     see3d: 'See it in 3D',
   },
+  piece: {
+    label: 'Interactive demo',
+    reset: 'Start over',
+    simulation: 'This runs in your browser and follows the same rules as the real code.',
+    source: 'See the code',
+    example: 'Example data',
+    close: 'Close',
+  },
   record: {
     title: 'Track record',
     global: {
@@ -397,6 +405,14 @@ const es: Dict = {
     next: 'Próximo proyecto',
     gallery: 'Pantallas',
     see3d: 'Verlo en 3D',
+  },
+  piece: {
+    label: 'Demo interactiva',
+    reset: 'Volver a empezar',
+    simulation: 'Corre en tu navegador y sigue las mismas reglas que el código real.',
+    source: 'Ver el código',
+    example: 'Datos de ejemplo',
+    close: 'Cerrar',
   },
   record: {
     title: 'Trayectoria',

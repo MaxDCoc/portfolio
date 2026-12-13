@@ -1,0 +1,10 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { ProjectSlug } from '../content/slugs'
+
+/**
+ * One interactive piece per case study, each in its own chunk. A case only downloads its own
+ * piece, and the home page downloads none.
+ */
+export const PIECES: Partial<Record<ProjectSlug, LazyExoticComponent<ComponentType>>> = {
+  voltcare: lazy(() => import('./VoltCare')),
+}

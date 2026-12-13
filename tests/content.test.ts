@@ -5,6 +5,7 @@ import { UI } from '../src/content/ui'
 import { TOOLBOX } from '../src/content/toolbox'
 import { SITE } from '../src/content/site'
 import { LCD_CHARS } from '../src/three/lcdFont'
+import { PIECES_COPY } from '../src/content/pieces'
 
 /** Collects every string in a nested value, with its path, so rules can be applied to all copy. */
 function strings(value: unknown, path = ''): { path: string; text: string }[] {
@@ -107,6 +108,7 @@ describe('copy rules', () => {
     ...strings(UI.es, 'ui.es'),
     ...strings(PROJECT_LIST, 'projects'),
     ...strings(TOOLBOX, 'toolbox'),
+    ...strings(PIECES_COPY, 'pieces'),
   ]
 
   it('never uses em or en dashes in visible copy', () => {
@@ -169,7 +171,7 @@ describe('site facts', () => {
     // Any phone-like run of nine or more digits (spaces, dashes and a leading + allowed).
     // A pattern instead of the real number, so the number itself never lands in the repo.
     const phone = /\+?\d(?:[\s-]?\d){8,}/
-    const all = JSON.stringify({ SITE, UI, PROJECTS })
+    const all = JSON.stringify({ SITE, UI, PROJECTS, PIECES_COPY })
     expect(all.match(phone)?.[0] ?? null).toBeNull()
   })
 })

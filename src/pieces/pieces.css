@@ -1,0 +1,87 @@
+@layer components {
+  /* The frame every case-study piece sits in: one line of what to do, the piece, an optional note. */
+  .piece {
+    position: relative;
+    border-radius: var(--r-card);
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    padding: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  }
+  .piece--skeleton {
+    min-height: clamp(22rem, 12rem + 30vw, 38rem);
+    background:
+      linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--ink) 4%, transparent) 50%, transparent 70%) 0 0 / 220% 100%,
+      var(--bg-elev);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .piece--skeleton {
+      animation: piece-shimmer 1.4s var(--ease-in-out) infinite;
+    }
+  }
+  @keyframes piece-shimmer {
+    to {
+      background-position: -220% 0, 0 0;
+    }
+  }
+
+  .piece__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  }
+  .piece__how {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 620;
+    line-height: 1.3;
+  }
+  .piece__how svg {
+    flex: none;
+    color: var(--accent-text);
+  }
+
+  .piece__reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--step--1);
+    font-weight: 620;
+    transition:
+      background-color 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
+  }
+  .piece__reset:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .piece__reset:active {
+    transform: scale(0.97);
+  }
+
+  .piece__note {
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    max-width: 70ch;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .piece__note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--ink);
+    font-weight: 620;
+  }
+
+  /* Pieces built around a screenshot keep the image at full width inside the frame. */
+  .piece--image .piece__stage {
+    margin-inline: calc(clamp(1rem, 0.6rem + 1.6vw, 2rem) * -0.5);
+  }
+}
