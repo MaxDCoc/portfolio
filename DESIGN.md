@@ -75,6 +75,38 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 13. Proyectos destacados con piezas interactivas (13 de diciembre de 2026)
+
+Pedido de Max: que los proyectos tengan más información y "cosas especiales", y que el capítulo de LockIT! crezca, tomando ideas de su landing de LockIT! y de los sitios que eligió (puntos "+" sobre el producto, pestañas que se llenan, notificaciones al scrollear, slider antes/después). Diseño completo en `docs/superpowers/specs/2026-12-13-featured-projects-design.md`.
+
+**Qué cambió**
+
+- **De la pila de tarjetas a una grilla.** La lista apilada que se fijaba al scrollear se reemplazó por diez proyectos destacados en una grilla asimétrica. Cada tarjeta tiene una vista previa animada del proyecto, que queda quieta en su último cuadro con movimiento reducido.
+- **Una pieza interactiva por caso.** La pieza reemplaza la portada del caso y se carga en su propio archivo, así la home no descarga ninguna:
+  - Faro: un monitor que abre un incidente al tercer chequeo fallido y lo cierra con dos buenos, con las reglas reales del repo.
+  - carpincho: una consola que responde como `redis-cli`, con errores exactos y claves que vencen de verdad.
+  - Subastas: una puja que arranca un reloj de 20 segundos y cierra sola, y el pipeline de CI que corre al hacer push.
+  - SUSI: subir una práctica de nivel falla hasta que hay evidencia y la valida otra persona.
+  - CrowdWisdom: mismo día contra día siguiente, para ver cómo cae la correlación.
+  - DataLeak: las capas Bronze, Silver y Gold y tres preguntas reales al asistente, incluida una en la que se abstiene.
+  - Climax: registrar un servicio calcula la próxima visita y la suma a la lista de servicios a contactar.
+  - ChePrecio: escanear una etiqueta de ejemplo y compararla con la media del mercado.
+  - La Fabiana y VoltCare: capturas reales con puntos "+" que explican cada indicador.
+  - LockIT!: el slider antes/después de su landing.
+- **Capítulo de LockIT!:** puntos "+" que siguen a las piezas del modelo 3D (ESP32, servo y pestillo, reed switch, teclado y lector QR), visibles en la portada del capítulo y en el paso Firmware. Las pestañas de pasos se llenan con el scroll y llevan a cada paso. En App, Mensaje y Puerta aparece una notificación de la app que se va sola a los cinco segundos.
+- **El CV completo:** se sumaron DataLeak, la línea de embotellado y el embudo de ventas de Pareto.
+
+**Por qué así**
+
+- Quien mira tiene un par de minutos. Cada pieza muestra en segundos qué problema resolvió el proyecto, y su lógica es la del repo (con tests), no una animación decorativa.
+- Ningún dato es inventado: cada número sale del CV, de un README o del código. Lo que es de ejemplo lo dice en pantalla.
+- La primera carga sumó 8,3 KB gzip de JS (el límite era 15). three.js sigue solo en LockIT!.
+
+**Se evaluó y no se hizo**
+
+- Secuestrar el scroll fuera del capítulo de LockIT!.
+- Librerías de gráficos: los gráficos son SVG propios.
+
 ## 12. Mejora integral del 16 de noviembre de 2026
 
 Pedido de Max: mejorar todo el portfolio. Se hizo una auditoría con capturas (escritorio, celular, tema claro y oscuro) antes de tocar nada, en modo "preservar y elevar": la identidad no cambia.

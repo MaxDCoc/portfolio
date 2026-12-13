@@ -2,6 +2,8 @@
 
 Software Engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
 The home page opens with the person (hero, then About), then the final degree project (LockIT!, with the live 3D locker), then the rest of the work.
+Ten featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
+piece that replays something true about the project (a queue, a Redis-compatible CLI, a SQL agent, a price check).
 
 The build writes one HTML file per address (`/es/`, `/work/<slug>`, `/es/work/<slug>`). The app is the same bundle
 everywhere; only the head changes, so a shared link and a crawler see the right title, description and language.
@@ -25,16 +27,21 @@ npm run og         # rebuilds public/og.jpg, the social share image
 Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that ships with Windows through
 `playwright-core`, so no browser is downloaded.
 
-## Checks that run clean today (16 November 2026)
+## Checks that run clean today (13 December 2026)
 
 - `tsc --noEmit` with `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
-- 23 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
+- 50 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
   every LCD line fits 16 columns and the 5x7 font, the final project stays out of the work lists, projects
-  described from their README never use the first person, and the phone number is never published.
-- 42 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
-  final project gets close, stacked cards that stay opaque, every toolbox group visible, the HTML served for each
-  address, theme and language switching, the command palette, 404, reduced motion, print, no horizontal scroll on
-  a phone, and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on a case page.
+  described from their README never use the first person, the phone number is never published, and the logic
+  each piece replays (Faro's incident state machine, carpincho's commands, the auction close, Climax's next visit, the
+  ChePrecio price gap, the LockIT! hotspots).
+- 50 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
+  final project gets close, the ten featured cards in order, every toolbox group visible, the HTML served for each
+  address, theme and language switching, the command palette, 404, reduced motion, print, every case rendering its
+  piece, a piece that keeps its state through a language switch, no horizontal scroll on a phone (every featured
+  case at 375 px), and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on four case pages.
+  A 403 from the GitHub API (60 requests an hour per IP) is not counted as an error: the site falls back to its
+  snapshot of recent repos.
 - Lighthouse was last run on 7 November 2026, before the two redesigns (accessibility, best practices and SEO at
   100 then). It needs a browser with a GPU: in Edge or Chrome, open DevTools, pick the Lighthouse tab and run it
   on the production build.
@@ -51,6 +58,7 @@ Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that sh
 | `src/content/` | Every visible string (EN and ES), projects and toolbox. Edit here to change copy. |
 | `src/three/` | The locker scene: GLB loading, door pivots, LCD texture, scroll-driven camera. |
 | `src/components/` | Sections of the page. Each has its own stylesheet next to it. |
+| `src/pieces/` | One interactive piece per case study, each in its own chunk (`registry.ts`). Their logic lives in `src/pieces/logic/` and is unit tested. |
 | `src/styles/` | Design tokens, base styles and shared layout. |
 | `public/models/lockit.glb` | The locker, exported from Blender and optimized. |
 | `scripts/optimize-assets.mjs` | Turns raw captures from `assets-src/` into optimized images. |

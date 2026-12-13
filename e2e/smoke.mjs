@@ -44,7 +44,11 @@ async function open(path, { theme = 'dark', width = 1440, height = 900, locale =
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
   page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text())
+    if (m.type() !== 'error') return
+    // The GitHub API allows 60 requests an hour per IP and every fresh context asks again. When it
+    // says no, the site shows its snapshot (src/lib/github.ts), so that refusal is not a site error.
+    if (m.location().url.startsWith('https://api.github.com/')) return
+    errors.push(m.text())
   })
   await page.goto(BASE + path, { waitUntil: 'networkidle' })
   return { page, context, errors }
@@ -219,7 +223,63 @@ const scrollTop = (page, selector) =>
   await context.close()
 }
 
+// ---------------------------------------------------------------- interactive pieces
+// Mirrors FEATURED_ORDER in src/content/projects.ts, plus LockIT!, which has its own chapter.
+const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'la-fabiana', 'voltcare', 'lockit']
+{
+  const missing = []
+  const noisy = []
+  for (const slug of PIECE_CASES) {
+    const { page, context, errors } = await open(`/work/${slug}`)
+    const found = await page.waitForSelector('[data-piece]', { timeout: 8000 }).then(
+      () => true,
+      () => false,
+    )
+    await page.waitForTimeout(600)
+    if (!found) missing.push(slug)
+    if (errors.length) noisy.push(`${slug}: ${errors[0]}`)
+    await context.close()
+  }
+  check('pieces: every featured case renders its piece', missing.length === 0, missing.join(', '))
+  check('pieces: no console errors on the cases', noisy.length === 0, noisy.slice(0, 2).join(' | '))
+}
+{
+  const { page, context, errors } = await open('/work/carpincho')
+  await page.waitForSelector('.cli__input')
+  const lines = () => page.locator('.cli__log li').count()
+  const before = await lines()
+  await page.fill('.cli__input', 'SET a 1')
+  await page.press('.cli__input', 'Enter')
+  await page.waitForTimeout(300)
+  const after = await lines()
+  await page.getByRole('button', { name: 'Cambiar a español' }).click()
+  await page.waitForTimeout(800)
+  const es = await page.locator('[data-piece]').count()
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.waitForTimeout(800)
+  const back = await lines()
+  const sets = await page.locator('.cli__log li', { hasText: 'SET a 1' }).count()
+  const state = { before, after, es, back, sets }
+  check(
+    'pieces survive a language switch',
+    after === before + 1 && es === 1 && back <= after && sets <= 1 && errors.length === 0,
+    JSON.stringify(state) + (errors.length ? ' ' + errors[0] : ''),
+  )
+  await context.close()
+}
+
 // ---------------------------------------------------------------- no horizontal overflow on a phone
+{
+  const wide = []
+  for (const slug of PIECE_CASES) {
+    const { page, context } = await open(`/work/${slug}`, { width: 375, height: 812 })
+    await page.waitForTimeout(1000)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    if (overflow > 1) wide.push(`${slug}=${overflow}`)
+    await context.close()
+  }
+  check('mobile: no horizontal scroll on every featured case', wide.length === 0, wide.join(', '))
+}
 for (const path of ['/', '/es/', '/work/lockit', '/work/crowdwisdom', '/work/c45', '/work/faro', '/work/carpincho']) {
   const { page, context } = await open(path, { width: 390, height: 844 })
   await page.waitForTimeout(1200)
@@ -236,6 +296,9 @@ for (const [label, path, theme] of [
   ['home light', '/', 'light'],
   ['home es', '/es/', 'dark'],
   ['case', '/work/crowdwisdom', 'dark'],
+  ['case faro', '/work/faro', 'dark'],
+  ['case carpincho', '/work/carpincho', 'light'],
+  ['case dataleak', '/work/dataleak', 'dark'],
 ]) {
   const { page, context } = await open(path, { theme })
   await page.waitForTimeout(2500)
