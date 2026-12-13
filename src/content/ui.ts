@@ -69,6 +69,27 @@ const en = {
     hintTouch: 'Tap a door',
     lcd: ['LOCKIT! READY', 'PICK A DOOR'] as [string, string],
     lcdOpen: ['DOOR OPEN', 'TAKE YOUR PARCEL'] as [string, string],
+    rail: 'Steps of the chapter',
+    spots: {
+      esp32: {
+        title: 'ESP32',
+        body: 'The board that runs the locker, programmed in C++. It reads the QR scanner and the keypad and checks the code before anything opens.',
+      },
+      lock: { title: 'Servo and latch', body: 'With a valid code, the servo turns and releases the latch of the door.' },
+      sensor: {
+        title: 'KY-025 sensor',
+        body: 'A magnetic reed switch that confirms the door is shut again. The locker reports it back to the platform.',
+      },
+      keypad: { title: 'Keypad', body: 'One of the two ways to open: you type the six digit pickup PIN.' },
+      scanner: { title: 'QR scanner', body: 'The other way: you hold the QR code from the app up to the scanner.' },
+    },
+    notify: {
+      from: 'LockIT!',
+      now: 'now',
+      app: 'Courier on the way',
+      mqtt: 'Your parcel is in your locker. We sent you the code to open it.',
+      door: "You open it and it's yours.",
+    },
     steps: [
       {
         id: 'app',
@@ -326,6 +347,27 @@ const es: Dict = {
     hintTouch: 'Tocá una puerta',
     lcd: ['LOCKIT! LISTO', 'ELEGI UNA PUERTA'] as [string, string],
     lcdOpen: ['PUERTA ABIERTA', 'RETIRE SU ENVIO'] as [string, string],
+    rail: 'Pasos del capítulo',
+    spots: {
+      esp32: {
+        title: 'ESP32',
+        body: 'La placa que maneja el locker, programada en C++. Lee el lector QR y el teclado y valida el código antes de abrir nada.',
+      },
+      lock: { title: 'Servo y pestillo', body: 'Con un código válido, el servo gira y libera el pestillo de la puerta.' },
+      sensor: {
+        title: 'Sensor KY-025',
+        body: 'Un reed switch magnético que confirma que la puerta volvió a cerrarse. El locker se lo avisa a la plataforma.',
+      },
+      keypad: { title: 'Teclado', body: 'Una de las dos formas de abrir: tipeás el PIN de retiro de seis dígitos.' },
+      scanner: { title: 'Lector QR', body: 'La otra forma: acercás el código QR de la app al lector.' },
+    },
+    notify: {
+      from: 'LockIT!',
+      now: 'ahora',
+      app: 'Repartidor en camino',
+      mqtt: 'Tu paquete llegó a tu locker. Te mandamos el código para abrirlo.',
+      door: 'Lo abrís y es tuyo.',
+    },
     steps: [
       {
         id: 'app',

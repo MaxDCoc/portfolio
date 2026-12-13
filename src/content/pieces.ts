@@ -552,6 +552,39 @@ export const LA_FABIANA: HotspotCopy & { live: L } = {
   ],
 }
 
+/** LockIT!: the before and after comparison from the project's landing page. */
+export const LOCKIT = {
+  instruction: l(
+    'Drag the bar to compare a delivery to your home with a delivery to a locker.',
+    'Mové la barra y compará un envío a tu casa con un envío a un locker.',
+  ),
+  range: l('Compare without LockIT! and with LockIT!', 'Comparar sin LockIT! y con LockIT!'),
+  before: {
+    tag: l('Without LockIT!', 'Sin LockIT!'),
+    title: l('Delivery notice', 'Aviso de visita'),
+    lines: [
+      l('We came by at 11:20 and nobody was home.', 'Pasamos a las 11:20 y no había nadie en el domicilio.'),
+      l('Second attempt: tomorrow, between 9:00 and 18:00.', 'Segundo intento: mañana, entre las 9 y las 18.'),
+    ],
+    stamp: l('Not home', 'Ausente'),
+    points: [
+      l('You wait at home all day.', 'Esperás en casa todo el día.'),
+      l("If you're out, the parcel goes back to the depot.", 'Si no estás, el paquete vuelve al depósito.'),
+      l('The second attempt is another day.', 'El segundo intento es otro día.'),
+    ],
+  },
+  after: {
+    tag: l('With LockIT!', 'Con LockIT!'),
+    title: l('Your parcel is waiting at the locker', 'Tu paquete te espera en el locker'),
+    body: l('Pick it up whenever you like with your QR or PIN.', 'Retiralo cuando quieras con tu QR o PIN.'),
+    points: [
+      l('You get on with your day.', 'Seguís con tu día.'),
+      l('We let you know when it arrives.', 'Te avisamos cuando llega.'),
+      l('You pick it up when it suits you.', 'Lo retirás cuando te queda bien.'),
+    ],
+  },
+}
+
 /** Every piece's copy, so the content tests can check it like the rest of the site. */
 export const PIECES_COPY = {
   voltcare: VOLTCARE,
@@ -564,4 +597,5 @@ export const PIECES_COPY = {
   climax: CLIMAX,
   cheprecio: CHEPRECIO,
   'la-fabiana': LA_FABIANA,
+  lockit: LOCKIT,
 }

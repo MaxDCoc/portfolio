@@ -3,6 +3,7 @@ import { initialHealth, observe, POLICY, type HealthState } from '../src/pieces/
 import { createStore, run } from '../src/pieces/logic/carpincho'
 import { INTERVAL_MONTHS, daysUntil, nextService, toContact, urgency } from '../src/pieces/logic/climax'
 import { percentDiff } from '../src/pieces/logic/cheprecio'
+import { hotspotVisible } from '../src/lib/hotspot'
 import { bid, open, tick } from '../src/pieces/logic/auction'
 
 /** Applies a run of check results and returns every state and event, in order. */
@@ -237,5 +238,17 @@ describe('auction: bids and the automatic close', () => {
     expect(a.closed).toBe(true)
     expect(a.price).toBe(100)
     expect(a.log.at(-1)).toMatchObject({ kind: 'rejected', reason: 'closed' })
+  })
+})
+
+describe('lockit: which hotspots can be seen', () => {
+  it('shows a point inside the view that faces the camera', () => {
+    expect(hotspotVisible({ x: 0, y: 0, z: 0.5 }, 1)).toBe(true)
+  })
+
+  it('hides a point outside the view, past the far plane or facing away', () => {
+    expect(hotspotVisible({ x: 1.2, y: 0, z: 0.5 }, 1)).toBe(false)
+    expect(hotspotVisible({ x: 0, y: 0, z: 1.2 }, 1)).toBe(false)
+    expect(hotspotVisible({ x: 0, y: 0, z: 0.5 }, -0.1)).toBe(false)
   })
 })

@@ -14,6 +14,7 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
+  Quaternion,
   Raycaster,
   Scene,
   SRGBColorSpace,
@@ -27,6 +28,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { gsap } from '../lib/smooth'
 import { clamp, damp, lerp, smoothstep } from '../lib/motion'
 import { createLcd, type LcdDisplay } from './lcdFont'
+import { hotspotVisible } from '../lib/hotspot'
 
 /**
  * The LockIT! locker, loaded from the GLB exported from Max's Blender file.
@@ -36,6 +38,26 @@ import { createLcd, type LcdDisplay } from './lcdFont'
  */
 
 export type DoorId = 'small1' | 'small2' | 'medium' | 'medium2' | 'large'
+export type HotspotId = 'esp32' | 'lock' | 'sensor' | 'keypad' | 'scanner'
+export interface HotspotPoint {
+  id: HotspotId
+  /** Pixels from the top left of the canvas. */
+  x: number
+  y: number
+  visible: boolean
+}
+
+/**
+ * The parts that carry a "+" in the chapter. The servo and the KY-025 sit a few millimetres apart,
+ * so their anchors are nudged apart (in model units, before the scale) to keep the dots separate.
+ */
+const HOTSPOTS: { id: HotspotId; match: RegExp; nudge: [number, number, number] }[] = [
+  { id: 'esp32', match: /^ESP32_/, nudge: [0, 0, 0] },
+  { id: 'lock', match: /^(Medium_Servo|Medium_Latch)/, nudge: [0, -0.014, 0] },
+  { id: 'sensor', match: /^Medium_KY025/, nudge: [0, 0.014, 0] },
+  { id: 'keypad', match: /^(Keypad_|Key_)/, nudge: [0, 0, 0] },
+  { id: 'scanner', match: /^QR_/, nudge: [0, 0, 0] },
+]
 type Focus = 'none' | 'panel' | 'electronics' | 'lock'
 type GroupId = 'shell' | 'doors' | 'panel' | 'electronics' | 'lock' | 'interior' | 'cam' | 'logo' | 'misc'
 type Theme = 'light' | 'dark'
@@ -128,6 +150,8 @@ export interface SceneOptions {
   initialLcd: [string, string]
   onProgress?: (ratio: number) => void
   onDoorChange?: (id: DoorId, open: boolean) => void
+  /** Called once per rendered frame with where each hotspot part lands on the canvas. */
+  onHotspots?: (spots: HotspotPoint[]) => void
 }
 
 export interface SceneHandle {
@@ -205,6 +229,18 @@ export async function createLockerScene(canvas: HTMLCanvasElement, opts: SceneOp
     }
     meshes.push(mesh)
   })
+
+  // Each hotspot follows the centre of its meshes, so it rides along with doors and the assembly.
+  const anchors = HOTSPOTS.map((h) => ({
+    id: h.id,
+    nudge: new Vector3(...h.nudge),
+    parts: meshes
+      .filter((m) => h.match.test(m.name))
+      .map((m) => {
+        m.geometry.computeBoundingBox()
+        return { mesh: m, center: m.geometry.boundingBox!.getCenter(new Vector3()) }
+      }),
+  })).filter((a) => a.parts.length > 0)
 
   const holder = new Group()
   holder.add(model)
@@ -420,6 +456,33 @@ export async function createLockerScene(canvas: HTMLCanvasElement, opts: SceneOp
     mat.depthWrite = solid
   }
 
+  const spotPoint = new Vector3()
+  const spotPart = new Vector3()
+  const spotFront = new Vector3()
+  const spotToCam = new Vector3()
+  const modelQuat = new Quaternion()
+  const modelScale = new Vector3()
+  const projectHotspots = (): HotspotPoint[] => {
+    model.getWorldQuaternion(modelQuat)
+    model.getWorldScale(modelScale)
+    // The panel, the keypad and the scanner all face the model's +Z.
+    spotFront.set(0, 0, 1).applyQuaternion(modelQuat)
+    return anchors.map((a) => {
+      spotPoint.set(0, 0, 0)
+      for (const p of a.parts) spotPoint.add(spotPart.copy(p.center).applyMatrix4(p.mesh.matrixWorld))
+      spotPoint.divideScalar(a.parts.length)
+      spotPoint.add(spotPart.copy(a.nudge).multiply(modelScale).applyQuaternion(modelQuat))
+      const facing = spotToCam.copy(camera.position).sub(spotPoint).normalize().dot(spotFront)
+      spotPoint.project(camera)
+      return {
+        id: a.id,
+        x: ((spotPoint.x + 1) / 2) * state.width,
+        y: ((1 - spotPoint.y) / 2) * state.height,
+        visible: hotspotVisible(spotPoint, facing),
+      }
+    })
+  }
+
   const update = (time: number, deltaMs: number) => {
     if (!state.visible || document.hidden) return
     const dt = clamp(deltaMs / 1000, 0, 0.05)
@@ -491,6 +554,7 @@ export async function createLockerScene(canvas: HTMLCanvasElement, opts: SceneOp
     lcd.update(dt)
 
     renderer.render(scene, camera)
+    if (opts.onHotspots) opts.onHotspots(projectHotspots())
   }
   // Compile every shader program in parallel before the first frame, so nothing stalls mid-scroll.
   await renderer.compileAsync(scene, camera).catch(() => undefined)
