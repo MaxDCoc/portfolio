@@ -1,8 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { useI18n } from '../lib/i18n'
 import { Fade, RevealText } from './Reveal'
 import { toast } from './Toaster'
 import './about.css'
+
+// The sticker wall carries three icons and sits below the fold, so it loads on its own.
+const StickerBoard = lazy(() => import('./fx/Stickers').then((m) => ({ default: m.StickerBoard })))
 
 const BOCA = 'Boca Juniors'
 
@@ -55,6 +58,17 @@ export function About() {
             </div>
           ))}
         </dl>
+
+        <Suspense
+          fallback={
+            <div className="stickers">
+              <p className="stickers__hint">{t.fx.stickersHint}</p>
+              <div className="stickers__board" />
+            </div>
+          }
+        >
+          <StickerBoard items={t.fx.stickers} hint={t.fx.stickersHint} />
+        </Suspense>
       </div>
     </section>
   )

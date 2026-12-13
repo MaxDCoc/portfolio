@@ -75,6 +75,41 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 14. Detalles tomados de las referencias (13 de diciembre de 2026)
+
+Pedido de Max: sumar muchos más elementos estéticos de su landing de LockIT! y de los sitios que eligió, algo de cada uno. Los efectos viven en `src/components/fx/` y su lógica pura en `src/lib/fx.ts`, con tests.
+
+**Qué tomé de cada sitio**
+
+- **Landing de LockIT! (localhost:8081):** la marquesina que acelera con el scroll, cambia de sentido al subir y se inclina con la velocidad; el muro de stickers que se arrastran; el sello de texto que gira; los links del nav que se "decodifican" al pasar el mouse.
+- **ai-robots.apps.mdxpreview.xyz:** no se pudo abrir. El dominio no resuelve (ni el subdominio, ni el dominio raíz, ni www), así que no hay nada tomado de ahí.
+- **Apocalypse Coffee:** un manifiesto que se enciende palabra por palabra mientras se lee, con resaltador naranja, tachado y subrayado de marcador.
+- **BLUNT:** ese mismo bloque entra y sale con un desvanecido en los bordes y un parallax leve.
+- **IGIN:** la banda de la marquesina, inclinada y con los bordes curvos.
+- **Oxvo (plantilla studio max commerce 3D):** la palabra gigante y hueca detrás del producto que cambia con cada capítulo. Ahora el nombre de cada paso aparece detrás del locker.
+- **Awwwards:** al scrollear, el nav se condensa en una píldora flotante.
+- **Webby (ganadores de sitios web):** en el índice de proyectos, una píldora se desliza hasta el filtro activo.
+- **CSS Design Awards:** el sello circular que gira (más rápido cuando se scrollea) y la luz que sigue al puntero en las tarjetas destacadas.
+- **Web Design Awards:** la fila de cifras grandes. En la celda de Huawei, 179 equipos, 48 países y más de 210.000 participantes cuentan hacia arriba la primera vez que se ven.
+- **A' Design Award:** la etiqueta vertical tipo afiche en la celda del premio.
+- **Orpetron:** los anillos de puntaje, convertidos en un botón para volver arriba que muestra cuánto se leyó de la página. Se esconde al llegar al pie, donde ya hay otro.
+- **Expo App Awards 2026:** el título fantasma gigante, como la marca "COCITO" en puntos al pie de la página, y la medalla que se inclina hacia el puntero (tarjetas destacadas y celda del premio).
+- **Extras:** el nombre del hero pierde peso y se ensancha cerca del puntero (la tipografía cinética de las galerías de premios), la barra de scroll es naranja y la consola saluda con el link al código.
+
+**Reglas que se mantuvieron**
+
+- Una sola marquesina en toda la página.
+- Con movimiento reducido todo queda quieto, y el texto está siempre completo en el DOM: los efectos pintan encima o lo acompañan con `aria-hidden`.
+- Ningún listener de scroll en `window`: ScrollTrigger, IntersectionObserver y el ticker de GSAP.
+- Ningún dato nuevo: las cifras del premio y los stickers salen del texto que ya estaba en Sobre mí y en la trayectoria.
+- La primera carga sumó unos 4 KB gzip de JS. El muro de stickers, con sus tres íconos, se carga aparte.
+
+**Se evaluó y no se hizo**
+
+- El preloader con contador "100%" de la landing: demora la primera pintura.
+- Un cursor propio: empeora la accesibilidad y no aporta.
+- La línea roja de IGIN que cruza la página dibujándose con el scroll: competía con el capítulo de LockIT!, que ya es la pieza con scroll fuerte.
+
 ## 13. Proyectos destacados con piezas interactivas (13 de diciembre de 2026)
 
 Pedido de Max: que los proyectos tengan más información y "cosas especiales", y que el capítulo de LockIT! crezca, tomando ideas de su landing de LockIT! y de los sitios que eligió (puntos "+" sobre el producto, pestañas que se llenan, notificaciones al scrollear, slider antes/después). Diseño completo en `docs/superpowers/specs/2026-12-13-featured-projects-design.md`.

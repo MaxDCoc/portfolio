@@ -30,11 +30,12 @@ Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that sh
 ## Checks that run clean today (13 December 2026)
 
 - `tsc --noEmit` with `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
-- 50 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
+- 62 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
   every LCD line fits 16 columns and the 5x7 font, the final project stays out of the work lists, projects
   described from their README never use the first person, the phone number is never published, and the logic
   each piece replays (Faro's incident state machine, carpincho's commands, the auction close, Climax's next visit, the
-  ChePrecio price gap, the LockIT! hotspots).
+  ChePrecio price gap, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
+  text scramble, the letter weights near the pointer, the sticker bounds, the count-up and the lit words).
 - 50 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
   final project gets close, the ten featured cards in order, every toolbox group visible, the HTML served for each
   address, theme and language switching, the command palette, 404, reduced motion, print, every case rendering its

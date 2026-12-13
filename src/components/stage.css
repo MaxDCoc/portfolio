@@ -40,6 +40,35 @@
     inset: 0;
     z-index: 1;
   }
+
+  /* Oxvo's ghost word: the step being told, huge and hollow behind the locker. */
+  .stage__ghost {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    z-index: 0;
+    translate: 0 -50%;
+    text-align: center;
+    font-size: min(calc(150vw / var(--len)), 34vh);
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 30%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage__ghost {
+      animation: ghost-in 0.8s var(--ease-out) both;
+    }
+  }
+  @keyframes ghost-in {
+    from {
+      opacity: 0;
+      transform: translateY(6%) scale(0.96);
+    }
+  }
   .stage__gl {
     position: absolute;
     inset: 0;

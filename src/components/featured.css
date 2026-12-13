@@ -14,6 +14,7 @@
   .feat__item {
     display: grid;
     min-width: 0;
+    perspective: 1100px;
   }
 
   .feat__card {
@@ -32,7 +33,21 @@
     color: var(--card-fg);
     text-decoration: none;
     overflow: clip;
-    transition: transform var(--dur-2) var(--ease-out);
+    transition: transform var(--dur-2) var(--ease-out), rotate 0.3s var(--ease-out);
+  }
+  /* A soft light that follows the pointer across the card (useTilt sets --gx and --gy). */
+  .feat__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(26rem circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--card-fg) 13%, transparent), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+  .feat__card:hover::after {
+    opacity: 1;
   }
   .feat__card[data-tone='light'] {
     --card-accent: #b04a00;

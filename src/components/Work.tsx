@@ -22,6 +22,8 @@ export function Work() {
   const flipState = useRef<unknown>(null)
   const [filter, setFilter] = useState<Kind | 'all'>('all')
   const [peek, setPeek] = useState<ProjectSlug | null>(null)
+  const filtersRef = useRef<HTMLDivElement>(null)
+  const glideRef = useRef<HTMLSpanElement>(null)
 
   const kinds = useMemo(() => Array.from(new Set(REST.flatMap((p) => p.kinds))), [])
   const visible = (p: Project) => filter === 'all' || p.kinds.includes(filter)
@@ -51,6 +53,25 @@ export function Work() {
       onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.2 }),
     })
   }, [filter])
+
+  // A dark pill slides under the active filter, so the change reads as one movement.
+  useLayoutEffect(() => {
+    const box = filtersRef.current
+    const glide = glideRef.current
+    if (!box || !glide) return
+    const place = () => {
+      const on = box.querySelector<HTMLElement>('[aria-pressed="true"]')
+      if (!on) return
+      glide.style.width = `${on.offsetWidth}px`
+      glide.style.height = `${on.offsetHeight}px`
+      glide.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`
+      box.dataset.glide = 'true'
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    box.querySelectorAll('.filter').forEach((b) => ro.observe(b))
+    return () => ro.disconnect()
+  }, [filter, lang])
 
   // The peek preview follows the pointer on devices that can hover.
   useEffect(() => {
@@ -83,7 +104,8 @@ export function Work() {
         <div className="index">
           <div className="index__head">
             <h3 className="h3 index__title">{t.work.more}</h3>
-            <div className="filters" role="group" aria-label={t.a11y.filter}>
+            <div className="filters" role="group" aria-label={t.a11y.filter} ref={filtersRef}>
+              <span className="filters__glide" ref={glideRef} aria-hidden="true" />
               {(['all', ...kinds] as (Kind | 'all')[]).map((k) => (
                 <button
                   key={k}

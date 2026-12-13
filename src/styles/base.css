@@ -57,6 +57,8 @@
   html {
     background: var(--bg);
     scroll-padding-top: calc(var(--nav-h) + 1rem);
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg-sunk);
   }
 
   body {

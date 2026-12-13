@@ -7,6 +7,7 @@ import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
 import { plateOf } from '../lib/plates'
 import { Mini } from './minis/Minis'
+import { useTilt } from './fx/Fx'
 import './featured.css'
 
 type Surface = 'plate' | 'surface' | 'sunk' | 'lcd' | 'accent'
@@ -28,6 +29,8 @@ function FeaturedCard({ project }: { project: Project }) {
   // Hovering or focusing a card plays its preview again, as a hint that the case can be touched.
   const [take, setTake] = useState(0)
   const replay = () => setTake((n) => n + 1)
+  // The card leans toward the pointer and a soft light follows it (Expo awards tile, CSSDA cards).
+  const tilt = useTilt(5)
 
   return (
     <li className="feat__item" style={{ gridArea: slug }}>
@@ -42,6 +45,7 @@ function FeaturedCard({ project }: { project: Project }) {
         style={{ '--plate-bg': plate.bg, '--plate-fg': plate.fg } as CSSProperties}
         onPointerEnter={replay}
         onFocus={replay}
+        {...tilt}
       >
         <div className="feat__mini" aria-hidden="true">
           <Mini key={take} slug={slug} />

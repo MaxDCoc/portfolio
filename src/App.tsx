@@ -7,6 +7,7 @@ import { PaletteProvider } from './components/CommandPalette'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Contact'
 import { Toaster } from './components/Toaster'
+import { TopRing } from './components/fx/Fx'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 
@@ -39,6 +40,7 @@ function Shell() {
         {route.name === 'notfound' && <NotFound />}
       </main>
       <Footer />
+      <TopRing label={t.footer.top} />
       <Toaster />
     </>
   )

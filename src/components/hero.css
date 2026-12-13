@@ -42,7 +42,7 @@
     letter-spacing: -0.035em;
     line-height: 0.86;
   }
-  .hero__name span {
+  .hero__name > span {
     display: block;
   }
   .hero__lead {
@@ -158,10 +158,10 @@
 
   /* One entrance on load. Transform only, so the largest paint is never delayed. */
   @media (prefers-reduced-motion: no-preference) {
-    .hero__name span {
+    .hero__name > span {
       animation: hero-rise 0.9s var(--ease-out) both;
     }
-    .hero__name span + span {
+    .hero__name > span + span {
       animation-delay: 0.08s;
     }
     .hero__door {
@@ -173,6 +173,10 @@
     }
     .hero__plate {
       animation: hero-rise 0.8s var(--ease-out) 0.35s both;
+    }
+    /* Letters settle back slowly after the pointer leaves (see useProximityType). */
+    .hero__name [data-ch] {
+      transition: font-variation-settings 0.5s var(--ease-out);
     }
   }
   @keyframes hero-rise {

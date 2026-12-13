@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, DownloadSimple } from '@phosphor-icons/react'
 import { Link } from '../lib/router'
 import { useI18n } from '../lib/i18n'
@@ -6,6 +6,7 @@ import { localTime } from '../lib/format'
 import { shot } from '../lib/assets'
 import { SITE } from '../content/site'
 import { Magnetic } from './Magnetic'
+import { Letters, SpinBadge, useProximityType } from './fx/Fx'
 import './hero.css'
 
 /**
@@ -16,6 +17,8 @@ export function Hero() {
   const { t, lang } = useI18n()
   const portrait = shot('portrait')
   const [now, setNow] = useState(() => new Date())
+  const nameRef = useRef<HTMLHeadingElement>(null)
+  useProximityType(nameRef)
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 30_000)
@@ -27,8 +30,13 @@ export function Hero() {
       <div className="wrap hero__grid">
         <div className="hero__copy">
           <p className="hero__role">{t.hero.role}</p>
-          <h1 className="hero__name display">
-            <span>Maximiliano</span> <span>Cocito</span>
+          <h1 className="hero__name display" ref={nameRef} aria-label="Maximiliano Cocito">
+            <span>
+              <Letters word="Maximiliano" />
+            </span>{' '}
+            <span>
+              <Letters word="Cocito" />
+            </span>
           </h1>
           <p className="hero__lead">{t.hero.lead}</p>
           <div className="hero__cta">
@@ -56,6 +64,7 @@ export function Hero() {
           <div className="hero__door" aria-hidden="true">
             <i className="hero__handle" />
           </div>
+          <SpinBadge label={t.nav.contact} text={t.fx.badge} />
           {portrait && (
             <img
               className="hero__portrait"

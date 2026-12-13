@@ -18,9 +18,34 @@
     margin-bottom: 1.5rem;
   }
   .filters {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+  }
+  /* Webby winners' filter pills: one dark pill slides to whichever filter is on. */
+  .filters__glide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .filters[data-glide] .filters__glide {
+    opacity: 1;
+  }
+  .filters[data-glide] .filter[aria-pressed='true'] {
+    background: transparent;
+  }
+  .filter {
+    position: relative;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .filters[data-glide] .filters__glide {
+      transition: transform 0.5s var(--ease-out), width 0.5s var(--ease-out), height 0.5s var(--ease-out);
+    }
   }
   .filter {
     cursor: pointer;

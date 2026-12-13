@@ -5,6 +5,7 @@ import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
 import { pauseScroll } from '../lib/smooth'
 import { usePalette } from './CommandPalette'
+import { Scramble } from './fx/Fx'
 import './nav.css'
 
 const LINKS = ['about', 'lockit', 'work', 'record', 'contact'] as const
@@ -101,7 +102,7 @@ export function Nav() {
           <nav className="nav__links" aria-label={t.a11y.mainNav}>
             {LINKS.map((id) => (
               <Link key={id} to="/" hash={id} className="nav__link" aria-current={active === id ? 'true' : undefined}>
-                {labels[id]}
+                <Scramble text={labels[id]} />
               </Link>
             ))}
           </nav>

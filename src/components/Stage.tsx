@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, Package, Plus, X } from '@phosphor-icons/react'
 import { Link } from '../lib/router'
 import { useI18n } from '../lib/i18n'
@@ -293,6 +293,16 @@ export function Stage() {
         <div className="stage__name" ref={nameRef} aria-hidden="true">
           <p className="stage__title display">LockIT!</p>
         </div>
+        {step >= 0 && (
+          <p
+            key={step}
+            className="stage__ghost display"
+            aria-hidden="true"
+            style={{ '--len': t.story.steps[step].title.length } as CSSProperties}
+          >
+            {t.story.steps[step].title}
+          </p>
+        )}
 
         <div className="stage__canvas">
           {posterLandscape && (

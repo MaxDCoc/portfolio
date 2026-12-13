@@ -9,6 +9,7 @@ import { prefersReducedMotion } from '../lib/motion'
 import { Magnetic } from './Magnetic'
 import { RevealText } from './Reveal'
 import { toast } from './Toaster'
+import { Wordmark } from './fx/Fx'
 import './contact.css'
 
 function copyEmail(message: string) {
@@ -143,6 +144,7 @@ export function Footer() {
   const { t } = useI18n()
   return (
     <footer className="footer">
+      <Wordmark word="COCITO" />
       <div className="wrap footer__inner">
         <p>{t.footer.rights}</p>
         <p className="muted">{t.footer.built}</p>

@@ -44,6 +44,11 @@ export function stopSmooth(): void {
   tick = null
 }
 
+/** Scroll speed in pixels per frame, signed (negative going up). Zero without smooth scrolling. */
+export function scrollVelocity(): number {
+  return lenis?.velocity ?? 0
+}
+
 export function scrollToY(y: number, immediate = false): void {
   if (lenis) lenis.scrollTo(y, { immediate, duration: 1.2 })
   else window.scrollTo({ top: y, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' })

@@ -1,12 +1,15 @@
 import { siHuawei } from 'simple-icons'
 import { useI18n } from '../lib/i18n'
 import { Fade, RevealText } from './Reveal'
+import { CountUp, useTilt } from './fx/Fx'
 import './record.css'
 
 /** Seven cells for seven facts, so the bento grid has no empty tile. */
 export function TrackRecord() {
   const { t } = useI18n()
   const r = t.record
+  // The award cell leans toward the pointer like a medal in a case (Expo App Awards).
+  const tilt = useTilt(6)
 
   return (
     <section className="section record" id="record" aria-labelledby="record-title">
@@ -16,7 +19,11 @@ export function TrackRecord() {
         </RevealText>
 
         <div className="bento">
-          <Fade as="article" className="cell cell--global">
+          <Fade as="article" className="cell cell--global" {...tilt}>
+            {/* A tall poster label down the edge, as on the A' Design Award category pages. */}
+            <span className="cell__tag" aria-hidden="true">
+              {t.fx.awardTag}
+            </span>
             <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
               <path d={siHuawei.path} />
             </svg>
@@ -24,6 +31,17 @@ export function TrackRecord() {
               <p className="cell__num cell__num--xl dot">{r.global.value}</p>
               <h3 className="cell__title">{r.global.title}</h3>
               <p className="cell__body">{r.global.body}</p>
+              {/* The body already says these figures; the row counts them up (Web Design Awards). */}
+              <div className="cell__stats" aria-hidden="true">
+                {t.fx.stats.map((s) => (
+                  <div key={s.label}>
+                    <span className="cell__stat dot">
+                      <CountUp value={s.value} plus={s.plus} />
+                    </span>
+                    <span className="cell__stat-label">{s.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </Fade>
 

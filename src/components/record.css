@@ -55,8 +55,46 @@
   .cell--global {
     grid-area: global;
     min-height: 31rem;
+    padding-right: clamp(3rem, 5vw, 4.25rem);
     background: var(--accent);
     color: var(--on-accent);
+    transition: rotate 0.35s var(--ease-out);
+  }
+  .record .bento {
+    perspective: 1400px;
+  }
+  .cell__tag {
+    position: absolute;
+    top: clamp(1.25rem, 2.2vw, 2rem);
+    right: clamp(0.9rem, 1.6vw, 1.4rem);
+    writing-mode: vertical-rl;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cell__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
+  .cell__stats > div {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .cell__stat {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cell__stat-label {
+    font-size: var(--step--1);
+    font-weight: 600;
   }
   .cell--latam {
     grid-area: latam;

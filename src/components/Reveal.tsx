@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
+import { useEffect, useRef, type ElementType, type PointerEventHandler, type ReactNode } from 'react'
 import { gsap, loadSplitText } from '../lib/smooth'
 import { prefersReducedMotion } from '../lib/motion'
 
@@ -68,10 +68,12 @@ interface FadeProps {
   children: ReactNode
   /** Seconds. */
   delay?: number
+  onPointerMove?: PointerEventHandler<HTMLElement>
+  onPointerLeave?: PointerEventHandler<HTMLElement>
 }
 
 /** A restrained block reveal: a short rise and fade, once. */
-export function Fade({ as: Tag = 'div', className, children, delay = 0 }: FadeProps) {
+export function Fade({ as: Tag = 'div', className, children, delay = 0, onPointerMove, onPointerLeave }: FadeProps) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -93,7 +95,7 @@ export function Fade({ as: Tag = 'div', className, children, delay = 0 }: FadePr
   }, [delay])
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
       {children}
     </Tag>
   )
