@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { initialHealth, observe, POLICY, type HealthState } from '../src/pieces/logic/faro'
 import { createStore, run } from '../src/pieces/logic/carpincho'
-import { INTERVAL_MONTHS, nextService } from '../src/pieces/logic/climax'
+import { INTERVAL_MONTHS, daysUntil, nextService, toContact, urgency } from '../src/pieces/logic/climax'
+import { percentDiff } from '../src/pieces/logic/cheprecio'
 import { bid, open, tick } from '../src/pieces/logic/auction'
 
 /** Applies a run of check results and returns every state and event, in order. */
@@ -171,6 +172,42 @@ describe('climax: the next maintenance date', () => {
   it('clamps to the end of a shorter month, like relativedelta', () => {
     expect(iso(nextService(day('2026-01-31'), 'repair'))).toBe('2026-04-30')
     expect(iso(nextService(day('2027-08-31'), 'service'))).toBe('2029-02-28')
+  })
+})
+
+describe('climax: the services to contact', () => {
+  const day = (s: string) => new Date(`${s}T00:00:00Z`)
+  const today = day('2026-12-13')
+
+  it('counts whole days to the next visit, negative once it is late', () => {
+    expect(daysUntil(day('2026-12-18'), today)).toBe(5)
+    expect(daysUntil(day('2026-12-13'), today)).toBe(0)
+    expect(daysUntil(day('2026-12-09'), today)).toBe(-4)
+  })
+
+  it('keeps the visits due within 30 days, late ones included, soonest first', () => {
+    const items = [
+      { id: 'a', next: day('2027-01-02') },
+      { id: 'b', next: day('2027-01-12') },
+      { id: 'c', next: day('2027-01-13') },
+      { id: 'd', next: day('2026-12-01') },
+    ]
+    expect(toContact(items, today).map((i) => i.id)).toEqual(['d', 'a', 'b'])
+  })
+
+  it('labels a visit late, due within a week or later, as the app chips do', () => {
+    expect(urgency(-1)).toBe('overdue')
+    expect(urgency(0)).toBe('soon')
+    expect(urgency(7)).toBe('soon')
+    expect(urgency(8)).toBe('later')
+  })
+})
+
+describe('cheprecio: the gap to the market price', () => {
+  it('returns the percentage over or under the mean, with two decimals', () => {
+    expect(percentDiff(125_000, 100_000)).toBe(25)
+    expect(percentDiff(429_000, 548_000)).toBe(-21.72)
+    expect(percentDiff(100_000, 100_000)).toBe(0)
   })
 })
 

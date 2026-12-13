@@ -1,0 +1,290 @@
+@layer components {
+  .clx {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .clx__form,
+  .clx__board {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+  }
+  .clx__form {
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .clx__board {
+    background: var(--bg-sunk);
+  }
+
+  .clx__title {
+    font-size: var(--step-1);
+    font-weight: 740;
+    line-height: 1.2;
+  }
+  .clx__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .clx__field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  /* Choices are real radio buttons wearing pills, so arrows and screen readers work. */
+  .clx__opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .clx__opt {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--step--1);
+    font-weight: 660;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+  .clx__opt:hover {
+    border-color: var(--ink);
+  }
+  .clx__opt[data-on] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .clx__opt:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .clx__plus {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  /* Joined-table inheritance: every appliance has a row in equipos and one in its own table. */
+  .clx__schema {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .clx__schema .clx__label {
+    margin-bottom: 0.15rem;
+  }
+  .clx__table {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .clx__table-name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .clx__table[data-own] {
+    margin-inline-start: 1.25rem;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  .clx__table[data-own] .clx__table-name {
+    color: var(--accent-text);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .clx__table[data-own] {
+      animation: clx-in 0.35s var(--ease-out);
+    }
+  }
+
+  .clx__date input {
+    width: 100%;
+    max-width: 16rem;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--bg-sunk);
+    color: var(--ink);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .clx__date input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .clx__result {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .clx__next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.75rem;
+    font-size: var(--step-2);
+    font-weight: 760;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .clx__months {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+  .clx__outside {
+    margin-top: 0.5rem;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  /* The list, as the app shows it */
+  .clx__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .clx__count {
+    min-width: 2rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--r-pill);
+    background: var(--bg);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .clx__window {
+    margin-top: -0.6rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .clx__list {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .clx__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  .clx__row[data-mine] {
+    border-color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .clx__row[data-mine] {
+      animation: clx-in 0.4s var(--ease-out);
+    }
+  }
+  .clx__icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    background: var(--bg-sunk);
+    color: var(--accent-text);
+  }
+  .clx__row-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .clx__mine {
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+  .clx__row-sub {
+    margin-top: 0.15rem;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .clx__chip {
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--step--1);
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .clx__chip[data-kind='overdue'] {
+    border-color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 12%, transparent);
+    color: var(--bad);
+  }
+  .clx__chip[data-kind='soon'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-text);
+  }
+  .clx__example {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  @keyframes clx-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .clx {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .clx__row {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .clx__chip {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+}

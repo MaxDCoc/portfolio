@@ -132,4 +132,11 @@
   .piece--image .piece__stage {
     margin-inline: calc(clamp(1rem, 0.6rem + 1.6vw, 2rem) * -0.5);
   }
+  /* A link out to the live product, under the screenshot. */
+  .piece__live {
+    gap: 0.45rem;
+    margin-top: 1rem;
+    margin-inline-start: calc(clamp(1rem, 0.6rem + 1.6vw, 2rem) * 0.5);
+    text-decoration: none;
+  }
 }

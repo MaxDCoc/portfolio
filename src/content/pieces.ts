@@ -373,6 +373,185 @@ ORDER BY oe_relativo DESC;`,
   ),
 }
 
+/**
+ * Climax's next-visit rule and its "Servicios a contactar" list, from backend/app/services,
+ * backend/app/api/servicios.py, frontend/src/pages/oportunidades.tsx and the polymorphic models.
+ */
+export const CLIMAX = {
+  instruction: l(
+    'Register a service and see when the appliance is due again. Pick an older date to watch it join the list.',
+    'Registrá un servicio y mirá cuándo le toca de nuevo al equipo. Elegí una fecha más vieja para verlo entrar en la lista.',
+  ),
+  formTitle: l('New service', 'Nuevo servicio'),
+  appliance: l('Appliance', 'Equipo'),
+  appliances: [
+    {
+      id: 'aire',
+      label: l('Air conditioner', 'Aire acondicionado'),
+      table: 'aires_acondicionados',
+      columns: ['frigorias', 'tipo_aire'],
+    },
+    { id: 'heladera', label: l('Refrigerator', 'Heladera'), table: 'heladeras', columns: ['capac_litros', 'tipo_heladera'] },
+    {
+      id: 'lavarropas',
+      label: l('Washing machine', 'Lavarropas'),
+      table: 'lavarropas',
+      columns: ['capac_kilos', 'tipo_lavarropas'],
+    },
+  ],
+  schema: l('Where it is stored', 'Dónde se guarda'),
+  shared: ['marca', 'modelo', 'fecha_instalacion', 'fecha_ultimo_servi'],
+  serviceType: l('Service type', 'Tipo de servicio'),
+  services: {
+    installation: l('Installation', 'Instalación'),
+    service: l('Service', 'Service'),
+    repair: l('Repair', 'Reparación'),
+  },
+  date: l('Date of the service', 'Fecha del servicio'),
+  next: l('Next visit', 'Próxima visita'),
+  plus: l('+{n} months', '+{n} meses'),
+  listTitle: l('Services to contact', 'Servicios a contactar'),
+  window: l('Due within 30 days, late ones included.', 'Vencen en los próximos 30 días, incluidos los atrasados.'),
+  yours: l('Yours', 'Tu carga'),
+  outside: l(
+    'Yours is due in {n} days, so it is not on the list yet. It joins when 30 remain.',
+    'Al tuyo le faltan {n} días, así que todavía no está en la lista. Entra cuando falten 30.',
+  ),
+  overdue: l('Late by {n}d', 'Vencido hace {n}d'),
+  today: l('Today', 'Hoy'),
+  inDays: l('In {n}d', 'En {n}d'),
+  last: l('Last: {type}, {date}', 'Último: {type}, {date}'),
+  nextOn: l('Next: {date}', 'Próximo: {date}'),
+  /** Example rows: the last service sits this many months and days before today. */
+  examples: [
+    { id: 'ex-aire', appliance: 'aire', spec: l('3,000 frigories', '3000 frigorías'), type: 'installation', months: 12, days: -5 },
+    { id: 'ex-heladera', appliance: 'heladera', spec: l('300 litres', '300 litros'), type: 'service', months: 18, days: -20 },
+    { id: 'ex-lavarropas', appliance: 'lavarropas', spec: l('8 kg', '8 kilos'), type: 'repair', months: 3, days: 4 },
+  ],
+} as const
+
+/** ChePrecio's scan, from the README, backend/src/ai/dto/label-reading.dto.ts and scan.entity.ts. */
+export const CHEPRECIO = {
+  instruction: l(
+    'Pick a label and scan it. The labels and prices are examples, not real market data.',
+    'Elegí una etiqueta y escaneala. Las etiquetas y los precios son de ejemplo, no datos reales del mercado.',
+  ),
+  labelsLabel: l('Example labels', 'Etiquetas de ejemplo'),
+  scan: l('Scan label', 'Escanear etiqueta'),
+  scanning: l('Reading the label', 'Leyendo la etiqueta'),
+  rescan: l('Scan again', 'Escanear de nuevo'),
+  waiting: l('Scan the label to read it.', 'Escaneá la etiqueta para leerla.'),
+  reading: l('What the AI read', 'Lo que leyó la IA'),
+  product: l('Product', 'Producto'),
+  brand: l('Brand', 'Marca'),
+  price: l('Price', 'Precio'),
+  confidence: l('Confidence', 'Confianza'),
+  market: l('Against the market', 'Contra el mercado'),
+  mean: l('Mean price in SEPA', 'Precio medio en SEPA'),
+  diff: l('Difference', 'Diferencia'),
+  scaleMean: l('Market mean', 'Media del mercado'),
+  tag: l('Example shelf label', 'Etiqueta de góndola de ejemplo'),
+  verdicts: { cheap: l('Cheap', 'Barato'), normal: l('Normal', 'Normal'), expensive: l('Expensive', 'Caro') },
+  source: l(
+    'Claude Vision returns the product, the brand, the price and how sure it is. Market prices come from SEPA / Precios Claros.',
+    'Claude Vision devuelve el producto, la marca, el precio y qué tan segura está. Los precios de mercado salen de SEPA / Precios Claros.',
+  ),
+  labels: [
+    {
+      id: 'yerba',
+      product: l('Yerba mate, 1 kg', 'Yerba mate 1 kg'),
+      brand: 'Marca A',
+      priceCents: 429_000,
+      meanCents: 548_000,
+      confidence: 0.96,
+      verdict: 'cheap',
+    },
+    {
+      id: 'leche',
+      product: l('Whole milk, 1 l', 'Leche entera 1 l'),
+      brand: 'Marca B',
+      priceCents: 139_000,
+      meanCents: 136_000,
+      confidence: 0.93,
+      verdict: 'normal',
+    },
+    {
+      id: 'aceite',
+      product: l('Sunflower oil, 1.5 l', 'Aceite de girasol 1,5 l'),
+      brand: 'Marca C',
+      priceCents: 499_000,
+      meanCents: 399_000,
+      confidence: 0.88,
+      verdict: 'expensive',
+    },
+  ],
+} as const
+
+/** La Fabiana's financial page, measured on the fabiana screenshot; facts from src/main.js and data-pipeline. */
+export const LA_FABIANA: HotspotCopy & { live: L } = {
+  instruction: l(
+    'Tap a + to see what each part of the dashboard shows.',
+    'Tocá un + para ver qué muestra cada parte del dashboard.',
+  ),
+  alt: l(
+    'Financial perspective: cost over income gauge, total cost by category and monthly evolution',
+    'Perspectiva financiera: indicador de costo sobre ingresos, costo total por categoría y evolución mensual',
+  ),
+  live: l('Open the live dashboard', 'Abrir el dashboard en vivo'),
+  spots: [
+    {
+      id: 'perspectives',
+      x: 0.13,
+      y: 0.18,
+      title: l('Four perspectives', 'Cuatro perspectivas'),
+      body: l(
+        'Each tab has its own indicator: satisfaction in Clients, average SLA in Internal processes and training hours per employee in Learning.',
+        'Cada pestaña tiene su indicador: la satisfacción en Clientes, el SLA promedio en Procesos internos y las horas de capacitación por empleado en Aprendizaje.',
+      ),
+    },
+    {
+      id: 'gauge',
+      x: 0.389,
+      y: 0.215,
+      title: l('Cost over income', 'Costo sobre ingresos'),
+      body: l(
+        'Administrative cost as a share of income, against a target of 15% or less. One of the four indicators I validated against the original Power BI report.',
+        'El costo administrativo como parte de los ingresos, contra una meta de 15% o menos. Uno de los cuatro indicadores que validé contra el reporte original de Power BI.',
+      ),
+    },
+    {
+      id: 'categories',
+      x: 0.846,
+      y: 0.29,
+      title: l('Cost by category', 'Costo por categoría'),
+      body: l(
+        'Accumulated over 2023 and 2024 in five categories. Clicking a slice filters the other charts of the perspective.',
+        'Acumulado de 2023 y 2024 en cinco categorías. Un click en una porción filtra los otros gráficos de la perspectiva.',
+      ),
+    },
+    {
+      id: 'pipeline',
+      x: 0.232,
+      y: 0.75,
+      title: l('Numbers from the Excel file', 'Números del Excel'),
+      body: l(
+        'A Python script reads the source Excel file with zipfile and xml.etree from the standard library, with nothing to install, and writes the rows the charts use.',
+        'Un script en Python lee el Excel de origen con zipfile y xml.etree de la biblioteca estándar, sin nada que instalar, y escribe las filas que usan los gráficos.',
+      ),
+    },
+    {
+      id: 'evolution',
+      x: 0.85,
+      y: 0.64,
+      title: l('Monthly evolution', 'Evolución mensual'),
+      body: l(
+        'The administrative cost month by month, from January 2023 to December 2024, drawn with ECharts.',
+        'El costo administrativo mes a mes, de enero de 2023 a diciembre de 2024, dibujado con ECharts.',
+      ),
+    },
+  ],
+}
+
 /** Every piece's copy, so the content tests can check it like the rest of the site. */
 export const PIECES_COPY = {
   voltcare: VOLTCARE,
@@ -382,4 +561,7 @@ export const PIECES_COPY = {
   susi: SUSI,
   crowdwisdom: CROWDWISDOM,
   dataleak: DATALEAK,
+  climax: CLIMAX,
+  cheprecio: CHEPRECIO,
+  'la-fabiana': LA_FABIANA,
 }

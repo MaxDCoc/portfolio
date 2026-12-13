@@ -1,0 +1,343 @@
+@layer components {
+  .cp {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .cp__stage {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .cp__picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .cp__pick {
+    min-height: 40px;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--step--1);
+    font-weight: 660;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+  .cp__pick:hover {
+    border-color: var(--ink);
+  }
+  .cp__pick[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  /* The label is a physical object, so it keeps its printed colours in both themes. */
+  .cp__tag {
+    position: relative;
+    width: min(100%, 22rem);
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f4f6f8;
+    color: #16181d;
+    box-shadow:
+      0 1px 0 rgb(22 24 29 / 0.08),
+      0 14px 34px -18px rgb(22 24 29 / 0.45);
+  }
+  .cp__paper {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.4rem 1.4rem 1.1rem;
+    border-top: 0.55rem solid var(--accent);
+  }
+  .cp__f {
+    position: relative;
+    justify-self: start;
+  }
+  .cp__product {
+    font-size: var(--step-1);
+    font-weight: 760;
+    line-height: 1.2;
+  }
+  .cp__brand {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: #4a505c;
+  }
+  .cp__price {
+    margin-top: 0.35rem;
+    font-size: var(--step-4);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cp__cur {
+    margin-right: 0.15em;
+    font-size: 0.45em;
+    vertical-align: 0.9em;
+  }
+  .cp__barcode {
+    margin-top: 0.4rem;
+    color: #4a505c;
+  }
+
+  /* What the model read gets a numbered box, one field after the other. */
+  .cp__f::after,
+  .cp__f::before {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .cp__f::after {
+    content: '';
+    inset: -0.3rem -0.45rem;
+    border: 2px solid var(--accent-press);
+    border-radius: 7px;
+  }
+  .cp__f::before {
+    content: attr(data-n);
+    z-index: 1;
+    top: -0.85rem;
+    right: -0.85rem;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--accent-press);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+  [data-phase='done'] .cp__f::after,
+  [data-phase='done'] .cp__f::before {
+    opacity: 1;
+  }
+  [data-phase='done'] .cp__brand::after,
+  [data-phase='done'] .cp__brand::before {
+    transition-delay: 0.12s;
+  }
+  [data-phase='done'] .cp__price::after,
+  [data-phase='done'] .cp__price::before {
+    transition-delay: 0.24s;
+  }
+
+  .cp__laser {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .cp__laser::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -2.5rem;
+    height: 2.5rem;
+    border-bottom: 2px solid var(--accent-press);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 24%, transparent));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-phase='scanning'] .cp__laser {
+      opacity: 1;
+      animation: cp-sweep 1.3s var(--ease-out) both;
+    }
+  }
+  @keyframes cp-sweep {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(100% + 2.5rem));
+    }
+  }
+
+  .cp__scan {
+    gap: 0.5rem;
+  }
+
+  /* The reading */
+  .cp__read {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+    background: var(--bg-sunk);
+  }
+  .cp__label {
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .cp__label:not(:first-child) {
+    margin-top: 0.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .cp__waiting {
+    margin-top: -0.4rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .cp__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+  }
+  .cp__fields dt {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .cp__fields dd {
+    min-height: 1.5em;
+    margin: 0.15rem 0 0;
+    font-weight: 700;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .cp__n {
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .cp__skel {
+    display: block;
+    width: 70%;
+    height: 0.9em;
+    margin-top: 0.25em;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-phase='scanning'] .cp__skel {
+      animation: cp-pulse 0.9s ease-in-out infinite alternate;
+    }
+    [data-phase='done'] .cp__fields dd {
+      animation: cp-in 0.35s var(--ease-out) both;
+      animation-delay: calc(var(--i) * 80ms);
+    }
+  }
+  @keyframes cp-pulse {
+    to {
+      opacity: 0.4;
+    }
+  }
+  @keyframes cp-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Where the price sits against the mean, from 30% under to 30% over. */
+  .cp__scale {
+    position: relative;
+    height: 3rem;
+    margin-inline: 0.5rem;
+    container-type: inline-size;
+  }
+  .cp__axis {
+    position: absolute;
+    top: 0.85rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--line-strong);
+  }
+  .cp__mid {
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 2px;
+    height: 0.85rem;
+    margin-left: -1px;
+    background: var(--ink-2);
+  }
+  .cp__pin {
+    position: absolute;
+    top: 0.42rem;
+    left: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-left: -0.45rem;
+    border: 2px solid var(--bg-sunk);
+    border-radius: 50%;
+    background: var(--ink-2);
+    transform: translateX(calc(var(--p) * 100cqw));
+    transition:
+      transform 0.6s var(--ease-out),
+      background-color 0.3s var(--ease-out);
+  }
+  [data-v='cheap'] .cp__pin {
+    background: var(--ok);
+  }
+  [data-v='normal'] .cp__pin {
+    background: var(--ink);
+  }
+  [data-v='expensive'] .cp__pin {
+    background: var(--bad);
+  }
+  .cp__ends {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cp__verdict {
+    min-height: 1.2em;
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .cp__verdict[data-v='cheap'] {
+    color: var(--ok);
+  }
+  .cp__verdict[data-v='expensive'] {
+    color: var(--bad);
+  }
+  .cp__verdict .cp__skel {
+    width: 8rem;
+  }
+  .cp__source {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .cp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

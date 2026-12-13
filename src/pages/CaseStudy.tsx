@@ -44,17 +44,6 @@ const GALLERY: Partial<Record<ProjectSlug, { items: GalleryItem[]; caption?: L }
       { shot: 'climax-mobile', phone: true, alt: l('Climax sign-in on a phone', 'Ingreso a Climax en un celular') },
     ],
   },
-  'la-fabiana': {
-    items: [
-      {
-        shot: 'fabiana',
-        alt: l(
-          'Financial perspective: cost over income gauge, total cost by category and monthly evolution',
-          'Perspectiva financiera: indicador de costo sobre ingresos, costo total por categoría y evolución mensual',
-        ),
-      },
-    ],
-  },
   faro: {
     caption: l(
       'The demo instance. The history before the first start is synthetic, and every check after that is real.',

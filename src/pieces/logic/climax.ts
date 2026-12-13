@@ -14,3 +14,26 @@ export function nextService(date: Date, type: ServiceType): Date {
   const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate()
   return new Date(Date.UTC(y, m, Math.min(date.getUTCDate(), lastDay)))
 }
+
+const DAY_MS = 86_400_000
+
+/** Whole days from today to the next visit, negative once it is late (diasRestantes in the app). */
+export function daysUntil(next: Date, today: Date): number {
+  return Math.round((next.getTime() - today.getTime()) / DAY_MS)
+}
+
+/**
+ * The "Servicios a contactar" list, from backend/app/api/servicios.py: every visit due within the
+ * window (30 days by default), late ones included, shown soonest first.
+ */
+export function toContact<T extends { next: Date }>(items: T[], today: Date, windowDays = 30): T[] {
+  return items
+    .filter((i) => daysUntil(i.next, today) <= windowDays)
+    .sort((a, b) => a.next.getTime() - b.next.getTime())
+}
+
+/** The chip on each row of the app's list: late, due within a week, or later. */
+export function urgency(days: number): 'overdue' | 'soon' | 'later' {
+  if (days < 0) return 'overdue'
+  return days <= 7 ? 'soon' : 'later'
+}
