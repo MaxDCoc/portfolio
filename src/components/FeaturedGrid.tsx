@@ -1,0 +1,101 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { ArrowUpRight } from '@phosphor-icons/react'
+import { FEATURED } from '../content/projects'
+import type { Project } from '../content/types'
+import type { ProjectSlug } from '../content/slugs'
+import { useI18n } from '../lib/i18n'
+import { Link } from '../lib/router'
+import { plateOf } from '../lib/plates'
+import { Mini } from './minis/Minis'
+import './featured.css'
+
+type Surface = 'plate' | 'surface' | 'sunk' | 'lcd' | 'accent'
+
+/** Each card gets its own ground, so ten cards never read as one repeated tile. */
+const SURFACE: Partial<Record<ProjectSlug, Surface>> = {
+  crowdwisdom: 'surface',
+  dataleak: 'lcd',
+  climax: 'accent',
+  auctions: 'sunk',
+}
+const DOTTED = new Set<ProjectSlug>(['auctions', 'voltcare'])
+const WIDE = new Set<ProjectSlug>(['dataleak', 'la-fabiana', 'voltcare'])
+
+function FeaturedCard({ project }: { project: Project }) {
+  const { pick } = useI18n()
+  const slug = project.slug
+  const plate = plateOf(slug)
+  // Hovering or focusing a card plays its preview again, as a hint that the case can be touched.
+  const [take, setTake] = useState(0)
+  const replay = () => setTake((n) => n + 1)
+
+  return (
+    <li className="feat__item" style={{ gridArea: slug }}>
+      <Link
+        className="feat__card"
+        to={`/work/${slug}`}
+        data-slug={slug}
+        data-surface={SURFACE[slug] ?? 'plate'}
+        data-tone={plate.tone}
+        data-dotted={DOTTED.has(slug) || undefined}
+        data-wide={WIDE.has(slug) || undefined}
+        style={{ '--plate-bg': plate.bg, '--plate-fg': plate.fg } as CSSProperties}
+        onPointerEnter={replay}
+        onFocus={replay}
+      >
+        <div className="feat__mini" aria-hidden="true">
+          <Mini key={take} slug={slug} />
+        </div>
+        <div className="feat__text">
+          <h3 className="feat__title">{project.title}</h3>
+          <p className="feat__tagline">{pick(project.tagline)}</p>
+          <div className="feat__foot">
+            <ul className="feat__stack">
+              {project.stack.slice(0, 3).map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <ArrowUpRight className="feat__arrow" size={20} weight="bold" aria-hidden="true" />
+          </div>
+        </div>
+      </Link>
+    </li>
+  )
+}
+
+/**
+ * The ten featured projects in an asymmetric grid. One observer marks each card as in view the
+ * first time it shows up, which is what starts its preview.
+ */
+export function FeaturedGrid() {
+  const listRef = useRef<HTMLUListElement>(null)
+
+  useEffect(() => {
+    const items = Array.from(listRef.current?.querySelectorAll<HTMLElement>('.feat__item') ?? [])
+    const show = (el: Element) => el.setAttribute('data-inview', 'true')
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(show)
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          show(e.target)
+          io.unobserve(e.target)
+        }
+      },
+      { threshold: 0.35 },
+    )
+    items.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <ul className="feat" ref={listRef}>
+      {FEATURED.map((p) => (
+        <FeaturedCard key={p.slug} project={p} />
+      ))}
+    </ul>
+  )
+}

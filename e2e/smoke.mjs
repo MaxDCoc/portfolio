@@ -91,9 +91,10 @@ const scrollTop = (page, selector) =>
   const tabs = await page.locator('#toolbox [role="tab"]').count()
   check('toolbox: every group is visible', groups >= 9 && tabs === 0, `groups=${groups} tabs=${tabs}`)
 
-  // A stacked case card must stay opaque, or the card underneath shows through it.
-  const opacities = await page.evaluate(() => [...document.querySelectorAll('.fcard')].map((c) => getComputedStyle(c).opacity))
-  check('work: stacked cards stay opaque', opacities.length === 3 && opacities.every((o) => o === '1'), opacities.join(','))
+  // The featured grid: ten cards in the order of the design, each one a link to its case.
+  const featured = await page.evaluate(() => [...document.querySelectorAll('.feat a')].map((a) => new URL(a.href).pathname))
+  const order = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'la-fabiana', 'voltcare']
+  check('work: ten featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
 
   // doors can be opened without a mouse (dev server exposes the scene)
   await page.evaluate(() => {
@@ -187,6 +188,15 @@ const scrollTop = (page, selector) =>
   check('reduced motion: every headline is visible', hidden === 0, `hidden=${hidden}`)
   const smooth = await page.evaluate(() => document.documentElement.classList.contains('lenis'))
   check('reduced motion: smooth scrolling is off', !smooth)
+  // With reduced motion every preview sits still on its last frame, and none of them is empty.
+  await page.evaluate(() => document.getElementById('work')?.scrollIntoView())
+  await page.waitForTimeout(800)
+  const minis = await page.evaluate(() => {
+    const all = [...document.querySelectorAll('.mini')]
+    const running = document.getAnimations().filter((a) => a.effect?.target?.closest?.('.mini')).length
+    return { count: all.length, empty: all.filter((m) => m.getBoundingClientRect().height < 40).length, running }
+  })
+  check('reduced motion: minis show their final frame', minis.count === 10 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
   await page.screenshot({ path: 'e2e/out/home-reduced-motion.png' })
   check('reduced motion: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
   await context.close()

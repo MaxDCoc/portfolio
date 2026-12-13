@@ -116,7 +116,7 @@ const en = {
   },
   work: {
     title: 'Selected work',
-    lead: 'Three more projects in depth. The rest are in the index below.',
+    lead: 'Ten projects in depth, each with something you can try in its case. The rest are in the index below.',
     more: 'More projects',
     filters: {
       all: 'All',
@@ -373,7 +373,7 @@ const es: Dict = {
   },
   work: {
     title: 'Proyectos seleccionados',
-    lead: 'Tres proyectos más en profundidad. El resto está en el índice de abajo.',
+    lead: 'Diez proyectos en profundidad, cada uno con algo para probar en su caso. El resto está en el índice de abajo.',
     more: 'Más proyectos',
     filters: {
       all: 'Todos',

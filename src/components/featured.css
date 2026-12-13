@@ -1,0 +1,206 @@
+@layer components {
+  /* Ten featured projects: an asymmetric grid where every card is one link to its case. */
+  .feat {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(19rem, auto);
+    grid-template-areas:
+      'susi susi faro crowdwisdom'
+      'susi susi dataleak dataleak'
+      'climax carpincho cheprecio auctions'
+      'la-fabiana la-fabiana voltcare voltcare';
+    gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  }
+  .feat__item {
+    display: grid;
+    min-width: 0;
+  }
+
+  .feat__card {
+    --card-bg: var(--plate-bg);
+    --card-fg: var(--plate-fg);
+    --card-accent: var(--accent);
+    --card-ink-2: color-mix(in oklab, var(--card-fg) 72%, transparent);
+    --card-line: color-mix(in oklab, var(--card-fg) 18%, transparent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.15rem, 1.7vw, 1.75rem);
+    border-radius: var(--r-card);
+    background-color: var(--card-bg);
+    color: var(--card-fg);
+    text-decoration: none;
+    overflow: clip;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .feat__card[data-tone='light'] {
+    --card-accent: #b04a00;
+  }
+  .feat__card[data-surface='surface'] {
+    --card-bg: var(--bg-elev);
+    --card-fg: var(--ink);
+    --card-accent: var(--accent-text);
+    border: 1px solid var(--line);
+  }
+  .feat__card[data-surface='sunk'] {
+    --card-bg: var(--bg-sunk);
+    --card-fg: var(--ink);
+    --card-accent: var(--accent-text);
+  }
+  .feat__card[data-surface='lcd'] {
+    --card-bg: var(--lcd);
+    --card-fg: var(--on-lcd);
+    --card-accent: var(--on-lcd);
+    /* The blue is mid-tone, so secondary text keeps full strength to stay readable. */
+    --card-ink-2: var(--on-lcd);
+  }
+  .feat__card[data-surface='accent'] {
+    --card-bg: var(--accent);
+    --card-fg: var(--on-accent);
+    --card-accent: var(--on-accent);
+  }
+  .feat__card[data-dotted] {
+    background-image: radial-gradient(color-mix(in oklab, var(--card-fg) 20%, transparent) 1px, transparent 1.3px);
+    background-size: 15px 15px;
+  }
+
+  .feat__card:hover {
+    transform: translateY(-4px);
+  }
+  .feat__card:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+  .feat__card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .feat__mini {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    min-height: 8.5rem;
+    container-type: inline-size;
+  }
+
+  .feat__text {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .feat__title {
+    font-size: var(--step-2);
+    font-weight: 760;
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  .feat__tagline {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 46ch;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--card-ink-2);
+  }
+  .feat__foot {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.3rem;
+  }
+  .feat__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    font-size: var(--step--1);
+    font-weight: 640;
+  }
+  .feat__arrow {
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0.6rem;
+    border-radius: var(--r-pill);
+    background: color-mix(in oklab, var(--card-fg) 12%, transparent);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) var(--ease-out);
+  }
+  .feat__card:hover .feat__arrow,
+  .feat__card:focus-visible .feat__arrow {
+    transform: rotate(45deg);
+    background: var(--card-fg);
+    color: var(--card-bg);
+  }
+
+  /* SUSI leads the grid: a bigger title and the whole line about it. */
+  .feat__card[data-slug='susi'] .feat__title {
+    font-size: var(--step-4);
+    line-height: 0.92;
+  }
+  .feat__card[data-slug='susi'] .feat__tagline {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    font-size: var(--step-0);
+  }
+
+  /* Wide cards put the words on the left and the preview on the right. */
+  .feat__card[data-wide] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+  .feat__card[data-wide] .feat__text {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+  .feat__card[data-wide] .feat__mini {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  @media (max-width: 1099px) {
+    .feat {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        'susi susi'
+        'faro crowdwisdom'
+        'dataleak dataleak'
+        'climax carpincho'
+        'cheprecio auctions'
+        'la-fabiana la-fabiana'
+        'voltcare voltcare';
+    }
+  }
+
+  @media (max-width: 767px) {
+    .feat {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+      grid-template-areas:
+        'susi'
+        'faro'
+        'crowdwisdom'
+        'dataleak'
+        'climax'
+        'carpincho'
+        'cheprecio'
+        'auctions'
+        'la-fabiana'
+        'voltcare';
+    }
+    .feat__card[data-wide] {
+      display: flex;
+    }
+    .feat__card[data-slug='susi'] .feat__title {
+      font-size: var(--step-3);
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
-import { FEATURED, REST } from '../content/projects'
+import { ArrowUpRight } from '@phosphor-icons/react'
+import { REST } from '../content/projects'
 import type { Kind, Project } from '../content/types'
 import type { ProjectSlug } from '../content/slugs'
 import { fill } from '../lib/format'
@@ -10,81 +10,12 @@ import { gsap, loadFlip } from '../lib/smooth'
 import { isCoarsePointer, prefersReducedMotion } from '../lib/motion'
 import { plateOf } from '../lib/plates'
 import { Cover } from './Covers'
-import { Magnetic } from './Magnetic'
+import { FeaturedGrid } from './FeaturedGrid'
 import { RevealText } from './Reveal'
 import './work.css'
 
-function FeaturedCard({ project, index }: { project: Project; index: number }) {
-  const { t, lang, pick } = useI18n()
-  const plate = plateOf(project.slug)
-  const live = project.links.find((l) => l.kind === 'live')
-  const code = project.links.find((l) => l.kind === 'code')
-
-  return (
-    <article
-      className="fcard"
-      data-tone={plate.tone}
-      style={{ '--plate-bg': plate.bg, '--plate-fg': plate.fg, '--i': index } as CSSProperties}
-    >
-      <div className="fcard__body">
-        <div>
-          <p className="fcard__period">{pick(project.period)}</p>
-          <h3 className="fcard__title">{project.title}</h3>
-          <p className="fcard__tagline">{pick(project.tagline)}</p>
-        </div>
-
-        <ul className="fcard__metrics">
-          {project.metrics.slice(0, 3).map((m) => (
-            <li key={m.label.en}>
-              <span className="dot fcard__num">{pick(m.value)}</span>
-              <span className="fcard__label">{pick(m.label)}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div>
-          <ul className="fcard__stack">
-            {project.stack.slice(0, 6).map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </ul>
-          <div className="fcard__actions">
-            <Magnetic>
-              <Link className="btn" to={`/work/${project.slug}`}>
-                {t.work.caseStudy}
-                <ArrowRight size={18} weight="bold" aria-hidden="true" />
-              </Link>
-            </Magnetic>
-            {live && (
-              <a className="btn btn--ghost" href={live.href} target="_blank" rel="noopener noreferrer">
-                {t.work.live}
-                <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
-                <span className="sr-only"> ({t.a11y.external})</span>
-              </a>
-            )}
-            {code && !live && (
-              <a className="btn btn--ghost" href={code.href} target="_blank" rel="noopener noreferrer">
-                {t.work.code}
-                <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
-                <span className="sr-only"> ({t.a11y.external})</span>
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <Link className="fcard__media" to={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true">
-        <Cover slug={project.slug} lang={lang} />
-      </Link>
-    </article>
-  )
-}
-
 export function Work() {
   const { t, lang, pick } = useI18n()
-  const rootRef = useRef<HTMLElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const peekRef = useRef<HTMLDivElement>(null)
   const flip = useRef<Awaited<ReturnType<typeof loadFlip>> | null>(null)
@@ -95,33 +26,6 @@ export function Work() {
   const kinds = useMemo(() => Array.from(new Set(REST.flatMap((p) => p.kinds))), [])
   const visible = (p: Project) => filter === 'all' || p.kinds.includes(filter)
   const shown = REST.filter(visible).length
-
-  // Stacked cards: the one underneath recedes while the next one slides over it.
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root || prefersReducedMotion()) return
-    const mm = gsap.matchMedia()
-    mm.add(
-      '(min-width: 768px)',
-      () => {
-        const cards = gsap.utils.toArray<HTMLElement>('.fcard', root)
-        cards.forEach((card, i) => {
-          const next = cards[i + 1]
-          if (!next) return
-          // The card stays opaque and a veil dims it. Fading the card itself let the one below show through.
-          gsap.to(card, {
-            scale: 0.93,
-            '--dim': 0.6,
-            transformOrigin: '50% 0%',
-            ease: 'none',
-            scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 28%', scrub: true },
-          })
-        })
-      },
-      root,
-    )
-    return () => mm.revert()
-  }, [])
 
   // Filtering: rows glide to their new places instead of jumping.
   useEffect(() => {
@@ -165,7 +69,7 @@ export function Work() {
   const peekPlate = plateOf(peek)
 
   return (
-    <section className="section work" id="work" aria-labelledby="work-title" ref={rootRef}>
+    <section className="section work" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <div className="work__head">
           <RevealText as="h2" className="h2" id="work-title">
@@ -174,11 +78,7 @@ export function Work() {
           <p className="lead">{t.work.lead}</p>
         </div>
 
-        <div className="fstack">
-          {FEATURED.map((p, i) => (
-            <FeaturedCard key={p.slug} project={p} index={i} />
-          ))}
-        </div>
+        <FeaturedGrid />
 
         <div className="index">
           <div className="index__head">
