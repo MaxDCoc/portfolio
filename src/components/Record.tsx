@@ -3,7 +3,7 @@ import { useI18n } from '../lib/i18n'
 import { Fade, RevealText } from './Reveal'
 import './record.css'
 
-/** Six cells for six facts, so the bento grid has no empty tile. */
+/** Seven cells for seven facts, so the bento grid has no empty tile. */
 export function TrackRecord() {
   const { t } = useI18n()
   const r = t.record
@@ -40,6 +40,16 @@ export function TrackRecord() {
             <div>
               <h3 className="cell__title">{r.rally.title}</h3>
               <p className="cell__body">{r.rally.body}</p>
+            </div>
+          </Fade>
+
+          <Fade as="article" className="cell cell--inaria" delay={0.06}>
+            <div className="cell__row">
+              <p className="cell__num dot">{r.inaria.value}</p>
+              <div>
+                <h3 className="cell__title">{r.inaria.title}</h3>
+                <p className="cell__body">{r.inaria.body}</p>
+              </div>
             </div>
           </Fade>
 

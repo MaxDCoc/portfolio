@@ -166,6 +166,11 @@ const en = {
       title: 'Latin American Innovation Rally',
       body: '2023 edition.',
     },
+    inaria: {
+      value: '1st',
+      title: 'INARIA Award for Argentine AI 2026',
+      body: 'Innovation for the Planet category, with SUSI, out of more than 200 projects. I presented the platform at CoNaIISI 2026.',
+    },
     papers: {
       value: '2 papers',
       title: 'Submitted to CoNaIISI 2026',
@@ -409,6 +414,11 @@ const es: Dict = {
       value: '2.º',
       title: 'Latin American Innovation Rally',
       body: 'Edición 2023.',
+    },
+    inaria: {
+      value: '1.º',
+      title: 'Premio INARIA a la IA Argentina 2026',
+      body: 'Categoría Innovación para el Planeta, con SUSI, entre más de 200 proyectos. Presenté la plataforma en CoNaIISI 2026.',
     },
     papers: {
       value: '2 papers',

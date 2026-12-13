@@ -6,8 +6,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
       'global global latam rally'
-      'global global papers papers'
-      'research research cert cert';
+      'global global inaria inaria'
+      'papers papers research research'
+      'papers papers cert cert';
   }
 
   .cell {
@@ -66,6 +67,14 @@
     grid-area: rally;
     border: 1px solid var(--line-strong);
   }
+  .cell--inaria {
+    grid-area: inaria;
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+  }
+  .cell--inaria .cell__num {
+    color: var(--accent);
+  }
   .cell--papers {
     grid-area: papers;
     background: var(--bg-elev);
@@ -109,6 +118,7 @@
       grid-template-areas:
         'global global'
         'latam rally'
+        'inaria inaria'
         'papers papers'
         'research cert';
     }
@@ -119,7 +129,7 @@
   @media (max-width: 599px) {
     .bento {
       grid-template-columns: 1fr;
-      grid-template-areas: 'global' 'latam' 'rally' 'papers' 'research' 'cert';
+      grid-template-areas: 'global' 'latam' 'rally' 'inaria' 'papers' 'research' 'cert';
     }
     .cell__row {
       flex-direction: column;

@@ -344,10 +344,17 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
       'SUSI es el Sistema Universitario de Sustentabilidad Integral. Surgió de una revisión bibliográfica y se construyó como MVP para la UTN, siguiendo principios de Green Software.',
     ),
     role: l('Designer and developer of the MVP', 'Diseño y desarrollo del MVP'),
-    status: l('MVP built, research ongoing', 'MVP construido, investigación en curso'),
+    status: l(
+      'INARIA Award 2026 winner, presented at CoNaIISI 2026',
+      'Ganador del Premio INARIA 2026, presentado en CoNaIISI 2026',
+    ),
     team: l('Research team at CInApTIC, UTN FRRe', 'Equipo de investigación del CInApTIC, UTN FRRe'),
     stack: ['Python', 'Django', 'React', 'ECharts', 'PostgreSQL', 'Supabase', 'Docker'],
-    metrics: [{ value: l('18', '18'), label: l('publications reviewed to shape the design', 'publicaciones revisadas para dar forma al diseño') }],
+    metrics: [
+      { value: l('1st', '1.º'), label: l('INARIA Award 2026, Innovation for the Planet', 'Premio INARIA 2026, Innovación para el Planeta') },
+      { value: l('200+', '200+'), label: l('projects entered in the award', 'proyectos presentados al premio') },
+      { value: l('18', '18'), label: l('publications reviewed to shape the design', 'publicaciones revisadas para dar forma al diseño') },
+    ],
     highlights: {
       en: [
         'The research team selected me to design and build the MVP of SUSI, a sustainability-indicator management platform for UTN.',
@@ -355,6 +362,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
         'It is based on Green Software principles, and measures the software’s own footprint with the Software Carbon Intensity (SCI) metric.',
         'A Django and Django REST Framework backend with audit history and object-level permissions, a React and ECharts frontend, PostgreSQL on Supabase, deployed with Docker.',
         'The design builds on a review of 18 international publications on digital sustainability management in universities, done with another fellow.',
+        'SUSI won first place in the Innovation for the Planet category of the INARIA Award for Argentine AI 2026, out of more than 200 projects, together with the UTN teams in Resistencia, Haedo and Rafaela. I presented the platform at CoNaIISI 2026.',
       ],
       es: [
         'El equipo de investigación me eligió para diseñar y construir el MVP de SUSI, una plataforma de gestión de indicadores de sostenibilidad para la UTN.',
@@ -362,6 +370,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
         'Se basa en principios de Green Software y mide la huella del propio software con la métrica Software Carbon Intensity (SCI).',
         'Backend en Django y Django REST Framework con historial de auditoría y permisos por objeto, frontend en React y ECharts, PostgreSQL en Supabase, desplegado con Docker.',
         'El diseño parte de una revisión de 18 publicaciones internacionales sobre la gestión digital de la sostenibilidad en universidades, hecha junto con otro becario.',
+        'SUSI ganó el primer puesto en la categoría Innovación para el Planeta del Premio INARIA a la IA Argentina 2026, entre más de 200 proyectos, junto con los equipos de la UTN en Resistencia, Haedo y Rafaela. Presenté la plataforma en CoNaIISI 2026.',
       ],
     },
     decision: null,
