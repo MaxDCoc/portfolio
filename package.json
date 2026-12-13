@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Portfolio of Maximiliano Cocito: full stack and embedded engineer.",
+  "description": "Portfolio of Maximiliano Cocito: software engineer.",
   "engines": {
     "node": ">=20.19"
   },

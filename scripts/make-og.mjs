@@ -40,11 +40,11 @@ const html = `<!doctype html>
   <div class="door"><i class="handle"></i></div>
   <img src="data:image/png;base64,${portrait}" alt="">
   <div class="copy">
-    <p class="role">Full stack and embedded engineer</p>
+    <p class="role">Software Engineer</p>
     <h1>Maximiliano<br>Cocito</h1>
     <div>
       <p class="badge">2nd, Huawei ICT Global Final</p>
-      <p class="sub">NestJS, React Native, ESP32 and data pipelines.</p>
+      <p class="sub">NestJS, React Native, data and AI.</p>
     </div>
   </div>
 </body></html>`

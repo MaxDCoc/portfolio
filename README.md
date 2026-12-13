@@ -1,6 +1,6 @@
 # Maximiliano Cocito, portfolio
 
-Full stack and embedded engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
+Software Engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
 The home page opens with the person (hero, then About), then the final degree project (LockIT!, with the live 3D locker), then the rest of the work.
 
 The build writes one HTML file per address (`/es/`, `/work/<slug>`, `/es/work/<slug>`). The app is the same bundle

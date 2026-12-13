@@ -7,9 +7,9 @@ import type { Lang } from './types'
  */
 const en = {
   meta: {
-    title: 'Maximiliano Cocito | Full stack and embedded engineer',
+    title: 'Maximiliano Cocito | Software Engineer',
     description:
-      'Full stack and embedded engineer from Argentina. NestJS, React Native, ESP32 and data pipelines. 2nd place, Huawei ICT Competition global final.',
+      'Software Engineer from Argentina. NestJS, React Native, data and AI. 2nd place, Huawei ICT Competition global final.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -45,7 +45,7 @@ const en = {
     search: 'Search',
   },
   hero: {
-    role: 'Full stack and embedded engineer',
+    role: 'Software Engineer',
     lead: 'I build the whole system: the database, the API, the app and the firmware of the device it controls.',
     primary: 'See my work',
     secondary: 'Download CV',
@@ -256,9 +256,9 @@ export type Dict = typeof en
 
 const es: Dict = {
   meta: {
-    title: 'Maximiliano Cocito | Desarrollador full stack y de sistemas embebidos',
+    title: 'Maximiliano Cocito | Desarrollador de software',
     description:
-      'Desarrollador full stack y de sistemas embebidos de Argentina. NestJS, React Native, ESP32 y pipelines de datos. 2.º puesto en la final mundial de la Huawei ICT Competition.',
+      'Desarrollador de software de Argentina. NestJS, React Native, datos e IA. 2.º puesto en la final mundial de la Huawei ICT Competition.',
   },
   a11y: {
     skip: 'Saltar al contenido',
@@ -294,7 +294,7 @@ const es: Dict = {
     search: 'Buscar',
   },
   hero: {
-    role: 'Desarrollador full stack y de sistemas embebidos',
+    role: 'Desarrollador de software',
     lead: 'Construyo el sistema completo: la base de datos, la API, la app y el firmware del dispositivo que controla.',
     primary: 'Ver mi trabajo',
     secondary: 'Descargar CV',
