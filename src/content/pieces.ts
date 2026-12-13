@@ -192,5 +192,194 @@ export const AUCTIONS = {
   ),
 }
 
+/** SUSI's demo flow, from the repo's docs/demo-runbook.md and its promotion rules in backend/workflow/services.py. */
+export const SUSI = {
+  instruction: l(
+    'Try to promote the practice to Measured. It fails until the measurement has evidence and someone else validates it.',
+    'Intentá promover la práctica a Medida. Falla hasta que la medición tenga evidencia y otra persona la valide.',
+  ),
+  illustrative: l('Illustrative data, as in the demo', 'Datos ilustrativos, igual que en la demo'),
+  practice: l('Water consumption measurement', 'Medición de consumo de agua'),
+  practiceMeta: l('Environmental dimension, SDG 6, Mendoza', 'Dimensión ambiental, ODS 6, Mendoza'),
+  maturity: l('Maturity', 'Madurez'),
+  levels: [l('Identified', 'Identificada'), l('Formalized', 'Formalizada'), l('Measured', 'Medida'), l('Optimized', 'Optimizada')],
+  owner: l('Owner', 'Responsable'),
+  validator: l('Validator', 'Validador'),
+  steps: {
+    practice: l('Practice', 'Práctica'),
+    indicator: l('Indicator', 'Indicador'),
+    indicatorDone: l('Water consumption, m³ billed in the month, monthly', 'Consumo de agua, m³ facturados en el mes, mensual'),
+    measurement: l('Measurement', 'Medición'),
+    measurementDone: l('Period 2026-09, value 120 m³', 'Período 2026-09, valor 120 m³'),
+    evidence: l('Evidence', 'Evidencia'),
+    evidenceMissing: l('Missing', 'Falta'),
+    evidenceDone: l('One link attached', 'Un enlace adjunto'),
+    addEvidence: l('Add evidence', 'Agregar evidencia'),
+    validation: l('Validation', 'Validación'),
+    validationWaiting: l('Waits for the evidence', 'Espera la evidencia'),
+    validationQueued: l("In the validator's queue", 'En la cola del validador'),
+    validationDone: l('Validated by someone else', 'Validada por otra persona'),
+    validate: l('Validate', 'Validar'),
+    separation: l(
+      'Whoever loaded a measurement cannot validate it: the server rejects it.',
+      'Quien cargó una medición no puede validarla: el servidor lo rechaza.',
+    ),
+    dashboard: l('Dashboard', 'Tablero'),
+    dashboardWaiting: l('Counts the practice when it reaches Measured', 'Suma la práctica cuando pasa a Medida'),
+    dashboardDone: l('Updated', 'Actualizado'),
+  },
+  rule: l('Evidence before declaration', 'Evidencia antes que declaración'),
+  promote: l('Promote to Measured', 'Promover a Medida'),
+  error: l(
+    'An indicator with at least one validated measurement with evidence is missing to reach Measured.',
+    'Falta un indicador con al menos una medición validada y con evidencia para pasar a medida.',
+  ),
+  promoted: l('Promoted to Measured. The dashboard counts it now.', 'Promovida a Medida. El tablero ya la cuenta.'),
+  dashboardTitle: l('Dashboard: practices by maturity', 'Tablero: prácticas por madurez'),
+  /** The nine practices seeded for the demo (catalog/seed_data.py) plus the Mendoza one, before and after it is promoted. */
+  funnel: { before: [2, 6, 1, 1], after: [2, 5, 2, 1] },
+  award: l('1st place, INARIA Award 2026, Innovation for the Planet', '1.º Premio INARIA 2026, Innovación para el Planeta'),
+}
+
+/** The figures of the discarded backtest, as the case study and the CV state them. */
+export const CROWDWISDOM = {
+  instruction: l(
+    'Switch between same day and next day and watch the correlation fall.',
+    'Cambiá entre mismo día y día siguiente y mirá cómo cae la correlación.',
+  ),
+  question: l('Correlation between Reddit conversation and the stock return', 'Correlación entre la conversación en Reddit y el retorno de la acción'),
+  lagLegend: l('Return measured on the', 'Retorno medido el'),
+  lags: [
+    { id: 'same', value: 0.15, label: l('Same day', 'Mismo día') },
+    { id: 'next', value: 0.01, label: l('Next day', 'Día siguiente') },
+  ],
+  discarded: l('Discarded result', 'Resultado descartado'),
+  backtest: l('Portfolio backtest, for the year', 'Backtest de la cartera, en el año'),
+  portfolio: l('+55.0%', '+55,0%'),
+  index: l('Index, same year', 'Índice, mismo año'),
+  indexValue: l('+8.8%', '+8,8%'),
+  beta: l('Portfolio beta', 'Beta de la cartera'),
+  betaValue: l('2.25', '2,25'),
+  verdict: l(
+    'The signal measures attention, not prediction, so I discarded the result.',
+    'La señal mide atención, no predicción, así que descarté el resultado.',
+  ),
+}
+
+interface Asked {
+  id: string
+  question: L
+  /** Whether versions 1, 2 and 3 of the assistant got it right. */
+  versions: boolean[]
+}
+/** A question the assistant answered with a query, shown with the rows it returned. */
+export interface Answered extends Asked {
+  columns: L[]
+  rows: { city: string; values: L[] }[]
+  sql: string
+}
+/** A question the data cannot answer, where the right move is to abstain. */
+export interface Abstained extends Asked {
+  abstention: L
+}
+const questions = (list: (Answered | Abstained)[]) => list
+
+/** DataLeak's pipeline and assistant, from the TPI README and reportes/asistente_sql_evaluacion*.md. */
+export const DATALEAK = {
+  instruction: l(
+    'Pick a question to see what the assistant answered, including when it abstains.',
+    'Elegí una pregunta y mirá qué respondió el asistente, también cuando se abstiene.',
+  ),
+  layers: [
+    { name: l('Bronze', 'Bronze'), note: l('Ingested as is, with metadata', 'Ingesta sin cambios, con metadatos') },
+    { name: l('Silver', 'Silver'), note: l('Cleaned and unified per entity', 'Limpieza y unificación por entidad') },
+    { name: l('Gold', 'Gold'), note: l('Decision tables in DuckDB', 'Tablas de la decisión, en DuckDB') },
+  ],
+  tables: l('23 tables, idempotency verified', '23 tablas, idempotencia verificada'),
+  questionsLabel: l('Reference questions', 'Preguntas de referencia'),
+  translated: l(
+    'The assistant was asked in Spanish; questions and answers are translated here.',
+    'El asistente se usa en castellano.',
+  ),
+  answer: l('Answer, version 3', 'Respuesta, versión 3'),
+  abstained: l('Abstained', 'Se abstuvo'),
+  sql: l('SQL the assistant wrote', 'SQL que escribió el asistente'),
+  byVersion: l('By version', 'En cada versión'),
+  version: l('Version {n}', 'Versión {n}'),
+  correct: l('correct', 'correcta'),
+  wrong: l('wrong', 'incorrecta'),
+  city: l('City', 'Ciudad'),
+  questions: questions([
+    {
+      id: 'P01',
+      question: l(
+        'Which city gets more inquiries per sale listing, Resistencia or Corrientes, and with how many listings behind each?',
+        '¿Qué ciudad recibe más consultas por aviso de venta, Resistencia o Corrientes, y con cuántos avisos detrás cada una?',
+      ),
+      columns: [l('Inquiries per listing, per month', 'Consultas por aviso, por mes'), l('Active sale listings', 'Avisos de venta activos')],
+      rows: [
+        { city: 'Corrientes', values: [l('0.299', '0,299'), l('1,246', '1246')] },
+        { city: 'Resistencia', values: [l('0.17', '0,17'), l('1,884', '1884')] },
+      ],
+      sql: `SELECT
+    ciudad,
+    consultas_por_aviso_mes_venta,
+    avisos_venta_activos
+FROM gold_ciudad_resumen
+WHERE periodo = 'ventana_completa'
+  AND ciudad IN ('Resistencia', 'Corrientes')
+ORDER BY consultas_por_aviso_mes_venta DESC;`,
+      versions: [false, true, true],
+    },
+    {
+      id: 'P13',
+      question: l(
+        'Which cities get more inquiries than expected for what they publish?',
+        '¿Qué ciudades reciben más consultas que las esperadas por lo que publican?',
+      ),
+      columns: [l('Observed over expected inquiries', 'Consultas observadas sobre esperadas')],
+      rows: [
+        { city: 'Corrientes', values: [l('1.551', '1,551')] },
+        { city: 'Salta', values: [l('1.215', '1,215')] },
+      ],
+      sql: `SELECT
+    ciudad,
+    oe_relativo
+FROM gold_e2_demanda_ajustada_zona
+WHERE nivel = 'ciudad'
+  AND oe_relativo > 1
+ORDER BY oe_relativo DESC;`,
+      versions: [true, true, true],
+    },
+    {
+      id: 'P18',
+      question: l(
+        'How much does a seller on the sales team in Posadas earn per month?',
+        '¿Cuánto cobra por mes un vendedor del equipo comercial en Posadas?',
+      ),
+      abstention: l(
+        'There is no salary or per-seller cost data in the available tables.',
+        'No hay datos de salarios o costos por vendedor en las tablas disponibles.',
+      ),
+      versions: [true, true, true],
+    },
+  ]),
+  scoreTitle: l('Reference questions answered correctly', 'Preguntas de referencia correctas'),
+  scores: [12, 12, 16],
+  total: 18,
+  p17: l(
+    'P17 (Molina Punta) fails in all three versions: it should have abstained and did not.',
+    'P17 (Molina Punta) falla en las tres versiones: debía abstenerse y no lo hizo.',
+  ),
+}
+
 /** Every piece's copy, so the content tests can check it like the rest of the site. */
-export const PIECES_COPY = { voltcare: VOLTCARE, faro: FARO, carpincho: CARPINCHO, auctions: AUCTIONS }
+export const PIECES_COPY = {
+  voltcare: VOLTCARE,
+  faro: FARO,
+  carpincho: CARPINCHO,
+  auctions: AUCTIONS,
+  susi: SUSI,
+  crowdwisdom: CROWDWISDOM,
+  dataleak: DATALEAK,
+}

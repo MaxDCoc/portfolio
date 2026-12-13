@@ -1,0 +1,369 @@
+@layer components {
+  .dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 0.65fr);
+    grid-template-areas:
+      'pipe pipe'
+      'ask score';
+    align-items: start;
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .dl__answer-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--ink-2);
+    text-align: left;
+  }
+
+  /* Pipeline: three equal layers, with the data flowing through the gaps between them. */
+  .dl__pipe {
+    grid-area: pipe;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .dl__layers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .dl__layer-wrap {
+    position: relative;
+  }
+  .dl__layer {
+    height: 100%;
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .dl__layer-name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 740;
+  }
+  .dl__layer-name::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #b8794a;
+  }
+  [data-tier='1'] .dl__layer-name::before {
+    background: #9aa3ad;
+  }
+  [data-tier='2'] .dl__layer-name::before {
+    background: #d4a72c;
+  }
+  [data-tier='2'] {
+    border-color: var(--line-strong);
+  }
+  .dl__layer-note {
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .dl__conn {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 2.5rem;
+    height: 8px;
+    margin-top: -4px;
+    overflow: hidden;
+  }
+  .dl__conn span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 0 50% / 8px 8px repeat-x;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dl__conn span {
+      animation: dl-flow 1.1s linear infinite;
+    }
+  }
+  @keyframes dl-flow {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  .dl__tables {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    font-weight: 660;
+  }
+  .dl__tables svg {
+    color: var(--ok);
+  }
+
+  /* Questions */
+  .dl__ask {
+    grid-area: ask;
+    display: grid;
+    gap: 1rem;
+  }
+  .dl__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .dl__tab {
+    min-height: 40px;
+    padding: 0.4rem 1.1rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+  .dl__tab:hover {
+    border-color: var(--ink);
+  }
+  .dl__tab[aria-selected='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .dl__panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .dl__question {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .dl__answer {
+    display: grid;
+    gap: 1rem;
+  }
+  .dl__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+  /* The shared label style is flex; a caption must stay a caption to sit above the table. */
+  .dl__table caption {
+    display: table-caption;
+    margin-bottom: 0.5rem;
+  }
+  .dl__table th,
+  .dl__table td {
+    padding: 0.5rem 0.6rem 0.5rem 0;
+    text-align: left;
+    vertical-align: bottom;
+  }
+  .dl__table thead th {
+    font-weight: 600;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .dl__table tbody th {
+    font-weight: 700;
+  }
+  .dl__table td {
+    font-size: var(--step-0);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .dl__table tbody tr:first-child td {
+    color: var(--accent-text);
+  }
+
+  .dl__sql-wrap {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  /* SQL keeps a dark plate in both themes, like the console pieces. */
+  .dl__sql {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: #121722;
+    color: #dfe7f3;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+  .dl__sql:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .dl__abstain {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--ok);
+    background: color-mix(in srgb, var(--ok) 10%, transparent);
+  }
+  .dl__abstain .dl__answer-label {
+    color: var(--ink);
+  }
+  .dl__abstain svg {
+    color: var(--ok);
+  }
+  .dl__abstain-text {
+    font-weight: 640;
+    line-height: 1.45;
+  }
+
+  .dl__versions {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .dl__versions ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+  .dl__versions li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--step--1);
+    font-weight: 640;
+  }
+  .dl__versions li svg {
+    color: var(--ok);
+  }
+  .dl__versions li[data-ok='false'] svg {
+    color: var(--bad);
+  }
+
+  /* Score across versions */
+  .dl__score {
+    grid-area: score;
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+    background: var(--bg-sunk);
+  }
+  .dl__scores {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .dl__scores li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+  }
+  .dl__score-name {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .dl__score-num {
+    font-size: var(--step-1);
+    font-weight: 760;
+    font-variant-numeric: tabular-nums;
+  }
+  .dl__score-of {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .dl__score-bar {
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    border-radius: 4px;
+    background: var(--ink-2);
+    opacity: 0.5;
+    transform: scaleX(var(--v));
+    transform-origin: left;
+  }
+  [data-best] .dl__score-bar {
+    background: var(--accent);
+    opacity: 1;
+  }
+  [data-best] .dl__score-name {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .dl__p17,
+  .dl__translated {
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .dl__p17 {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .dl {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'pipe'
+        'ask'
+        'score';
+    }
+  }
+
+  /* On a phone the layers stack and the data flows down between them. */
+  @media (max-width: 640px) {
+    .dl__layers {
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: 0;
+      row-gap: 1.5rem;
+    }
+    .dl__conn {
+      right: auto;
+      top: auto;
+      bottom: 100%;
+      left: 1.4rem;
+      width: 8px;
+      height: 1.5rem;
+      margin-top: 0;
+    }
+    .dl__conn span {
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 50% 0 / 8px 8px repeat-y;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .dl__conn span {
+        animation-name: dl-flow-down;
+      }
+    }
+  }
+  @keyframes dl-flow-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

@@ -1,11 +1,18 @@
 @layer components {
   /* The frame every case-study piece sits in: one line of what to do, the piece, an optional note. */
+  /* Status colours shared by every piece: passing checks, failures. Both reach 3:1 against the piece surface. */
   .piece {
+    --ok: #4cc38a;
+    --bad: #ff6159;
     position: relative;
     border-radius: var(--r-card);
     background: var(--bg-elev);
     border: 1px solid var(--line);
     padding: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  }
+  :root[data-theme='light'] .piece {
+    --ok: #17784a;
+    --bad: #c42b2b;
   }
   .piece--skeleton {
     min-height: clamp(22rem, 12rem + 30vw, 38rem);

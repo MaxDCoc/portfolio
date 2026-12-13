@@ -1,14 +1,8 @@
 @layer components {
   .faro {
-    --ok: #4cc38a;
-    --bad: #ff6159;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.42fr);
     gap: clamp(1rem, 2.4vw, 2rem);
-  }
-  :root[data-theme='light'] .faro {
-    --ok: #17784a;
-    --bad: #c42b2b;
   }
 
   .faro__board {

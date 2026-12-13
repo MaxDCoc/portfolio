@@ -1,0 +1,284 @@
+@layer components {
+  .susi {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      'chain card'
+      'chain board';
+    align-items: start;
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .susi__card,
+  .susi__board {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+  }
+  .susi__card {
+    grid-area: card;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .susi__board {
+    grid-area: board;
+    gap: 0.9rem;
+    background: var(--bg-sunk);
+  }
+
+  .susi__tag {
+    justify-self: start;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .susi__name {
+    font-size: var(--step-1);
+    font-weight: 720;
+    line-height: 1.2;
+  }
+  .susi__meta {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .susi__label {
+    margin-top: 0.4rem;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .susi__board .susi__label {
+    margin-top: 0;
+  }
+
+  /* The maturity ladder: past levels muted, the current one filled, the rest outlined. */
+  .susi__levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .susi__levels li {
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    font-size: var(--step--1);
+    font-weight: 620;
+    color: var(--ink-2);
+    transition:
+      background-color 0.3s var(--ease-out),
+      color 0.3s var(--ease-out),
+      border-color 0.3s var(--ease-out);
+  }
+  .susi__levels li[data-state='past'] {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--ok) 16%, transparent);
+    color: var(--ink);
+  }
+  .susi__levels li[data-state='now'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .susi__promote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin-top: 0.6rem;
+  }
+  .susi__rule {
+    font-size: var(--step--1);
+    font-weight: 640;
+    color: var(--ink-2);
+  }
+  .susi__msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-top: 0.4rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid var(--bad);
+    background: color-mix(in srgb, var(--bad) 10%, transparent);
+  }
+  .susi__msg svg {
+    flex: none;
+    color: var(--bad);
+  }
+  .susi__msg[data-kind='ok'] {
+    border-color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 12%, transparent);
+  }
+  .susi__msg[data-kind='ok'] svg {
+    color: var(--ok);
+  }
+  /* A refused promotion shakes once, so pressing it again still reads as an answer. */
+  @media (prefers-reduced-motion: no-preference) {
+    .susi__msg[data-kind='error'] {
+      animation: susi-nope 0.4s var(--ease-out);
+    }
+    .susi__msg[data-kind='ok'] {
+      animation: susi-yes 0.4s var(--ease-out);
+    }
+  }
+  @keyframes susi-nope {
+    20% {
+      transform: translateX(-6px);
+    }
+    45% {
+      transform: translateX(5px);
+    }
+    70% {
+      transform: translateX(-3px);
+    }
+  }
+  @keyframes susi-yes {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* The chain from practice to dashboard, joined by a line that turns green as steps are done. */
+  .susi__chain {
+    grid-area: chain;
+    display: grid;
+  }
+  .susi__chain li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.4rem 0.85rem;
+    padding-bottom: 1.15rem;
+  }
+  .susi__chain li:last-child {
+    padding-bottom: 0;
+  }
+  .susi__chain li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 26px;
+    bottom: 2px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--line-strong);
+  }
+  .susi__chain li[data-done='true']:not(:last-child)::before {
+    background: var(--ok);
+  }
+  .susi__icon {
+    color: var(--ink-2);
+  }
+  [data-done='true'] > .susi__icon {
+    color: var(--ok);
+  }
+  .susi__step {
+    display: grid;
+    gap: 0.15rem;
+    padding-top: 0.1rem;
+  }
+  .susi__step-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    font-weight: 700;
+  }
+  .susi__role {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .susi__step-detail {
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  [data-done='true'] .susi__step-detail {
+    color: var(--ink);
+  }
+  .susi__note {
+    margin-top: 0.2rem;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--ink-2);
+    font-style: italic;
+  }
+
+  .susi__funnel {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .susi__funnel div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .susi__funnel dt {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .susi__funnel dd {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .susi__bar {
+    flex: 1;
+    height: 0.8rem;
+    border-radius: 4px;
+    background: var(--ink-2);
+    opacity: 0.55;
+    transform: scaleX(var(--v));
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+  }
+  [data-mine] .susi__bar {
+    background: var(--accent);
+    opacity: 1;
+  }
+  [data-mine] dt {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .susi__count {
+    min-width: 1.5ch;
+    font-weight: 720;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .susi__award {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--step--1);
+    font-weight: 680;
+  }
+  .susi__award svg {
+    flex: none;
+    color: var(--accent-text);
+  }
+
+  @media (max-width: 900px) {
+    .susi {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'card'
+        'chain'
+        'board';
+    }
+  }
+}

@@ -9,5 +9,8 @@ export const PIECES: Partial<Record<ProjectSlug, LazyExoticComponent<ComponentTy
   faro: lazy(() => import('./Faro')),
   carpincho: lazy(() => import('./Carpincho')),
   auctions: lazy(() => import('./Auctions')),
+  susi: lazy(() => import('./Susi')),
+  crowdwisdom: lazy(() => import('./CrowdWisdom')),
+  dataleak: lazy(() => import('./DataLeak')),
   voltcare: lazy(() => import('./VoltCare')),
 }

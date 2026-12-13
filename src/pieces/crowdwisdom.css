@@ -1,0 +1,139 @@
+@layer components {
+  .cw {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 0.75fr);
+    align-items: start;
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+
+  .cw__chart {
+    display: grid;
+    gap: 1rem;
+  }
+  .cw__q {
+    font-size: var(--step-1);
+    font-weight: 720;
+    line-height: 1.25;
+    max-width: 32ch;
+  }
+
+  /* A two-position switch built from real radio buttons, so arrows and screen readers work. */
+  .cw__toggle {
+    justify-self: start;
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+  }
+  .cw__toggle label {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    border-radius: var(--r-pill);
+    font-size: var(--step--1);
+    font-weight: 660;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease-out),
+      color 0.25s var(--ease-out);
+  }
+  .cw__toggle label:hover {
+    color: var(--ink);
+  }
+  .cw__toggle label[data-on] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cw__toggle label:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .cw__value {
+    font-size: var(--step-4);
+    line-height: 1;
+    color: var(--accent-text);
+  }
+  .cw__value .dot {
+    font-weight: 900;
+  }
+
+  .cw__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .cw__ghost {
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+    opacity: 0.7;
+  }
+  .cw__bar {
+    fill: var(--accent);
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .cw__axis {
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+  .cw__tick {
+    fill: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cw__card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 14px;
+    background: var(--bg-sunk);
+  }
+  .cw__card-title {
+    font-weight: 720;
+  }
+  .cw__nums {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .cw__nums div {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .cw__nums dt {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .cw__nums dd {
+    font-size: var(--step-2);
+    font-weight: 760;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cw__nums del {
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--bad);
+    color: var(--ink-2);
+  }
+  .cw__verdict {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    font-weight: 660;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 900px) {
+    .cw {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
