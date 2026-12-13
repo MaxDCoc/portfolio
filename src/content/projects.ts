@@ -214,7 +214,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   'la-fabiana': {
     slug: 'la-fabiana',
     title: 'La Fabiana dashboard',
-    featured: false,
+    featured: true,
     period: l('2026', '2026'),
     kinds: ['web', 'data'],
     tagline: l(
@@ -260,7 +260,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   voltcare: {
     slug: 'voltcare',
     title: 'VoltCare Analytics',
-    featured: false,
+    featured: true,
     period: l('2026', '2026'),
     kinds: ['data', 'web'],
     tagline: l(
@@ -296,8 +296,8 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   auctions: {
     slug: 'auctions',
-    title: 'Real-time auctions, DevOps',
-    featured: false,
+    title: 'Real-time auctions and DevOps',
+    featured: true,
     period: l('2026', '2026'),
     kinds: ['infra', 'web'],
     tagline: l(
@@ -305,34 +305,165 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
       'Una plataforma de subastas en tiempo real en contenedores, con balanceo de carga y un pipeline de CI/CD.',
     ),
     context: l(
-      'A practice project for the DevOps course at UTN FRRe: take a real-time app and run it the way a production system is run.',
-      'Un trabajo práctico de la cátedra de DevOps de la UTN FRRe: tomar una app en tiempo real y operarla como se opera un sistema en producción.',
+      'A practice project for the DevOps course at UTN FRRe: take a real-time app and run it the way a production system is run. In the capstone, our DevOps team then supported two Software Development groups.',
+      'Un trabajo práctico de la cátedra de DevOps de la UTN FRRe: tomar una app en tiempo real y operarla como se opera un sistema en producción. En el TPI, nuestro equipo DevOps acompañó después a dos grupos de Desarrollo de Software.',
     ),
     role: l('DevOps and backend', 'DevOps y backend'),
     status: null,
     team: null,
-    stack: ['NestJS', 'Socket.IO', 'Redis', 'React', 'Docker Compose', 'Traefik', 'GitHub Actions', 'Semgrep'],
-    metrics: [{ value: l('3', '3'), label: l('API replicas behind Traefik', 'réplicas de la API detrás de Traefik') }],
+    stack: ['NestJS', 'Socket.IO', 'Redis', 'React', 'Docker Compose', 'Traefik', 'GitHub Actions', 'Semgrep', 'AWS EC2', 'Grafana', 'k6'],
+    metrics: [
+      { value: l('3', '3'), label: l('API replicas behind Traefik', 'réplicas de la API detrás de Traefik') },
+      { value: l('2', '2'), label: l('development groups served in the capstone', 'grupos de desarrollo atendidos en el TPI') },
+      { value: l('60%', '60 %'), label: l('coverage gate in their pipelines', 'de cobertura mínima en sus pipelines') },
+    ],
     highlights: {
       en: [
         'The platform is containerised with Docker Compose and scaled to three API replicas behind Traefik, with sticky sessions and health checks.',
         'Socket.IO uses the Redis adapter, and Redis keyspace notifications close auctions automatically.',
         'The GitHub Actions pipeline runs unit and end-to-end tests against a live Redis instance, static security analysis with Semgrep, and publishes Docker Hub images versioned per commit.',
+        'Capstone: as the DevOps team for two Software Development groups, I built their CI/CD pipelines, with a 60% coverage gate, Semgrep, an end-to-end test against a simulator of another module and non-root images. The team added deployment to AWS EC2, Grafana and k6 load tests.',
       ],
       es: [
         'La plataforma está en contenedores con Docker Compose y escalada a tres réplicas de la API detrás de Traefik, con sesiones sticky y health checks.',
         'Socket.IO usa el adaptador de Redis, y las notificaciones de keyspace de Redis cierran las subastas automáticamente.',
         'El pipeline de GitHub Actions corre tests unitarios y end-to-end contra una instancia real de Redis, análisis estático de seguridad con Semgrep, y publica imágenes en Docker Hub versionadas por commit.',
+        'TPI: como equipo DevOps de dos grupos de Desarrollo de Software, armé sus pipelines de CI/CD, con 60 % de cobertura mínima, Semgrep, una prueba end-to-end con un simulador de otro módulo e imágenes sin root. El equipo sumó el despliegue en AWS EC2, Grafana y pruebas de carga con k6.',
       ],
     },
     decision: null,
     links: [{ kind: 'code', href: `${GH}/DevOps_Practica`, label: l('Source on GitHub', 'Código en GitHub') }],
   },
 
+  dataleak: {
+    slug: 'dataleak',
+    title: 'DataLeak',
+    featured: true,
+    period: l('Nov 2026', 'Nov 2026'),
+    kinds: ['data', 'research'],
+    tagline: l(
+      'A data pipeline, a demand model and an AI assistant that knows when not to answer.',
+      'Un pipeline de datos, un modelo de demanda y un asistente de IA que sabe cuándo no responder.',
+    ),
+    context: l(
+      'The final project of the Data Science course at UTN FRRe: where should a real-estate sales team open in Northeast Argentina?',
+      'El trabajo final de Ciencia de Datos en la UTN FRRe: dónde abrir un equipo comercial inmobiliario en el NEA.',
+    ),
+    role: l('One of six team members', 'Integrante de un equipo de seis'),
+    status: null,
+    team: l('Team of 6, Data Science course, UTN FRRe', 'Equipo de 6, Ciencia de Datos, UTN FRRe'),
+    stack: ['Python', 'pandas', 'DuckDB', 'scikit-learn', 'Embeddings', 'RAG', 'Text-to-SQL', 'LLM'],
+    metrics: [
+      { value: l('23', '23'), label: l('tables with idempotency verified', 'tablas con idempotencia verificada') },
+      { value: l('16/18', '16/18'), label: l('reference questions answered correctly', 'preguntas de referencia correctas') },
+      { value: l('0.43 → 0.64', '0,43 → 0,64'), label: l('retrieval hit@5 with embeddings', 'acierto@5 de la búsqueda con embeddings') },
+    ],
+    highlights: {
+      en: [
+        'In a team of 6, we built a medallion pipeline (Bronze, Silver, Gold) in Python and DuckDB, with data-quality checks, a data contract and idempotency verified across 23 tables.',
+        'Inquiries per listing were modeled with a linear Poisson model against HGB trees, on a time-based split: Corrientes gets 1.55 times the inquiries its supply predicts, and Resistencia 0.84.',
+        'A read-only Text-to-SQL assistant answers in plain language and abstains when the data cannot answer: 16 of 18 reference questions correct.',
+        'Retrieval with citations over real-estate brokerage regulations: hit@5 went from 0.43 to 0.64 with embeddings.',
+        'An agent only creates tasks after a person approves them: 15 of 15 plans correct.',
+      ],
+      es: [
+        'En un equipo de 6, construimos un pipeline medallion (Bronze, Silver, Gold) en Python y DuckDB, con validaciones de calidad, un contrato de datos e idempotencia verificada en 23 tablas.',
+        'Las consultas por aviso se modelaron con Poisson lineal frente a árboles HGB, con partición temporal: Corrientes recibe 1,55 veces las consultas esperadas por su oferta, y Resistencia 0,84.',
+        'Un asistente Text-to-SQL de solo lectura responde en lenguaje natural y se abstiene cuando los datos no alcanzan: 16 de 18 preguntas de referencia correctas.',
+        'Búsqueda con citas sobre las normas de corretaje inmobiliario: el acierto@5 pasó de 0,43 a 0,64 con embeddings.',
+        'Un agente solo crea tareas después de que una persona las aprueba: 15 de 15 planes correctos.',
+      ],
+    },
+    decision: {
+      title: l('The assistant only sees a copy it cannot break', 'El asistente solo ve una copia que no puede romper'),
+      body: l(
+        'The assistant writes SQL, so it runs against a separate database with only the 9 tables it may read, through a read-only connection. Every query is checked before it runs (a single SELECT, allowed tables only) and is capped at 200 rows, 10 seconds and 512 MB. The check once rejected a valid query, and that trade was accepted.',
+        'El asistente escribe SQL, así que corre contra una base aparte con solo las 9 tablas que puede leer, con una conexión de solo lectura. Cada consulta se valida antes de ejecutarse (un solo SELECT, solo tablas permitidas) y tiene un límite de 200 filas, 10 segundos y 512 MB. La validación llegó a rechazar una consulta válida, y se aceptó ese costo.',
+      ),
+    },
+    links: [],
+  },
+
+  bottling: {
+    slug: 'bottling',
+    title: 'Bottling line control',
+    featured: false,
+    period: l('2026', '2026'),
+    kinds: ['embedded'],
+    tagline: l(
+      'An IoT system that controls a bottling conveyor and stops it when it detects a jam.',
+      'Un sistema IoT que controla la cinta de una embotelladora y la detiene cuando detecta un atasco.',
+    ),
+    context: l(
+      'A project for the Automation Technologies course at UTN FRRe, built on a Raspberry Pi Pico 2W.',
+      'Un trabajo de la cátedra Tecnologías para la Automatización de la UTN FRRe, sobre una Raspberry Pi Pico 2W.',
+    ),
+    role: l('Developer', 'Desarrollador'),
+    status: null,
+    team: null,
+    stack: ['Raspberry Pi Pico 2W', 'CircuitPython', 'MQTT'],
+    metrics: [],
+    highlights: {
+      en: [
+        'Two control loops: one sets the conveyor speed, by hand with a rotary encoder or automatically by bottle type, and the other watches the flow with an infrared sensor.',
+        'Three ways to detect a jam: bottles arriving off their expected interval, no bottle for too long, and a sensor that stays blocked for more than 30 seconds.',
+        'State, speed and mode are published over MQTT, and after a jam the line only restarts with a deliberate triple press.',
+        'The repository includes a web simulator of the belt and the board, with a fault injector to test the jam logic without hardware.',
+      ],
+      es: [
+        'Dos lazos de control: uno fija la velocidad de la cinta, a mano con un encoder rotativo o automáticamente según el tipo de botella, y el otro vigila el flujo con un sensor infrarrojo.',
+        'Tres formas de detectar un atasco: botellas que llegan fuera del intervalo esperado, ninguna botella durante demasiado tiempo, y un sensor que queda bloqueado más de 30 segundos.',
+        'El estado, la velocidad y el modo se publican por MQTT, y después de un atasco la línea solo vuelve a arrancar con una triple pulsación deliberada.',
+        'El repositorio incluye un simulador web de la cinta y la placa, con un inyector de fallas para probar la detección de atascos sin hardware.',
+      ],
+    },
+    decision: null,
+    links: [
+      {
+        kind: 'code',
+        href: `${GH}/Lab-Automatizacion-Cinta-Tranportadora-Botellas`,
+        label: l('Source on GitHub', 'Código en GitHub'),
+      },
+    ],
+  },
+
+  'pareto-funnel': {
+    slug: 'pareto-funnel',
+    title: 'Sales funnel, Pareto Talent',
+    featured: false,
+    period: l('2026', '2026'),
+    kinds: ['web'],
+    tagline: l(
+      'A sales funnel connected to GoHighLevel through webhooks, with 150 tests.',
+      'Un embudo de ventas conectado a GoHighLevel por webhooks, con 150 tests.',
+    ),
+    context: l(
+      'The final project of the Pareto Talent Bootcamp.',
+      'El proyecto final del Bootcamp de Pareto Talent.',
+    ),
+    role: l('Developer', 'Desarrollador'),
+    status: null,
+    team: null,
+    stack: ['Next.js', 'GoHighLevel', 'Webhooks'],
+    metrics: [{ value: l('150', '150'), label: l('automated tests', 'tests automatizados') }],
+    highlights: {
+      en: [
+        'A sales funnel built with Next.js and connected to GoHighLevel through webhooks.',
+        'Covered by 150 automated tests.',
+      ],
+      es: [
+        'Un embudo de ventas construido con Next.js y conectado a GoHighLevel por webhooks.',
+        'Cubierto por 150 tests automatizados.',
+      ],
+    },
+    decision: null,
+    links: [],
+  },
+
   susi: {
     slug: 'susi',
     title: 'SUSI',
-    featured: false,
+    featured: true,
     period: l('2026 - present', '2026 - actualidad'),
     kinds: ['research', 'web', 'data'],
     tagline: l(
@@ -431,7 +562,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   faro: {
     slug: 'faro',
     title: 'Faro',
-    featured: false,
+    featured: true,
     neutral: true,
     period: l('Nov 2026', 'Nov 2026'),
     kinds: ['web', 'infra'],
@@ -480,7 +611,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   carpincho: {
     slug: 'carpincho',
     title: 'carpincho',
-    featured: false,
+    featured: true,
     neutral: true,
     period: l('Nov 2026', 'Nov 2026'),
     kinds: ['infra'],
@@ -673,7 +804,20 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 }
 
 export const PROJECT_LIST: Project[] = PROJECT_SLUGS.map((s) => PROJECTS[s])
-export const FEATURED: Project[] = PROJECT_LIST.filter((p) => p.featured)
+/** The order of the featured grid on the home page, from the largest cell to the last row. */
+export const FEATURED_ORDER: ProjectSlug[] = [
+  'susi',
+  'faro',
+  'crowdwisdom',
+  'dataleak',
+  'climax',
+  'carpincho',
+  'cheprecio',
+  'auctions',
+  'la-fabiana',
+  'voltcare',
+]
+export const FEATURED: Project[] = FEATURED_ORDER.map((s) => PROJECTS[s])
 /** LockIT! is the final degree project and has its own chapter on the home page, so the work lists leave it out. */
 export const FINAL_PROJECT: Project = PROJECTS.lockit
 export const REST: Project[] = PROJECT_LIST.filter((p) => !p.featured && p !== FINAL_PROJECT)

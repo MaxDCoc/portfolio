@@ -34,7 +34,7 @@
 
 ---
 
-### Tarea 1: Contenido nuevo y orden de destacados
+### Task 1: Contenido nuevo y orden de destacados
 
 **Archivos:**
 - Modificar: `src/content/slugs.ts`, `src/content/projects.ts`, `src/content/types.ts`, `src/lib/plates.ts`
@@ -60,7 +60,7 @@
 - [ ] **Paso 5: Correr `npm test`.** Esperado: todo PASS, incluidos los tests de rayas largas y teléfonos.
 - [ ] **Paso 6: Commit** `Add DataLeak, the bottling line and the Pareto funnel, and feature ten projects`
 
-### Tarea 2: Lógica pura que simulan las piezas
+### Task 2: Lógica pura que simulan las piezas
 
 **Archivos:**
 - Crear: `src/pieces/logic/faro.ts`, `src/pieces/logic/carpincho.ts`, `src/pieces/logic/climax.ts`, `src/pieces/logic/auction.ts`
@@ -83,7 +83,7 @@
 - [ ] **Paso 4: Correr `npm test`.** Esperado: PASS.
 - [ ] **Paso 5: Commit** `Add the logic the project pieces simulate, with tests`
 
-### Tarea 3: Infraestructura de piezas en el caso de estudio
+### Task 3: Infraestructura de piezas en el caso de estudio
 
 **Archivos:**
 - Crear: `src/pieces/registry.ts`, `src/pieces/PieceFrame.tsx`, `src/pieces/pieces.css`, `src/components/Hotspots.tsx`, `src/components/hotspots.css`
@@ -102,7 +102,7 @@
 - [ ] **Paso 4:** `npm test`, `npx tsc -b --noEmit`. Esperado: PASS y sin errores.
 - [ ] **Paso 5: Commit** `Add the piece slot to case studies and a reusable hotspot image`
 
-### Tarea 4: Grilla de destacados en la home
+### Task 4: Grilla de destacados en la home
 
 **Archivos:**
 - Crear: `src/components/FeaturedGrid.tsx`, `src/components/featured.css`, `src/components/minis/Minis.tsx`, `src/components/minis/minis.css`
@@ -133,7 +133,7 @@
 - [ ] **Paso 4: Correr `npm run build && npm run e2e`.** Esperado: PASS. Verificar que `index-*.js` está dentro del presupuesto de 15 KB.
 - [ ] **Paso 5: Commit** `Show ten featured projects in an asymmetric grid with live previews`
 
-### Tarea 5: Piezas de simulación (Faro, carpincho, Subastas)
+### Task 5: Piezas de simulación (Faro, carpincho, Subastas)
 
 **Archivos:**
 - Crear: `src/pieces/Faro.tsx`, `src/pieces/Carpincho.tsx`, `src/pieces/Auctions.tsx` (cada una con su CSS en `pieces.css` o propio)
@@ -153,7 +153,7 @@
 - [ ] **Paso 4:** `npm test && npx tsc -b --noEmit && npm run build`. Esperado: PASS y un chunk por pieza.
 - [ ] **Paso 5: Commit** `Add the Faro, carpincho and auction pieces`
 
-### Tarea 6: Piezas de historia y datos (SUSI, CrowdWisdom, DataLeak)
+### Task 6: Piezas de historia y datos (SUSI, CrowdWisdom, DataLeak)
 
 **Archivos:**
 - Crear: `src/pieces/Susi.tsx`, `src/pieces/CrowdWisdom.tsx`, `src/pieces/DataLeak.tsx`
@@ -177,7 +177,7 @@
 - [ ] **Paso 4:** `npm test && npx tsc -b --noEmit && npm run build`. Esperado: PASS.
 - [ ] **Paso 5: Commit** `Add the SUSI, CrowdWisdom and DataLeak pieces`
 
-### Tarea 7: Piezas de producto (Climax, ChePrecio, La Fabiana, VoltCare)
+### Task 7: Piezas de producto (Climax, ChePrecio, La Fabiana, VoltCare)
 
 **Archivos:**
 - Crear: `src/pieces/Climax.tsx`, `src/pieces/ChePrecio.tsx`, `src/pieces/LaFabiana.tsx`, `src/pieces/VoltCare.tsx`
@@ -194,7 +194,7 @@
 - [ ] **Paso 4:** `npm test && npx tsc -b --noEmit && npm run build`. Esperado: PASS.
 - [ ] **Paso 5: Commit** `Add the Climax, ChePrecio, La Fabiana and VoltCare pieces`
 
-### Tarea 8: Capítulo de LockIT!
+### Task 8: Capítulo de LockIT!
 
 **Archivos:**
 - Modificar: `src/three/LockerScene.ts`, `src/components/Stage.tsx`, `src/components/stage.css`, `src/content/ui.ts`
@@ -217,7 +217,7 @@
 - [ ] **Paso 7:** `npm test && npm run build && npm run e2e`. Esperado: PASS, incluido el check existente del capítulo.
 - [ ] **Paso 8: Commit** `Add hotspots, chapter tabs and app notifications to the LockIT! chapter`
 
-### Tarea 9: Verificación final y publicación
+### Task 9: Verificación final y publicación
 
 **Archivos:**
 - Modificar: `e2e/smoke.mjs`, `DESIGN.md` (sección 13: qué se hizo y por qué), `README.md` (cantidad de checks)

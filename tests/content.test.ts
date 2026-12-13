@@ -31,9 +31,38 @@ describe('projects', () => {
     expect(new Set(PROJECT_SLUGS).size).toBe(PROJECT_SLUGS.length)
   })
 
-  it('features exactly three projects, each with metrics', () => {
-    expect(FEATURED).toHaveLength(3)
-    for (const p of FEATURED) expect(p.metrics.length).toBeGreaterThan(0)
+  it('features ten projects in the grid order, each with metrics', () => {
+    expect(FEATURED.map((p) => p.slug)).toEqual([
+      'susi',
+      'faro',
+      'crowdwisdom',
+      'dataleak',
+      'climax',
+      'carpincho',
+      'cheprecio',
+      'auctions',
+      'la-fabiana',
+      'voltcare',
+    ])
+    for (const p of FEATURED) expect(p.metrics.length, p.slug).toBeGreaterThan(0)
+  })
+
+  it('covers the whole CV: DataLeak, the bottling line and the Pareto funnel', () => {
+    for (const slug of ['dataleak', 'bottling', 'pareto-funnel']) {
+      const p = (PROJECTS as Record<string, (typeof PROJECTS)['susi']>)[slug]
+      expect(p, slug).toBeDefined()
+      expect(p.highlights.en.length, slug).toBeGreaterThan(0)
+      expect(p.highlights.es.length, slug).toBe(p.highlights.en.length)
+    }
+    // Their repositories are not public, so the page must not link to code.
+    const byKey = PROJECTS as Record<string, (typeof PROJECTS)['susi']>
+    expect(byKey.dataleak.links.some((x) => x.kind === 'code')).toBe(false)
+    expect(byKey['pareto-funnel'].links.some((x) => x.kind === 'code')).toBe(false)
+  })
+
+  it('tells the DevOps capstone in the auctions case', () => {
+    const copy = PROJECTS.auctions.highlights.en.join(' ')
+    for (const word of ['60%', 'Semgrep', 'EC2', 'Grafana', 'k6']) expect(copy, word).toContain(word)
   })
 
   it('keeps the final project out of the work lists, since it has its own chapter', () => {
@@ -56,7 +85,6 @@ describe('projects', () => {
     const neutral = PROJECT_LIST.filter((p) => p.neutral)
     expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'faro', 'flota-ops'])
     for (const p of neutral) {
-      expect(p.featured, `${p.slug} is not a featured case`).toBe(false)
       expect(p.links.some((link) => link.kind === 'code'), `${p.slug} links to its code`).toBe(true)
       const copy = [p.context.en, p.role.en, ...p.highlights.en, p.decision?.body.en ?? ''].join(' ')
       expect(/\b(I|we|my|our)\b/.test(copy), `${p.slug} uses a first-person claim`).toBe(false)

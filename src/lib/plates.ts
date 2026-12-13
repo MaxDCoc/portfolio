@@ -14,6 +14,12 @@ const PLATES: Record<string, Plate> = {
   climax: { bg: '#071a33', fg: '#e8f3ff', tone: 'dark' },
   cheprecio: { bg: '#dfe3ea', fg: '#10131a', tone: 'light' },
   faro: { bg: '#0b1622', fg: '#e6eef7', tone: 'dark' },
+  susi: { bg: '#0f2419', fg: '#e8f5ec', tone: 'dark' },
+  dataleak: { bg: '#14161f', fg: '#eceef8', tone: 'dark' },
+  carpincho: { bg: '#231a12', fg: '#f4e9dc', tone: 'dark' },
+  auctions: { bg: '#1f1512', fg: '#f6e9e3', tone: 'dark' },
+  'la-fabiana': { bg: '#e7ece9', fg: '#111613', tone: 'light' },
+  voltcare: { bg: '#0d1a1d', fg: '#e3f3f5', tone: 'dark' },
 }
 
 const DEFAULT_PLATE: Plate = { bg: '#14161b', fg: '#edeef1', tone: 'dark' }
