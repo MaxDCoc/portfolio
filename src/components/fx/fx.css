@@ -324,42 +324,9 @@
     stroke-linecap: round;
   }
 
-  /* ── Wordmark: Expo App Awards ghost title, set in Doto ──────────────────────────────────── */
-  .wordmark {
-    display: flex;
-    justify-content: space-between;
-    width: min(100% - 2 * var(--gutter), var(--wrap));
-    margin: clamp(2rem, 6vw, 4rem) auto 0;
-    overflow: clip;
-    font-family: var(--font-dot);
-    font-size: min(24vw, 19rem);
-    font-weight: 900;
-    line-height: 0.82;
-    letter-spacing: -0.02em;
-    user-select: none;
-  }
-  .wordmark span {
-    display: inline-block;
-    color: transparent;
-    background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 30%, var(--bg)), color-mix(in oklab, var(--ink) 3%, var(--bg)) 92%);
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .mq__star {
       animation: fx-turn 6s linear infinite;
-    }
-    .wordmark span {
-      opacity: 0;
-      translate: 0 45%;
-      transition: opacity 0.6s var(--ease-out), translate 0.9s var(--ease-out);
-      transition-delay: calc(var(--i) * 70ms);
-    }
-    .wordmark[data-in] span {
-      opacity: 1;
-      translate: 0 0;
-      animation: fx-rond 7s var(--ease-in-out) calc(var(--i) * 0.35s + 1s) infinite;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -371,15 +338,6 @@
   @keyframes fx-turn {
     to {
       rotate: 1turn;
-    }
-  }
-  @keyframes fx-rond {
-    0%,
-    100% {
-      font-variation-settings: 'ROND' 0;
-    }
-    50% {
-      font-variation-settings: 'ROND' 100;
     }
   }
 }

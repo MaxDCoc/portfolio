@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
 import { ArrowUp, PaperPlaneTilt } from '@phosphor-icons/react'
 import { useI18n } from '../../lib/i18n'
 import { Link } from '../../lib/router'
@@ -413,37 +413,3 @@ export function TopRing({ label }: { label: string }) {
   )
 }
 
-// ─── Giant wordmark at the foot of the page (Expo App Awards ghost title, in Doto) ─────────────
-
-export function Wordmark({ word }: { word: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
-      el.dataset.in = 'true'
-      return
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
-        el.dataset.in = 'true'
-        io.disconnect()
-      },
-      { threshold: 0.3 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
-  return (
-    <div className="wordmark" ref={ref} aria-hidden="true" inert>
-      {word.split('').map((ch, i) => (
-        <span key={i} style={{ '--i': i } as CSSProperties}>
-          {ch}
-        </span>
-      ))}
-    </div>
-  )
-}

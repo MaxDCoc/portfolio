@@ -144,8 +144,13 @@
     color: var(--ink-2);
   }
 
+  /* The page ends here: no full section gap under the contact columns. */
+  .contact.section {
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
   .footer {
-    padding-block: 2rem 2.5rem;
+    padding-block: 1.25rem 1.5rem;
     border-top: 1px solid var(--line);
   }
   .footer__inner {

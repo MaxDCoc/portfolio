@@ -108,7 +108,7 @@ Pedido de Max: sumar muchos más elementos estéticos de su landing de LockIT! y
 - **Web Design Awards:** la fila de cifras grandes. En la celda de Huawei, 179 equipos, 48 países y más de 210.000 participantes cuentan hacia arriba la primera vez que se ven.
 - **A' Design Award:** la etiqueta vertical tipo afiche en la celda del premio.
 - **Orpetron:** los anillos de puntaje, convertidos en un botón para volver arriba que muestra cuánto se leyó de la página. Se esconde al llegar al pie, donde ya hay otro.
-- **Expo App Awards 2026:** el título fantasma gigante, como la marca "COCITO" en puntos al pie de la página, y la medalla que se inclina hacia el puntero (tarjetas destacadas y celda del premio).
+- **Expo App Awards 2026:** la medalla que se inclina hacia el puntero (tarjetas destacadas y celda del premio). La marca "COCITO" gigante al pie se sacó el 14 de diciembre de 2026: hacía que el pie ocupara casi una pantalla.
 - **Extras:** el nombre del hero pierde peso y se ensancha cerca del puntero (la tipografía cinética de las galerías de premios), la barra de scroll es naranja y la consola saluda con el link al código.
 
 **Reglas que se mantuvieron**
