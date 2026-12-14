@@ -253,6 +253,66 @@
     color: var(--accent);
   }
 
+  /* A sticker is a button: tap it for its story. */
+  button.sticker {
+    border: 0;
+    font: inherit;
+    font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+    font-weight: 750;
+    line-height: inherit;
+    text-align: left;
+  }
+  .sticker:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .sticker[aria-expanded='true'] {
+    rotate: 0deg;
+    scale: 1.06;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  /* The story behind a sticker, under it (or above it near the bottom of the board). */
+  .stickers__fact {
+    position: absolute;
+    z-index: 9999;
+    width: max-content;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.9rem;
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    box-shadow: 0 14px 30px rgb(var(--shadow-tint) / 0.22);
+    pointer-events: none;
+  }
+  .stickers__fact[data-above] {
+    translate: 0 -100%;
+  }
+  .stickers__fact[hidden] {
+    display: none;
+  }
+  /* The Boca celebration draws on this canvas over the whole page, then removes it. */
+  .celebrate {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stickers__fact:not([hidden]) {
+      animation: fx-pop 0.22s var(--ease-out);
+    }
+  }
+  @keyframes fx-pop {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
   /* ── Scramble on hover: LockIT! landing ───────────────────────────────────────────────────── */
   .scr {
     position: relative;

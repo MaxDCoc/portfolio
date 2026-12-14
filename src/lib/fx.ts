@@ -56,3 +56,8 @@ export function countAt(target: number, progress: number): number {
 export function litCount(progress: number, total: number): number {
   return Math.round(Math.min(1, Math.max(0, progress)) * total)
 }
+
+/** A press that ends within `slop` pixels of where it started is a tap, not a drag. */
+export function isTap(start: Point, end: Point, slop = 6): boolean {
+  return Math.hypot(end.x - start.x, end.y - start.y) <= slop
+}

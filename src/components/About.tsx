@@ -67,7 +67,7 @@ export function About() {
             </div>
           }
         >
-          <StickerBoard items={t.fx.stickers} hint={t.fx.stickersHint} />
+          <StickerBoard items={t.fx.stickers} iconFacts={t.fx.iconFacts} hint={t.fx.stickersHint} onBoca={onBoca} />
         </Suspense>
       </div>
     </section>
