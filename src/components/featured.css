@@ -1,5 +1,5 @@
 @layer components {
-  /* Ten featured projects: an asymmetric grid where every card is one link to its case. */
+  /* Eleven featured projects: an asymmetric grid where every card is one link to its case. */
   .feat {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -8,7 +8,8 @@
       'susi susi faro crowdwisdom'
       'susi susi dataleak dataleak'
       'climax carpincho cheprecio auctions'
-      'la-fabiana la-fabiana voltcare voltcare';
+      'deployflow deployflow la-fabiana la-fabiana'
+      'deployflow deployflow voltcare voltcare';
     gap: clamp(0.75rem, 1.2vw, 1.25rem);
   }
   .feat__item {
@@ -190,6 +191,7 @@
         'dataleak dataleak'
         'climax carpincho'
         'cheprecio auctions'
+        'deployflow deployflow'
         'la-fabiana la-fabiana'
         'voltcare voltcare';
     }
@@ -208,6 +210,7 @@
         'carpincho'
         'cheprecio'
         'auctions'
+        'deployflow'
         'la-fabiana'
         'voltcare';
     }

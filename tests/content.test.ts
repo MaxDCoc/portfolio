@@ -33,7 +33,7 @@ describe('projects', () => {
     expect(new Set(PROJECT_SLUGS).size).toBe(PROJECT_SLUGS.length)
   })
 
-  it('features ten projects in the grid order, each with metrics', () => {
+  it('features eleven projects in the grid order, each with metrics', () => {
     expect(FEATURED.map((p) => p.slug)).toEqual([
       'susi',
       'faro',
@@ -43,6 +43,7 @@ describe('projects', () => {
       'carpincho',
       'cheprecio',
       'auctions',
+      'deployflow',
       'la-fabiana',
       'voltcare',
     ])

@@ -32,6 +32,8 @@ export const MINI_COPY = {
   },
   cheprecio: [l('Product', 'Producto'), l('Price', 'Precio'), l('Unit', 'Unidad')],
   auctions: { closed: l('Closed', 'Cerrada') },
+  /** Service and stage names stay as the project names them. */
+  deployflow: { path: ['API', 'RabbitMQ', 'Worker'], stages: ['build', 'test', 'deploy'], accepted: '202' },
   'la-fabiana': {
     value: l('23.75%', '23,75%'),
     label: l('Administrative cost over revenue', 'Costo administrativo sobre ingresos'),

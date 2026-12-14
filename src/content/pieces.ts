@@ -586,7 +586,34 @@ export const LOCKIT = {
 }
 
 /** Every piece's copy, so the content tests can check it like the rest of the site. */
+export const DEPLOYFLOW = {
+  instruction: l(
+    'Send a pipeline, make one fail or send a burst. Then change the number of workers and watch the queue.',
+    'Mandá un pipeline, hacé que uno falle o mandá una ráfaga. Después cambiá la cantidad de workers y mirá la cola.',
+  ),
+  send: l('Send a pipeline', 'Mandar un pipeline'),
+  fail: l('Fail at test', 'Fallar en test'),
+  invalid: l('Send an invalid one', 'Mandar uno inválido'),
+  burst: l('Burst of {n}', 'Ráfaga de {n}'),
+  workers: l('Workers', 'Workers'),
+  queue: l('In the queue', 'En la cola'),
+  services: l('Request path', 'Recorrido del pedido'),
+  /** Service names stay as the project names them. */
+  path: ['API', 'Validator', 'RabbitMQ', 'Worker', 'Redis'],
+  accepted: l('Accepted: job {id} is queued, before any work starts', 'Aceptado: el trabajo {id} está en cola, antes de que empiece el trabajo'),
+  rejected: l('The validator rejected: {fields}', 'El validador rechazó: {fields}'),
+  empty: l('No jobs yet. The API is waiting.', 'Todavía no hay trabajos. La API espera.'),
+  status: {
+    queued: l('Queued', 'En cola'),
+    running: l('Running', 'Corriendo'),
+    succeeded: l('Succeeded', 'Exitoso'),
+    failed: l('Failed', 'Fallido'),
+  },
+  worker: l('worker {n}', 'worker {n}'),
+}
+
 export const PIECES_COPY = {
+  deployflow: DEPLOYFLOW,
   voltcare: VOLTCARE,
   faro: FARO,
   carpincho: CARPINCHO,

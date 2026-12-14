@@ -150,6 +150,30 @@ function Auctions() {
   )
 }
 
+/** DeployFlow: the API answers 202, the job crosses the queue, and the worker runs each stage. */
+function DeployFlow() {
+  const c = C.deployflow
+  return (
+    <div className="mini mini--dfl">
+      <ol className="mini__hops">
+        {c.path.map((s, i) => (
+          <li key={s} style={at(i)}>
+            {s}
+          </li>
+        ))}
+      </ol>
+      <p className="mini__code dot">{c.accepted}</p>
+      <ol className="mini__stages">
+        {c.stages.map((s, i) => (
+          <li key={s} style={at(i)}>
+            {s}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 /** The shape of the line is a sketch; the figures beside it are the real report's. */
 const FABIANA_LINE =
   '0,44 10,40 20,48 30,36 40,42 50,32 60,38 70,27 80,35 90,31 100,40 110,25 120,33 130,28 140,37 150,23 160,31 170,27 180,35 190,21 200,29 210,25 220,33 230,23 240,27'
@@ -209,6 +233,7 @@ const MINIS: Partial<Record<ProjectSlug, ComponentType>> = {
   carpincho: Carpincho,
   cheprecio: ChePrecio,
   auctions: Auctions,
+  deployflow: DeployFlow,
   'la-fabiana': LaFabiana,
   voltcare: VoltCare,
 }

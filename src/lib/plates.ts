@@ -18,6 +18,7 @@ const PLATES: Record<string, Plate> = {
   dataleak: { bg: '#14161f', fg: '#eceef8', tone: 'dark' },
   carpincho: { bg: '#231a12', fg: '#f4e9dc', tone: 'dark' },
   auctions: { bg: '#1f1512', fg: '#f6e9e3', tone: 'dark' },
+  deployflow: { bg: '#10151f', fg: '#e8edf6', tone: 'dark' },
   'la-fabiana': { bg: '#e7ece9', fg: '#111613', tone: 'light' },
   voltcare: { bg: '#0d1a1d', fg: '#e3f3f5', tone: 'dark' },
 }

@@ -95,10 +95,10 @@ const scrollTop = (page, selector) =>
   const tabs = await page.locator('#toolbox [role="tab"]').count()
   check('toolbox: every group is visible', groups >= 9 && tabs === 0, `groups=${groups} tabs=${tabs}`)
 
-  // The featured grid: ten cards in the order of the design, each one a link to its case.
+  // The featured grid: eleven cards in the order of the design, each one a link to its case.
   const featured = await page.evaluate(() => [...document.querySelectorAll('.feat a')].map((a) => new URL(a.href).pathname))
-  const order = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'la-fabiana', 'voltcare']
-  check('work: ten featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
+  const order = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'deployflow', 'la-fabiana', 'voltcare']
+  check('work: eleven featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
 
   // doors can be opened without a mouse (dev server exposes the scene)
   await page.evaluate(() => {
@@ -200,7 +200,7 @@ const scrollTop = (page, selector) =>
     const running = document.getAnimations().filter((a) => a.effect?.target?.closest?.('.mini')).length
     return { count: all.length, empty: all.filter((m) => m.getBoundingClientRect().height < 40).length, running }
   })
-  check('reduced motion: minis show their final frame', minis.count === 10 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
+  check('reduced motion: minis show their final frame', minis.count === 11 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
   await page.screenshot({ path: 'e2e/out/home-reduced-motion.png' })
   check('reduced motion: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
   await context.close()
@@ -225,7 +225,7 @@ const scrollTop = (page, selector) =>
 
 // ---------------------------------------------------------------- interactive pieces
 // Mirrors FEATURED_ORDER in src/content/projects.ts, plus LockIT!, which has its own chapter.
-const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'la-fabiana', 'voltcare', 'lockit']
+const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'deployflow', 'la-fabiana', 'voltcare', 'lockit']
 {
   const missing = []
   const noisy = []

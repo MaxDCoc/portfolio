@@ -7,6 +7,7 @@ export const PROJECT_SLUGS = [
   'susi',
   'dataleak',
   'auctions',
+  'deployflow',
   'c45',
   'la-fabiana',
   'voltcare',

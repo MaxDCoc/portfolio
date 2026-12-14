@@ -75,6 +75,13 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 15. DeployFlow, el lab 2 de DevOps (14 de diciembre de 2026)
+
+- **Por qué entra.** Max pidió sumarlo y contar el trabajo del equipo entero, no solo su parte. La ficha sale del README, el `PLAN.md`, el `AGENTS.md` y los commits de `lab2` en `DevOps_Practica`. La tarjeta de subastas sigue siendo el lab 1, el de Traefik.
+- **Cómo se cuenta.** Los cuatro primeros puntos describen el sistema completo: la mensajería, los reintentos, la observabilidad y la demo. El último dice qué parte hizo cada uno sin nombrar a los compañeros: Max escribió el contrato, la API, el validador y la mensajería; el equipo hizo las trazas, las métricas y la plataforma con el dashboard.
+- **La grilla.** Pasa a once tarjetas. DeployFlow ocupa un bloque de dos por dos abajo a la izquierda, en espejo con SUSI arriba, y La Fabiana y VoltCare quedan a su derecha.
+- **La pieza.** Repite en el navegador las reglas del contrato: el validador (nombre del proyecto, etapas en orden, de 1 a 30 segundos, fallo en una etapa propia), la respuesta 202 antes del trabajo, la cola por orden de llegada y de uno a tres workers. La lógica vive en `src/pieces/logic/deployflow.ts` con sus tests.
+
 ## 14. Detalles tomados de las referencias (13 de diciembre de 2026)
 
 Pedido de Max: sumar muchos más elementos estéticos de su landing de LockIT! y de los sitios que eligió, algo de cada uno. Los efectos viven en `src/components/fx/` y su lógica pura en `src/lib/fx.ts`, con tests.
@@ -116,7 +123,7 @@ Pedido de Max: que los proyectos tengan más información y "cosas especiales", 
 
 **Qué cambió**
 
-- **De la pila de tarjetas a una grilla.** La lista apilada que se fijaba al scrollear se reemplazó por diez proyectos destacados en una grilla asimétrica. Cada tarjeta tiene una vista previa animada del proyecto, que queda quieta en su último cuadro con movimiento reducido.
+- **De la pila de tarjetas a una grilla.** La lista apilada que se fijaba al scrollear se reemplazó por diez proyectos destacados (once desde el 14 de diciembre, con DeployFlow) en una grilla asimétrica. Cada tarjeta tiene una vista previa animada del proyecto, que queda quieta en su último cuadro con movimiento reducido.
 - **Una pieza interactiva por caso.** La pieza reemplaza la portada del caso y se carga en su propio archivo, así la home no descarga ninguna:
   - Faro: un monitor que abre un incidente al tercer chequeo fallido y lo cierra con dos buenos, con las reglas reales del repo.
   - carpincho: una consola que responde como `redis-cli`, con errores exactos y claves que vencen de verdad.

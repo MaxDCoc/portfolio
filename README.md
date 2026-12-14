@@ -2,7 +2,7 @@
 
 Software Engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
 The home page opens with the person (hero, then About), then the final degree project (LockIT!, with the live 3D locker), then the rest of the work.
-Ten featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
+Eleven featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
 piece that replays something true about the project (a queue, a Redis-compatible CLI, a SQL agent, a price check).
 
 The build writes one HTML file per address (`/es/`, `/work/<slug>`, `/es/work/<slug>`). The app is the same bundle
@@ -37,7 +37,7 @@ Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that sh
   ChePrecio price gap, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
   text scramble, the letter weights near the pointer, the sticker bounds, the count-up and the lit words).
 - 50 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
-  final project gets close, the ten featured cards in order, every toolbox group visible, the HTML served for each
+  final project gets close, the eleven featured cards in order, every toolbox group visible, the HTML served for each
   address, theme and language switching, the command palette, 404, reduced motion, print, every case rendering its
   piece, a piece that keeps its state through a language switch, no horizontal scroll on a phone (every featured
   case at 375 px), and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on four case pages.

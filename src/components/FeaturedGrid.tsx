@@ -12,12 +12,13 @@ import './featured.css'
 
 type Surface = 'plate' | 'surface' | 'sunk' | 'lcd' | 'accent'
 
-/** Each card gets its own ground, so ten cards never read as one repeated tile. */
+/** Each card gets its own ground, so eleven cards never read as one repeated tile. */
 const SURFACE: Partial<Record<ProjectSlug, Surface>> = {
   crowdwisdom: 'surface',
   dataleak: 'lcd',
   climax: 'accent',
   auctions: 'sunk',
+  deployflow: 'surface',
 }
 const DOTTED = new Set<ProjectSlug>(['auctions', 'voltcare'])
 const WIDE = new Set<ProjectSlug>(['dataleak', 'la-fabiana', 'voltcare'])
@@ -68,7 +69,7 @@ function FeaturedCard({ project }: { project: Project }) {
 }
 
 /**
- * The ten featured projects in an asymmetric grid. One observer marks each card as in view the
+ * The eleven featured projects in an asymmetric grid. One observer marks each card as in view the
  * first time it shows up, which is what starts its preview.
  */
 export function FeaturedGrid() {

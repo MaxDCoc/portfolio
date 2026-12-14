@@ -335,6 +335,55 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
     links: [{ kind: 'code', href: `${GH}/DevOps_Practica`, label: l('Source on GitHub', 'Código en GitHub') }],
   },
 
+  deployflow: {
+    slug: 'deployflow',
+    title: 'DeployFlow',
+    featured: true,
+    period: l('Oct 2026', 'Oct 2026'),
+    kinds: ['infra'],
+    tagline: l(
+      'A simulated CI/CD platform where the API answers at once, RabbitMQ carries the work and one trace follows it through every service.',
+      'Una plataforma de CI/CD simulada donde la API responde al instante, RabbitMQ lleva el trabajo y una sola traza lo sigue por todos los servicios.',
+    ),
+    context: l(
+      'The second practical work of the DevOps course at UTN FRRe, on observability and messaging. The CI/CD platform is the vehicle: the goal is to show asynchronous messaging and distributed tracing working together, in a demo anyone can follow.',
+      'El segundo trabajo práctico de la cátedra de DevOps de la UTN FRRe, sobre observabilidad y mensajería. La plataforma de CI/CD es el vehículo: el objetivo es mostrar mensajería asíncrona y trazas distribuidas funcionando juntas, en una demo que cualquiera pueda seguir.',
+    ),
+    role: l('API, validator and messaging, in a team', 'API, validador y mensajería, en equipo'),
+    status: null,
+    team: l('A team split into four parts around one shared contract', 'Un equipo dividido en cuatro partes alrededor de un contrato compartido'),
+    stack: ['Python', 'FastAPI', 'RabbitMQ', 'Redis', 'OpenTelemetry', 'Jaeger', 'Prometheus', 'React', 'Docker Compose', 'nginx'],
+    metrics: [
+      { value: l('8', '8'), label: l('services in one Compose file, each with a health check', 'servicios en un solo Compose, cada uno con health check') },
+      { value: l('202', '202'), label: l('the API answers before any work starts', 'la API responde antes de que empiece el trabajo') },
+      { value: l('3', '3'), label: l('attempts before a job goes to the dead letter queue', 'intentos antes de que un trabajo vaya a la cola de muertos') },
+    ],
+    highlights: {
+      en: [
+        'A request goes to the API, a second API validates it, and the job is published to a durable RabbitMQ exchange. The API answers 202 with a job id and a trace id right away; a worker then runs build, test and deploy, and the state lives in Redis.',
+        'Failures are handled on purpose. A requested failure ends the job as failed. An unexpected error goes to a retry queue with a 5 second delay, up to three attempts, and then to a dead letter queue: a job can run twice, but it is never lost.',
+        'One trace id crosses the API, the validator, the queue and the worker. OpenTelemetry sends the spans to Jaeger, the trace context travels in the message headers, Prometheus scrapes every service and RabbitMQ, and the JSON logs carry the same id.',
+        'The demo is built to be watched: a React dashboard served by nginx shows each message moving between services, one step at a time, with live Jaeger and Prometheus panels, and a simulated mode for a machine without Docker. A script runs the five demo steps: a success, a failure, a burst of 30 requests and a scale out to three workers.',
+        'The team split the work into four parts with their own folders around one contract: the API, messaging, observability and the platform with the dashboard. I wrote the contract and test doubles at the start, then the API and validator and the messaging: queue, Redis state, worker and retry queue. My teammates built the tracing, the metrics and the demo platform.',
+      ],
+      es: [
+        'Un pedido llega a la API, otra API lo valida y el trabajo se publica en un exchange durable de RabbitMQ. La API responde 202 con un id de trabajo y un id de traza al instante; después un worker corre build, test y deploy, y el estado vive en Redis.',
+        'Los fallos están pensados. Un fallo pedido termina el trabajo como fallido. Un error inesperado va a una cola de reintento con 5 segundos de espera, hasta tres intentos, y después a una cola de muertos: un trabajo puede correr dos veces, pero nunca se pierde.',
+        'Un mismo id de traza cruza la API, el validador, la cola y el worker. OpenTelemetry manda los spans a Jaeger, el contexto de la traza viaja en los headers del mensaje, Prometheus scrapea cada servicio y RabbitMQ, y los logs JSON llevan el mismo id.',
+        'La demo está hecha para mirarse: un dashboard en React servido por nginx muestra cada mensaje viajando entre servicios, paso a paso, con paneles en vivo de Jaeger y Prometheus, y un modo simulado para una máquina sin Docker. Un script corre los cinco pasos de la demo: un caso exitoso, un fallo, una ráfaga de 30 pedidos y el escalado a tres workers.',
+        'El equipo dividió el trabajo en cuatro partes con carpetas propias alrededor de un contrato: la API, la mensajería, la observabilidad y la plataforma con el dashboard. Al principio escribí el contrato y los dobles de prueba, después la API y el validador y la mensajería: cola, estado en Redis, worker y cola de reintento. Mis compañeros hicieron las trazas, las métricas y la plataforma de la demo.',
+      ],
+    },
+    decision: {
+      title: l('A duplicate, never a lost job', 'Un duplicado, nunca un trabajo perdido'),
+      body: l(
+        'Before the worker acknowledges a message that failed, it publishes a copy to the retry queue. If that publish fails, it does not acknowledge, and RabbitMQ delivers the message again. The worst case is a job that runs twice; a job is never lost.',
+        'Antes de confirmar un mensaje que falló, el worker publica una copia en la cola de reintento. Si esa publicación falla, no confirma, y RabbitMQ vuelve a entregar el mensaje. El peor caso es un trabajo que corre dos veces; nunca se pierde uno.',
+      ),
+    },
+    links: [{ kind: 'code', href: `${GH}/DevOps_Practica/tree/main/lab2`, label: l('Source on GitHub', 'Código en GitHub') }],
+  },
+
   dataleak: {
     slug: 'dataleak',
     title: 'DataLeak',
@@ -814,6 +863,7 @@ export const FEATURED_ORDER: ProjectSlug[] = [
   'carpincho',
   'cheprecio',
   'auctions',
+  'deployflow',
   'la-fabiana',
   'voltcare',
 ]

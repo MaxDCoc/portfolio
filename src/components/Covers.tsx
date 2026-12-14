@@ -184,6 +184,37 @@ function Auctions({ lang }: { lang: Lang }) {
   )
 }
 
+function DeployFlow() {
+  return (
+    <div className="cover cover--diagram">
+      <svg viewBox="0 0 440 300" aria-hidden="true" focusable="false">
+        <g className="dg-line">
+          <path d="M92 70 H132 M172 94 V132 M214 70 H250 M324 70 H352 M392 94 V132" />
+          <path d="M60 196 H150 M60 196 V94 M290 196 H392 M392 196 V172" />
+        </g>
+        <g className="dg-box">
+          <rect x="12" y="46" width="80" height="48" rx="10" />
+          <rect x="132" y="46" width="82" height="48" rx="10" />
+          <rect x="132" y="132" width="82" height="40" rx="10" />
+          <rect x="250" y="46" width="74" height="48" rx="10" className="dg-accent" />
+          <rect x="352" y="46" width="80" height="48" rx="10" />
+          <rect x="352" y="132" width="80" height="40" rx="10" />
+          <rect x="150" y="214" width="140" height="48" rx="10" />
+        </g>
+        <g className="dg-text">
+          <text x="52" y="75">POST</text>
+          <text x="173" y="75">API</text>
+          <text x="173" y="157" className="dg-small">validator</text>
+          <text x="287" y="75">RabbitMQ</text>
+          <text x="392" y="75">worker</text>
+          <text x="392" y="157">Redis</text>
+          <text x="220" y="243">Jaeger + Prometheus</text>
+        </g>
+      </svg>
+    </div>
+  )
+}
+
 function Susi({ lang }: { lang: Lang }) {
   return (
     <div className="cover cover--susi">
@@ -352,6 +383,8 @@ export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
       return <Carpincho lang={lang} />
     case 'auctions':
       return <Auctions lang={lang} />
+    case 'deployflow':
+      return <DeployFlow />
     case 'susi':
       return <Susi lang={lang} />
     case 'bienal':
