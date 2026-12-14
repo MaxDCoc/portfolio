@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path'
 import { PROJECT_SLUGS } from './src/content/slugs.ts'
 import { PROJECTS } from './src/content/projects.ts'
 import { UI } from './src/content/ui.ts'
+import { logoSvg } from './src/lib/logo.ts'
 
 type Lang = 'en' | 'es'
 const LANGS: readonly Lang[] = ['en', 'es']
@@ -131,6 +132,27 @@ function renderPage(html: string, base: string, page: Page): string {
  * WhatsApp or LinkedIn, and a crawler that does not run JavaScript, then see the right title,
  * description and language for that page instead of the home page's.
  */
+/**
+ * Serves and emits /favicon.svg from src/lib/logo.ts, the same geometry the nav draws, so the tab
+ * icon can never drift from the logo. The favicon is the letterless star: three letters do not
+ * read at 16 px.
+ */
+function favicon(): Plugin {
+  const svg = logoSvg('mark', 'fav') + '\n'
+  return {
+    name: 'favicon',
+    configureServer(server) {
+      server.middlewares.use('/favicon.svg', (_req, res) => {
+        res.setHeader('Content-Type', 'image/svg+xml')
+        res.end(svg)
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'favicon.svg', source: svg })
+    },
+  }
+}
+
 function routePages(base: string): Plugin {
   let outDir = 'dist'
   return {
@@ -168,7 +190,7 @@ export default defineConfig(({ mode }) => {
   const base = (env.VITE_SITE_URL ?? '').trim().replace(/\/$/, '')
 
   return {
-    plugins: [react(), siteMeta(base), routePages(base)],
+    plugins: [react(), siteMeta(base), routePages(base), favicon()],
     build: {
       target: 'es2022',
       sourcemap: false,

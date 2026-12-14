@@ -1,3 +1,4 @@
+import { Logo } from './Logo'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { List, MagnifyingGlass, Moon, Sun, X } from '@phosphor-icons/react'
 import { Link, useRouter } from '../lib/router'
@@ -91,11 +92,7 @@ export function Nav() {
       <header className="nav" data-scrolled={scrolled || menuOpen}>
         <div className="nav__inner">
           <Link to="/" className="nav__brand" aria-label={t.a11y.home}>
-            <svg className="nav__mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" focusable="false">
-              <rect width="64" height="64" rx="14" style={{ fill: 'var(--ink)' }} />
-              <rect x="15" y="11" width="34" height="42" rx="6" style={{ fill: 'var(--accent)' }} />
-              <rect x="39" y="28" width="4" height="12" rx="2" style={{ fill: 'var(--ink)' }} />
-            </svg>
+            <Logo variant="full" size={30} className="nav__mark" />
             <span className="nav__name">Maximiliano Cocito</span>
           </Link>
 

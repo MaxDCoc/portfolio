@@ -24,7 +24,7 @@ Señales de contratación (búsquedas sobre qué mira un reclutador en ~30 segun
 
 ## 3. Identidad
 
-- **Acento único: naranja del locker `#FF8719`.** Es el color real de las puertas del modelo. El violeta del locker vive solo dentro del objeto 3D.
+- **Acento único: naranja `#FF8719`.** Nació en las puertas del locker y desde diciembre de 2026 es también el color del logo MHC (sección 16). El violeta del locker vive solo dentro del objeto 3D.
 - **Un material, no un segundo acento: el azul del LCD `#2F66B3`.** Se usa solo en las pantallas (la del retrato del hero y la de la puerta de contacto), con el mismo bisel oscuro que la pantalla real. Nunca en botones ni en texto.
 - **Dos temas** (claro "concreto" `#E9EBEE`, oscuro "turno de noche" `#0C0D11`). Sigue la preferencia del sistema y se puede cambiar con una transición circular.
 - **Tipografía:** Bricolage Grotesque (variable en peso, ancho y tamaño óptico) para todo, y **Doto** (matriz de puntos) solo para cifras y para la pantalla LCD. Evité Inter, Space Grotesk y las serif de moda.
@@ -74,6 +74,14 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Confirmar "Desarrollador" en lugar de "Ingeniero" en la versión en español.
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
+
+## 16. Logo nuevo: la estrella MHC (14 de diciembre de 2026)
+
+- **Por qué cambia.** El logo era la puerta del locker y Max no quiere que todo lo que lo representa quede encasillado en LockIT!. El nuevo lo representa a él.
+- **Qué es.** Una estrella naranja (por Boca) con rayas de mecha en las puntas (el taladro de Gurren Lagann), una telaraña chica detrás del centro (Spider-Man) y la ligadura MHC calada: la M y la H comparten un palo, la H y la C otro, y la C se cierra en punta de mecha. Son guiños genéricos; no copia ningún logo de esas marcas.
+- **Dos versiones.** La completa va en la barra. El favicon es la estrella con las rayas, sin letras ni telaraña, porque tres letras no se leen en 16 px.
+- **Una sola fuente.** `src/lib/logo.ts` arma el SVG; `Logo.tsx` lo pone en la barra y un plugin de `vite.config.ts` sirve y emite `/favicon.svg` desde la misma función. Los colores son del logo y no cambian con el tema.
+- **Proceso.** Diseño en `docs/superpowers/specs/2026-12-14-logo-design.md`, después de cinco rondas de variantes.
 
 ## 15. DeployFlow, el lab 2 de DevOps (14 de diciembre de 2026)
 
