@@ -68,9 +68,10 @@ function web(): string {
   return `<path d="${[...spokes, ...rings].join(' ')}" fill="none" stroke="${STAR}" stroke-opacity="0.5" stroke-width="0.6"/>`
 }
 
-export function logoSvg(variant: 'full' | 'mark', id = 'mhc'): string {
+/** `tile: false` leaves out the dark square, so the star sits straight on the page (the nav). */
+export function logoSvg(variant: 'full' | 'mark', id = 'mhc', { tile: withTile = true } = {}): string {
   const open = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-  const tile = `<rect width="64" height="64" rx="14" fill="${TILE}"/>`
+  const tile = withTile ? `<rect width="64" height="64" rx="14" fill="${TILE}"/>` : ''
   const clip = `<clipPath id="${id}-star"><path d="${STAR_PATH}"/></clipPath>`
 
   if (variant === 'mark') {
@@ -84,7 +85,8 @@ export function logoSvg(variant: 'full' | 'mark', id = 'mhc'): string {
     `<g fill="none" stroke="#000" stroke-width="2.7" stroke-linecap="butt" stroke-linejoin="miter">${letters}</g>` +
     `</mask>`
   return (
-    `${open}<defs>${clip}${mask}</defs>${tile}${web()}` +
+    // Without the square, the web would poke out between the points; clipped, it shows only through the letters.
+    `${open}<defs>${clip}${mask}</defs>${tile}${withTile ? web() : `<g clip-path="url(#${id}-star)">${web()}</g>`}` +
     `<g mask="url(#${id}-letters)"><path d="${STAR_PATH}" fill="${STAR}"/><g clip-path="url(#${id}-star)">${stripes(1.8)}</g></g></svg>`
   )
 }

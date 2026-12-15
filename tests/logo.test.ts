@@ -43,4 +43,17 @@ describe('the MHC logo', () => {
     expect(a.length).toBeGreaterThan(0)
     expect(a.some((id) => b.includes(id))).toBe(false)
   })
+
+  it('drops the dark square when asked, so the star sits on the page', () => {
+    const svg = logoSvg('full', 'nav', { tile: false })
+    expect(svg).not.toContain('<rect')
+    expect(svg).toContain('#FF8719')
+    expect(logoSvg('full', 'nav')).toContain('<rect')
+  })
+
+  it('keeps the web inside the star when there is no square, so the outline stays clean', () => {
+    const svg = logoSvg('full', 'nav', { tile: false })
+    expect(svg).toMatch(/<g clip-path="url\(#nav-star\)"><path d="[^"]*" fill="none" stroke="#FF8719" stroke-opacity/)
+    expect(logoSvg('full', 'nav')).not.toMatch(/<g clip-path="url\(#nav-star\)"><path d="[^"]*" fill="none"/)
+  })
 })

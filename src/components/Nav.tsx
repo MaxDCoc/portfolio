@@ -92,7 +92,7 @@ export function Nav() {
       <header className="nav" data-scrolled={scrolled || menuOpen}>
         <div className="nav__inner">
           <Link to="/" className="nav__brand" aria-label={t.a11y.home}>
-            <Logo variant="full" size={30} className="nav__mark" />
+            <Logo variant="full" size={30} className="nav__mark" tile={false} />
             <span className="nav__name">Maximiliano Cocito</span>
           </Link>
 
