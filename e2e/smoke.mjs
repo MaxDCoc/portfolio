@@ -318,6 +318,116 @@ for (const [label, path, theme] of [
   await context.close()
 }
 
+// ---------------------------------------------------------------- contact form (no message leaves this machine)
+for (const [label, path, size, sentText] of [
+  ['desktop', '/', { theme: 'dark' }, 'MESSAGE SENT'],
+  ['phone, Spanish', '/es/', { theme: 'light', width: 390, height: 844, locale: 'es-AR' }, 'MENSAJE ENVIADO'],
+]) {
+  const { page, context, errors } = await open(path, size)
+  const shot = (name) => page.screenshot({ path: `e2e/out/contact-${label.split(',')[0]}-${name}.png` })
+  const violations = async () => {
+    await page.addScriptTag({ path: axeSource })
+    const result = await page.evaluate(() => window.axe.run('#contact', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }))
+    return result.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', ')
+  }
+  const posted = []
+  let answer = { status: 502, json: { error: 'send' } }
+  await page.route('**/api/contact', async (route) => {
+    posted.push(route.request().postDataJSON())
+    await new Promise((r) => setTimeout(r, 300))
+    await route.fulfill(answer)
+  })
+  const button = page.locator('.cform button[type="submit"]')
+  const field = (name) => page.locator(`#contact-${name}`)
+
+  await page.locator('.locker').scrollIntoViewIfNeeded()
+  await page.locator('.locker[data-open="true"]').waitFor({ timeout: 8000 })
+  await page.waitForTimeout(2000)
+  await shot('form')
+
+  await button.click()
+  const empty = await page.evaluate(() => ({
+    errors: document.querySelectorAll('.cform__error').length,
+    focus: document.activeElement?.id,
+    described: [...document.querySelectorAll('.cform__input')].every((i) => document.getElementById(i.getAttribute('aria-describedby') ?? '')),
+  }))
+  check(`contact (${label}): an empty form names its three errors and focuses the first`, empty.errors === 3 && empty.focus === 'contact-name' && empty.described && posted.length === 0, JSON.stringify(empty))
+  await page.waitForTimeout(300)
+  const formIssues = await violations()
+  check(`contact (${label}): a11y with errors showing`, formIssues === '', formIssues)
+  await shot('errors')
+
+  await field('name').fill('Ada Lovelace')
+  await field('email').fill('ada@example')
+  await field('message').fill('Hello Max.\nCan we talk on Monday?')
+  await button.click()
+  const typo = await page.locator('.cform__error').count()
+  check(`contact (${label}): a mistyped email is caught before sending`, typo === 1 && posted.length === 0, `errors=${typo}`)
+  await field('email').fill('ada@example.com')
+
+  // Failures: the function says no, then a host without the function answers with the home page.
+  for (const [why, next] of [
+    ['an error', { status: 502, json: { error: 'send' } }],
+    ['a web page with status 200', { status: 200, contentType: 'text/html', body: '<!doctype html><title>Home</title>' }],
+  ]) {
+    answer = next
+    await button.click()
+    await page.locator('.cform__failed').waitFor({ state: 'detached', timeout: 3000 }).catch(() => undefined)
+    await page.locator('.cform__failed').waitFor({ timeout: 5000 }).catch(() => undefined)
+    const state = await page.evaluate(() => ({
+      open: document.querySelector('.locker')?.dataset.open,
+      text: document.querySelector('#contact-message')?.value,
+      link: document.querySelector('.cform__failed a')?.getAttribute('href') ?? '',
+    }))
+    check(
+      `contact (${label}): ${why} keeps the message and offers the email`,
+      state.open === 'true' && state.text.includes('Monday') && state.link.startsWith('mailto:') && state.link.includes('Monday'),
+      JSON.stringify(state),
+    )
+  }
+  await shot('failed')
+
+  answer = { status: 200, json: { ok: true } }
+  const before = posted.length
+  await button.dblclick()
+  await page.locator('.locker__thanks').waitFor({ timeout: 5000 }).catch(() => undefined)
+  await page.waitForTimeout(1800)
+  const sent = await page.evaluate(() => ({
+    open: document.querySelector('.locker')?.dataset.open,
+    lcd: document.querySelector('.locker__lcd')?.textContent,
+    thanks: document.querySelector('.locker__thanks')?.textContent ?? '',
+    focusInside: !!document.activeElement?.closest('.locker__thanks'),
+    inert: document.querySelector('.locker__cavity')?.inert,
+  }))
+  check(
+    `contact (${label}): a sent message shuts the door and says so`,
+    sent.open === 'false' && sent.lcd === sentText && sent.thanks.includes('Ada Lovelace') && sent.thanks.includes('ada@example.com') && sent.focusInside && sent.inert,
+    JSON.stringify(sent),
+  )
+  const inView = await page.evaluate(() => {
+    const nav = document.querySelector('.nav').getBoundingClientRect().bottom
+    return ['.locker__lcd', '.locker__thanks'].every((s) => {
+      const box = document.querySelector(s)?.getBoundingClientRect()
+      return box && box.top >= nav && box.bottom <= window.innerHeight
+    })
+  })
+  check(`contact (${label}): the confirmation is on the screen, clear of the navigation`, inView)
+  check(`contact (${label}): a double click sends once, with an empty trap`, posted.length === before + 1 && posted.at(-1).website2 === '' && posted.at(-1).name === 'Ada Lovelace', `sent=${posted.length - before}`)
+  const doorIssues = await violations()
+  check(`contact (${label}): a11y with the door shut`, doorIssues === '', doorIssues)
+  await shot('sent')
+
+  await page.locator('.locker__thanks button').click()
+  await page.waitForTimeout(400)
+  const again = await page.evaluate(() => ({ focus: document.activeElement?.id, left: document.querySelector('#contact-message')?.value, open: document.querySelector('.locker')?.dataset.open }))
+  check(`contact (${label}): writing another opens the door on an empty form`, again.focus === 'contact-name' && again.left === '' && again.open === 'true', JSON.stringify(again))
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  // The browser itself logs the 502 this test asked for.
+  const real = errors.filter((e) => !e.includes('502'))
+  check(`contact (${label}): no sideways scroll, no console errors`, overflow <= 1 && real.length === 0, `overflow=${overflow} ${real.slice(0, 2).join(' | ')}`)
+  await context.close()
+}
+
 await browser.close()
 console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`)
 process.exit(failures === 0 ? 0 : 1)

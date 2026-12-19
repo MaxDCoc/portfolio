@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Copy, DownloadSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { SITE } from '../content/site'
 import { useI18n } from '../lib/i18n'
-import { relativeTime, localTime } from '../lib/format'
+import type { Draft } from '../lib/contact'
+import { fill, relativeTime, localTime } from '../lib/format'
 import { ACTIVITY_SNAPSHOT, fetchActivity, type RepoActivity } from '../lib/github'
-import { ScrollTrigger, scrollToY } from '../lib/smooth'
+import { ScrollTrigger, scrollToId, scrollToY } from '../lib/smooth'
 import { prefersReducedMotion } from '../lib/motion'
-import { Magnetic } from './Magnetic'
+import { ContactForm } from './ContactForm'
 import { RevealText } from './Reveal'
 import { toast } from './Toaster'
 import './contact.css'
@@ -20,8 +21,11 @@ function copyEmail(message: string) {
 
 export function Contact() {
   const { t, lang } = useI18n()
+  const f = t.contact.form
   const lockerRef = useRef<HTMLDivElement>(null)
+  const thanksRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const [sent, setSent] = useState<Draft | null>(null)
   const [repos, setRepos] = useState<RepoActivity[]>(ACTIVITY_SNAPSHOT)
   const [now, setNow] = useState(() => new Date())
 
@@ -36,6 +40,20 @@ export function Contact() {
     const st = ScrollTrigger.create({ trigger: el, start: 'top 72%', once: true, onEnter: () => setOpen(true) })
     return () => st.kill()
   }, [])
+
+  // The form behind the closed door is inert, so the focus moves to what the visitor sees now.
+  useEffect(() => {
+    if (!sent) return
+    thanksRef.current?.focus({ preventScroll: true })
+    // On a phone the send button is a screen below the LCD that says it was sent.
+    const top = lockerRef.current?.getBoundingClientRect().top ?? 0
+    if (top < parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) scrollToId('contact-locker')
+  }, [sent])
+  const writeAnother = () => {
+    setSent(null)
+    // After React has taken the form out of inert.
+    requestAnimationFrame(() => document.getElementById('contact-name')?.focus())
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -56,21 +74,36 @@ export function Contact() {
         </RevealText>
         <p className="lead">{t.contact.lead}</p>
 
-        <div className="locker" ref={lockerRef} data-open={open}>
-          <div className="locker__cavity">
-            <a className="locker__email" href={`mailto:${SITE.email}`}>
-              {SITE.email}
-            </a>
-            <Magnetic>
-              <button type="button" className="btn btn--ghost" onClick={() => copyEmail(t.contact.copied)}>
-                <Copy size={18} weight="bold" aria-hidden="true" />
-                {t.contact.copy}
-              </button>
-            </Magnetic>
+        <div className="locker" id="contact-locker" ref={lockerRef} data-open={open && !sent} onFocus={() => setOpen(true)}>
+          <div className="locker__cavity" inert={sent !== null}>
+            <ContactForm onSent={setSent}>
+              <div className="locker__direct">
+                <p className="muted">{f.direct}</p>
+                <a className="locker__email" href={`mailto:${SITE.email}`}>
+                  {SITE.email}
+                </a>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => copyEmail(t.contact.copied)}>
+                  <Copy size={16} weight="bold" aria-hidden="true" />
+                  {t.contact.copy}
+                </button>
+              </div>
+            </ContactForm>
           </div>
-          <div className="locker__door" aria-hidden="true">
-            <span className="locker__lcd dot">{lang === 'en' ? 'OPEN' : 'ABIERTO'}</span>
+          {/* The door is decoration until a message goes out: then it shuts and says so. */}
+          <div className="locker__door" aria-hidden={sent ? undefined : true} data-sent={sent !== null}>
+            <span className="locker__lcd dot">{sent ? f.sent : f.open}</span>
             <span className="locker__handle" />
+            {sent && (
+              <div className="locker__thanks" ref={thanksRef} tabIndex={-1} role="group" aria-label={f.sent} aria-describedby="contact-thanks">
+                <div id="contact-thanks">
+                  <p className="h3">{fill(f.thanks, { name: sent.name })}</p>
+                  <p>{fill(f.reply, { email: sent.email })}</p>
+                </div>
+                <button type="button" className="btn btn--sm" onClick={writeAnother}>
+                  {f.again}
+                </button>
+              </div>
+            )}
           </div>
         </div>
 

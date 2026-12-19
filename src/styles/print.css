@@ -42,7 +42,11 @@
     .hero__cta,
     .lockit__actions,
     .story__end,
-    .filters {
+    .filters,
+    /* Paper cannot send a form: the email address stays. */
+    .locker__door,
+    .cform > :not(.cform__actions),
+    .cform__actions .btn {
       display: none !important;
     }
 

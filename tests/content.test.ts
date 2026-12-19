@@ -74,6 +74,13 @@ describe('projects', () => {
     expect(FEATURED.length + REST.length).toBe(PROJECT_LIST.length - 1)
   })
 
+  it('says how many projects are featured, and the number is right', () => {
+    const words = { en: ['Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen'], es: ['Nueve', 'Diez', 'Once', 'Doce', 'Trece'] }
+    for (const lang of ['en', 'es'] as const) {
+      expect(UI[lang].work.lead.split(' ')[0], lang).toBe(words[lang][FEATURED.length - 9])
+    }
+  })
+
   it('is fully bilingual: no empty strings and equal bullet counts', () => {
     for (const p of PROJECT_LIST) {
       expect(p.highlights.en.length, `${p.slug} bullets`).toBe(p.highlights.es.length)

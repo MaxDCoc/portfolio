@@ -7,34 +7,116 @@
     margin-top: 1.5rem;
   }
 
-  /* The locker: a dark compartment with the email inside and an orange door on a left hinge. */
+  /* The locker: a dark compartment with the form inside and an orange door on a left hinge. */
   .locker {
     position: relative;
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
-    min-height: clamp(12rem, 22vw, 17rem);
     border-radius: var(--r-card);
     perspective: 1800px;
   }
   .locker__cavity {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem 2rem;
     padding: clamp(1.25rem, 3vw, 2.75rem);
     border-radius: var(--r-card);
     background: var(--bg-sunk);
     border: 1px solid var(--line-strong);
     box-shadow: inset 0 1.4rem 2.6rem -1.2rem rgb(var(--shadow-tint) / 0.5);
+    /* The accent for text, a step towards the ink: in the light theme it falls short of 4.5:1 in here. */
+    --cform-mark: color-mix(in srgb, var(--accent-text) 85%, var(--ink));
+  }
+
+  /* Label above, field, error below. */
+  .cform {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .cform__fields {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .cform__field {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .cform__field label {
+    font-size: var(--step--1);
+    font-weight: 640;
+  }
+  .cform__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--ink-2);
+    border-radius: var(--r-field);
+    background: var(--bg);
+    /* 16px or more, or iOS zooms the page on focus. */
+    font-size: max(1rem, var(--step-0));
+    line-height: 1.45;
+    transition: border-color var(--dur-1) var(--ease-out);
+  }
+  textarea.cform__input {
+    min-height: 9rem;
+    max-height: 24rem;
+    resize: vertical;
+    /* Grows with the message where the browser knows how. */
+    field-sizing: content;
+  }
+  .cform__input:hover {
+    border-color: var(--ink);
+  }
+  .cform__input[aria-invalid='true'] {
+    border-color: var(--cform-mark);
+    box-shadow: inset 0 0 0 1px var(--cform-mark);
+  }
+  .cform__input:read-only {
+    opacity: 0.65;
+  }
+  .cform__error {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--cform-mark);
+  }
+  /* Always there, so a screen reader announces what lands in it. Empty, it takes no room. */
+  .cform > [role='alert']:empty {
+    margin-top: -1.5rem;
+  }
+  .cform__failed {
+    max-width: 60ch;
+    font-weight: 600;
+  }
+  .cform__failed a {
+    color: var(--cform-mark);
+  }
+  .cform__trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cform__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+  }
+  .cform__actions .btn[aria-disabled='true'] {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  .locker__direct {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
   }
   .locker__email {
-    font-size: clamp(1.5rem, 0.6rem + 3.6vw, 3.6rem);
-    font-weight: 760;
-    font-variation-settings: 'wdth' 84;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    font-size: var(--step-1);
+    font-weight: 700;
+    font-variation-settings: 'wdth' 88;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.18em;
     text-decoration-color: var(--line-strong);
@@ -62,6 +144,29 @@
   }
   .locker[data-open='true'] .locker__door {
     transform: rotateY(-118deg);
+  }
+  .locker__door[data-sent='true'] {
+    pointer-events: auto;
+  }
+  .locker__thanks {
+    position: absolute;
+    inset: 5.5rem 4rem auto 1.5rem;
+    display: grid;
+    justify-items: start;
+    gap: 0.6rem;
+    overflow-wrap: anywhere;
+    backface-visibility: hidden;
+  }
+  .locker__thanks:focus {
+    outline: none;
+  }
+  .locker__thanks .btn {
+    --btn-bg: var(--on-accent);
+    --btn-fg: #f4f5f7;
+    margin-top: 0.6rem;
+  }
+  .locker__thanks .btn:focus-visible {
+    outline-color: var(--on-accent);
   }
   .locker__lcd {
     position: absolute;
@@ -163,6 +268,19 @@
   }
   .footer .link-arrow {
     font-size: var(--step--1);
+  }
+
+  @media (min-width: 640px) {
+    .cform__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cform__field--message {
+      grid-column: 1 / -1;
+    }
+    /* The whole door fits on the screen: the thanks go where the send button was. */
+    .locker__thanks {
+      inset: auto 4rem clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 3vw, 2.75rem);
+    }
   }
 
   @media (min-width: 900px) {
