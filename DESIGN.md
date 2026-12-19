@@ -75,6 +75,16 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 18. Formulario de contacto (19 de diciembre de 2026)
+
+- **Por qué.** Contacto solo tenía un link `mailto:`, que no sirve a quien no usa un programa de correo. Ahora se puede escribir desde la página y el mensaje llega al email de Max.
+- **Dónde vive.** Adentro del locker de Contacto. La puerta se abre al llegar; al enviar se cierra y la pantalla dice `MENSAJE ENVIADO`. El movimiento confirma la acción, no decora. El email y el botón para copiarlo siguen a la vista.
+- **Cuando falla.** No se borra nada de lo escrito y aparece un link que abre el correo con el mensaje ya armado. Solo se da por enviado si la función lo confirma.
+- **Cómo se manda.** `api/contact.ts`, una función de Vercel, valida otra vez con las reglas de `src/lib/contact.ts` y usa Resend. Texto plano, sin guardar nada, y los registros no llevan datos de quien escribe.
+- **Accesibilidad.** Etiqueta arriba, error abajo y unido al campo, foco en el primer error. Con la puerta cerrada el formulario queda `inert` y el foco pasa a la confirmación. Los bordes de los campos y el texto de los errores tienen su propio tono para llegar al contraste en el fondo hundido.
+- **Referencias.** codybrowndesign.com, por el formulario con campo trampa y email de respaldo.
+- **Proceso.** Diseño en `docs/superpowers/specs/2026-12-19-contact-form-design.md`.
+
 ## 17. Stickers con historia (14 de diciembre de 2026)
 
 - **Por qué.** El muro de stickers solo se arrastraba y no le contaba nada a nadie. Además estaba oculto para lectores de pantalla.

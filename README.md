@@ -27,20 +27,22 @@ npm run og         # rebuilds public/og.jpg, the social share image
 Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that ships with Windows through
 `playwright-core`, so no browser is downloaded.
 
-## Checks that run clean today (13 December 2026)
+## Checks that run clean today (19 December 2026)
 
 - `tsc --noEmit` with `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
-- 62 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
+- 104 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
   every LCD line fits 16 columns and the 5x7 font, the final project stays out of the work lists, projects
   described from their README never use the first person, the phone number is never published, and the logic
   each piece replays (Faro's incident state machine, carpincho's commands, the auction close, Climax's next visit, the
   ChePrecio price gap, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
-  text scramble, the letter weights near the pointer, the sticker bounds, the count-up and the lit words).
-- 50 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
+  text scramble, the letter weights near the pointer, the sticker bounds, the count-up and the lit words), and the
+  contact form's rules and its function, with Resend replaced by a stub.
+- 72 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
   final project gets close, the eleven featured cards in order, every toolbox group visible, the HTML served for each
   address, theme and language switching, the command palette, 404, reduced motion, print, every case rendering its
   piece, a piece that keeps its state through a language switch, no horizontal scroll on a phone (every featured
-  case at 375 px), and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on four case pages.
+  case at 375 px), the contact form on a desktop and on a phone (errors, failures, the door that shuts when a message
+  goes out), and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on four case pages.
   A 403 from the GitHub API (60 requests an hour per IP) is not counted as an error: the site falls back to its
   snapshot of recent repos.
 - Lighthouse was last run on 7 November 2026, before the two redesigns (accessibility, best practices and SEO at
@@ -49,14 +51,19 @@ Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that sh
 
 ## Deploy (Vercel)
 
-1. Import the repository in Vercel. Framework preset: Vite. No extra config is needed (`vercel.json` handles SPA rewrites, security headers and asset caching).
+1. Import the repository in Vercel. Framework preset: Vite. No extra config is needed (`vercel.json` handles SPA rewrites, security headers and asset caching, and `api/` becomes functions by itself).
 2. Set `VITE_SITE_URL` to the final domain, for example `https://example.com`, with no trailing slash. This turns on canonical and hreflang tags, absolute Open Graph URLs and `sitemap.xml`.
+3. For the contact form, set `RESEND_API_KEY` to a [Resend](https://resend.com) key with sending access and redeploy. Create the Resend account with the address in `src/content/site.ts`: without a verified domain, Resend only delivers to the account's own address. Without the key the form says it could not send and offers the email instead.
+4. Recommended: in the project's Firewall, add a rate limit rule for `/api/contact`.
+
+`npm run dev` and `npm run preview` do not run `api/`, so there the form always takes the "could not be sent" path. The unit tests call the function directly and the end-to-end checks answer in its place.
 
 ## Where things live
 
 | Path | What |
 | --- | --- |
 | `src/content/` | Every visible string (EN and ES), projects and toolbox. Edit here to change copy. |
+| `api/contact.ts` | The function behind the contact form. Its rules are shared with the page in `src/lib/contact.ts`. |
 | `src/three/` | The locker scene: GLB loading, door pivots, LCD texture, scroll-driven camera. |
 | `src/components/` | Sections of the page. Each has its own stylesheet next to it. |
 | `src/pieces/` | One interactive piece per case study, each in its own chunk (`registry.ts`). Their logic lives in `src/pieces/logic/` and is unit tested. |
