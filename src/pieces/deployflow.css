@@ -41,8 +41,8 @@
     color: var(--ink-2);
   }
   .dfl__w {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 10px;
     border: 1px solid var(--line-strong);
     font-weight: 700;

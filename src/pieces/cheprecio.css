@@ -17,7 +17,7 @@
     gap: 0.4rem;
   }
   .cp__pick {
-    min-height: 40px;
+    min-height: 2.5rem;
     padding: 0.4rem 0.95rem;
     border: 1px solid var(--line-strong);
     border-radius: var(--r-pill);
@@ -114,7 +114,7 @@
     border-radius: 50%;
     background: var(--accent-press);
     color: #fff;
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
     font-weight: 800;
     letter-spacing: 0;
   }
@@ -216,7 +216,7 @@
     border-radius: 50%;
     background: var(--accent);
     color: var(--on-accent);
-    font-size: 0.72rem;
+    font-size: max(0.72rem, 11.5px);
     font-weight: 800;
   }
   .cp__skel {

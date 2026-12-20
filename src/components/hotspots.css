@@ -24,8 +24,8 @@
     top: 0;
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 2.125rem;
+    height: 2.125rem;
     translate: -50% -50%;
     border-radius: var(--r-pill);
     background: var(--accent);
@@ -127,8 +127,8 @@
     right: 0.55rem;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     border-radius: var(--r-pill);
   }
   .hotspots__close:hover {
@@ -141,8 +141,8 @@
    */
   @media (max-width: 640px) {
     .hotspots__dot {
-      width: 28px;
-      height: 28px;
+      width: 1.75rem;
+      height: 1.75rem;
     }
     .hotspots__spot:has(.hotspots__card) {
       position: static;

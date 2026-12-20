@@ -133,7 +133,7 @@
     gap: 0.5rem;
   }
   .case__stack .chip {
-    min-height: 38px;
+    min-height: 2.375rem;
   }
 
   .case__gallery {

@@ -289,6 +289,75 @@ for (const path of ['/', '/es/', '/work/lockit', '/work/crowdwisdom', '/work/c45
   await context.close()
 }
 
+// The whole page follows the width of the window on computers: a laptop gets it one step smaller.
+for (const [label, size, root] of [
+  ['laptop', { width: 1280, height: 640 }, 14.4],
+  ['Full HD at 125%', { width: 1536, height: 730 }, 14.4],
+  ['wide screen', { width: 1920, height: 950 }, 16],
+  ['phone', { width: 390, height: 844, touch: true }, 16],
+]) {
+  const { page, context } = await open('/es/', size)
+  const got = await page.evaluate(() => {
+    const bar = document.querySelector('.nav__inner, .nav').getBoundingClientRect()
+    const out = [...document.querySelectorAll('.nav a, .nav button')].filter((el) => el.checkVisibility()).filter((el) => el.getBoundingClientRect().right > bar.right + 1)
+    return { root: parseFloat(getComputedStyle(document.documentElement).fontSize), over: document.documentElement.scrollWidth - innerWidth, out: out.length }
+  })
+  check(`scale: ${label}`, Math.abs(got.root - root) < 0.05 && got.over <= 1 && got.out === 0, JSON.stringify(got))
+  await context.close()
+}
+
+// The menu link to the final project leaves the whole chapter in view, with nothing over its links.
+for (const size of [{ width: 1280, height: 640 }, { width: 1536, height: 730 }, { width: 1440, height: 900 }]) {
+  const { page, context } = await open('/es/', size)
+  await page.locator('.nav a', { hasText: 'Proyecto final' }).first().click()
+  await page.waitForTimeout(3000)
+  const got = await page.evaluate(() => {
+    const name = document.querySelector('.stage__title')
+    const box = name.getBoundingClientRect()
+    return {
+      top: Math.round(document.querySelector('#lockit').getBoundingClientRect().top),
+      links: Math.round(document.querySelector('.lockit__actions').getBoundingClientRect().bottom),
+      // The capitals start a tenth of the font size below the top of the box.
+      name: Math.round(box.top + parseFloat(getComputedStyle(name).fontSize) * 0.1),
+    }
+  })
+  check(`lockit: the link shows it whole at ${size.width}x${size.height}`, Math.abs(got.top) <= 4 && got.links <= got.name, JSON.stringify(got))
+  await context.close()
+}
+
+// From a short page to a section far down the long one, and back with the browser's button.
+{
+  const { page, context } = await open('/es/', { width: 1536, height: 730 })
+  await page.evaluate(() => window.scrollTo({ top: document.querySelector('#work').getBoundingClientRect().top + scrollY + 400, behavior: 'instant' }))
+  await page.waitForTimeout(600)
+  const from = await page.evaluate(() => Math.round(scrollY))
+  await page.locator('#work a[href$="/work/faro"]').first().evaluate((el) => el.click())
+  await page.waitForURL('**/work/faro')
+  await page.waitForTimeout(1800)
+  await page.goBack()
+  await page.waitForTimeout(1800)
+  const back = await page.evaluate(() => Math.round(scrollY))
+  check('routes: the back button returns to the same place', Math.abs(back - from) < 160, `${from} -> ${back}`)
+  await page.goto(`${BASE}/es/work/faro`, { waitUntil: 'load' })
+  await page.waitForTimeout(1200)
+  await page.locator('.nav__link', { hasText: 'Contacto' }).click()
+  await page.waitForTimeout(4500)
+  const top = await page.evaluate(() => Math.round(document.querySelector('#contact')?.getBoundingClientRect().top ?? NaN))
+  check('routes: a menu link from a case reaches its section', top > -120 && top < 220, `top=${top}`)
+  await context.close()
+}
+
+// The phone menu closes and takes you there, from the home page and from a case.
+for (const path of ['/es/', '/es/work/faro']) {
+  const { page, context } = await open(path, { width: 390, height: 844, touch: true })
+  await page.locator('.nav__burger').tap()
+  await page.locator('#mobile-menu .menu__link', { hasText: 'Trayectoria' }).tap()
+  await page.waitForTimeout(4000)
+  const got = await page.evaluate(() => ({ closed: document.querySelector('#mobile-menu').hidden, top: Math.round(document.querySelector('#record')?.getBoundingClientRect().top ?? NaN) }))
+  check(`menu (phone): a link from ${path} goes to its section`, got.closed && got.top > -120 && got.top < 220, JSON.stringify(got))
+  await context.close()
+}
+
 // ---------------------------------------------------------------- accessibility (axe)
 const axeSource = require.resolve('axe-core/axe.min.js')
 for (const [label, path, theme] of [

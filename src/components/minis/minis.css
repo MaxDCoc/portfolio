@@ -262,7 +262,7 @@
     border-radius: var(--r-pill);
     background: var(--card-accent);
     color: #fff7f0;
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
     font-weight: 700;
   }
   .mini__scan {

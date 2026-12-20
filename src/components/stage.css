@@ -1,6 +1,10 @@
 @layer components {
   .stage {
     position: relative;
+    /* It fills the window and leaves its own room for the top bar, so links to it stop at its very top. */
+    scroll-margin-top: calc(-1 * (var(--nav-h) + 1rem));
+    /* Size of the giant name: as big as fits under the introduction, which takes about 37rem. */
+    --name: clamp(5rem, min(21vw, 36vh, 118vh - 46.5rem), 22rem);
   }
 
   /* The pinned layer: project name, WebGL canvas, progress. Sticky, never overflow hidden on .stage. */
@@ -23,14 +27,14 @@
 
   .stage__name {
     position: absolute;
-    inset-inline: var(--gutter);
+    inset-inline: max(var(--gutter), (100% - var(--wrap)) / 2);
     bottom: clamp(0.5rem, 3vh, 2.25rem);
     z-index: 0;
     will-change: transform, opacity;
   }
   /* The project name, huge, behind the locker. */
   .stage__title {
-    font-size: clamp(5rem, min(21vw, 36vh), 22rem);
+    font-size: var(--name);
     letter-spacing: -0.045em;
     white-space: nowrap;
   }
@@ -138,10 +142,10 @@
   }
   .stage__dot {
     position: absolute;
-    left: -17px;
-    top: -17px;
-    width: 34px;
-    height: 34px;
+    left: -1.0625rem;
+    top: -1.0625rem;
+    width: 2.125rem;
+    height: 2.125rem;
     display: grid;
     place-items: center;
     border-radius: var(--r-pill);
@@ -199,7 +203,7 @@
   }
   .stage__card {
     position: absolute;
-    top: 24px;
+    top: 1.5rem;
     left: 0;
     width: min(17rem, calc(100vw - 2 * var(--gutter)));
     translate: calc(-50% + var(--nudge, 0px)) 0;
@@ -224,8 +228,8 @@
     position: absolute;
     top: 0.55rem;
     right: 0.55rem;
-    width: 30px;
-    height: 30px;
+    width: 1.875rem;
+    height: 1.875rem;
     display: grid;
     place-items: center;
     border-radius: var(--r-pill);
@@ -270,8 +274,8 @@
   }
   .stage__toast-icon {
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 2.125rem;
+    height: 2.125rem;
     display: grid;
     place-items: center;
     border-radius: 10px;
@@ -365,7 +369,7 @@
   }
   .stage__doors .chip {
     cursor: pointer;
-    min-height: 38px;
+    min-height: 2.375rem;
   }
   .stage__doors .chip:hover {
     border-color: var(--ink);
@@ -390,7 +394,7 @@
     flex-direction: column;
     justify-content: center;
     padding-top: calc(var(--nav-h) + 2vh);
-    padding-bottom: calc(min(15vw, 26vh) + 3vh);
+    padding-bottom: calc(0.8 * var(--name) + 3vh + 1.25rem);
   }
   .lockit__card {
     max-width: 40rem;
@@ -574,7 +578,7 @@
     .stage__rail i {
       position: relative;
       display: block;
-      width: 22px;
+      width: 1.375rem;
       height: 2px;
       overflow: hidden;
       background: var(--line-strong);
@@ -603,7 +607,7 @@
       color: var(--ink);
     }
     .stage__rail li[data-active='true'] i {
-      width: 38px;
+      width: 2.375rem;
     }
   }
 

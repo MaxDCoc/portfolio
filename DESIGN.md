@@ -75,6 +75,20 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 21. Escala en notebooks (20 de diciembre de 2026)
+
+Max notó que la página recién se veía bien con el navegador al 90%. Su pantalla es Full HD con Windows al 125%, o sea una ventana de 1536 px: el diseño estaba dibujado para una de unos 1700 px y ahí todo quedaba un paso más grande.
+
+- **Se escala entera desde un solo lugar.** El tamaño base (`html` en `base.css`) va del 90% al 100% según el ancho: 14,4 px hasta 1536 px, 16 px desde 1707 px. Como todo está en `rem`, textos, espacios y cajas bajan juntos.
+- **Las medidas que estaban en píxeles pasaron a `rem`** (botones, ancho máximo, barra, radios de tarjeta). Bordes, sombras y puntos siguen en píxeles.
+- **Porcentajes en los dos extremos**, así se respeta el tamaño de letra que cada uno eligió en su navegador. El texto para leer no baja de 12 px (11,5 px en una etiqueta de ChePrecio).
+- **Celulares y tablets quedan igual:** solo aplica desde 900 px y con mouse o touchpad.
+- De paso, la barra entra bien a 900 y 1280 px, donde antes sobresalía o partía "Ctrl K" en dos.
+- **Los enlaces del menú paran donde corresponde.** Lenis ya descuenta `scroll-padding`, y el código lo descontaba otra vez: cada sección quedaba unos 145 px más abajo. El capítulo de LockIT! ahora queda entero en pantalla.
+- **Saltar desde una página de proyecto llega a destino.** El scroll suave guardaba la altura de la página anterior y frenaba ahí; ahora mide la nueva antes de moverse.
+- **El menú del celular volvió a funcionar.** Frena el scroll mientras está abierto, y el salto a la sección se pedía antes de soltarlo: el menú quedaba abierto y la página no se movía.
+- **El "LockIT!" gigante se achica en ventanas bajas** hasta entrar debajo del texto. Antes tapaba los botones "Leer el caso" y "Saltar a más proyectos".
+
 ## 20. La ardilla de LockIT! en Contacto (20 de diciembre de 2026)
 
 Pedido de Max: un personaje como el que se asoma entre las secciones de zuppo.webflow.io, pero con la cara de la ardilla de LockIT! vista de frente.

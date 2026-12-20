@@ -27,7 +27,7 @@
     border-radius: var(--r-pill);
   }
   .cw__toggle label {
-    min-height: 40px;
+    min-height: 2.5rem;
     display: inline-flex;
     align-items: center;
     padding: 0.4rem 1rem;

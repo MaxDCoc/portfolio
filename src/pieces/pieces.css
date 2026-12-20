@@ -55,7 +55,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: 40px;
+    min-height: 2.5rem;
     padding: 0.45rem 0.95rem;
     border-radius: var(--r-pill);
     border: 1px solid var(--line-strong);
@@ -93,7 +93,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    min-height: 40px;
+    min-height: 2.5rem;
     padding: 0.45rem 1rem;
     border-radius: var(--r-pill);
     border: 1px solid var(--line-strong);

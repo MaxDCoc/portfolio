@@ -61,6 +61,17 @@
     scrollbar-color: var(--accent) var(--bg-sunk);
   }
 
+  /*
+   * Every size is in rem, so this scales the whole page at once. The design is drawn for a window about
+   * 1700px wide; a laptop has 1300 to 1550, and at full size everything looked one step too big there.
+   * Percentages at both ends, so the text size set in the browser still counts. Touch screens keep theirs.
+   */
+  @media screen and (min-width: 900px) and (pointer: fine) {
+    html {
+      font-size: clamp(90%, 0.9375vw, 100%);
+    }
+  }
+
   body {
     min-height: 100dvh;
     background: var(--bg);

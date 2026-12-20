@@ -60,7 +60,7 @@
   .cli__input {
     flex: 1;
     min-width: 0;
-    min-height: 40px;
+    min-height: 2.5rem;
     padding: 0 0.4rem;
     border: 0;
     border-radius: 6px;

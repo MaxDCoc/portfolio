@@ -11,7 +11,7 @@
       'Segoe UI', sans-serif;
     --font-dot: 'Doto Variable', 'Doto', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-    --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --step--1: max(13px, clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem));
     --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
     --step-1: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
     --step-2: clamp(1.4375rem, 1.25rem + 0.9vw, 1.9375rem);
@@ -21,13 +21,13 @@
 
     /* Space and layout */
     --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
-    --wrap: 1480px;
+    --wrap: 92.5rem;
     --section-y: clamp(4.75rem, 2.6rem + 7.4vw, 10rem);
-    --nav-h: 64px;
+    --nav-h: 4rem;
 
     /* Shape: pills for interactive things, 20px for cards and plates, 10px for fields. */
-    --r-card: 20px;
-    --r-field: 10px;
+    --r-card: 1.25rem;
+    --r-field: 0.625rem;
     --r-pill: 999px;
 
     /* Motion */
