@@ -70,6 +70,13 @@ export function Nav() {
     }
   }, [menuOpen])
 
+  // A link to a section of this same page does not change the route, so the menu closes on the tap itself.
+  // Scrolling is given back at once: the jump to the section starts before React runs the effect above.
+  const closeMenu = () => {
+    setMenuOpen(false)
+    pauseScroll(false)
+  }
+
   // Close the menu whenever the page changes.
   useEffect(() => setMenuOpen(false), [route])
 
@@ -150,7 +157,7 @@ export function Nav() {
       <div id="mobile-menu" className="menu" data-open={menuOpen} hidden={!menuOpen}>
         <nav aria-label={t.a11y.mainNav} className="menu__nav">
           {LINKS.map((id) => (
-            <Link key={id} to="/" hash={id} className="menu__link">
+            <Link key={id} to="/" hash={id} className="menu__link" onClick={closeMenu}>
               {labels[id]}
             </Link>
           ))}

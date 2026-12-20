@@ -49,7 +49,10 @@ export function scrollVelocity(): number {
   return lenis?.velocity ?? 0
 }
 
+// Lenis measures the page a moment after it changes. Right after a page change it would still stop at the
+// height of the old one, so both jumps measure again first.
 export function scrollToY(y: number, immediate = false): void {
+  lenis?.resize()
   if (lenis) lenis.scrollTo(y, { immediate, duration: 1.2 })
   else window.scrollTo({ top: y, behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth' })
 }
@@ -57,8 +60,18 @@ export function scrollToY(y: number, immediate = false): void {
 export function scrollToId(id: string): void {
   const el = document.getElementById(id)
   if (!el) return
-  if (lenis) lenis.scrollTo(el, { offset: -(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 1, duration: 1.3 })
-  else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+  if (!lenis) {
+    el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' })
+    return
+  }
+  // Lenis already reads scroll-padding and scroll-margin, as scrollIntoView does.
+  const go = (duration: number, onComplete?: () => void) => {
+    lenis?.resize()
+    lenis?.scrollTo(el, { offset: 1, duration, onComplete })
+  }
+  // A section that loads on the way pushes the target down, so it looks once more on arrival.
+  // If the visitor scrolls by hand first, Lenis drops the jump and the second look never runs.
+  go(1.3, () => go(0.6))
 }
 
 /** Lenis does not stop wheel events inside nested scrollers unless told to. */
