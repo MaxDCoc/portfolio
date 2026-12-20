@@ -75,6 +75,16 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 19. Videos de los proyectos (20 de diciembre de 2026)
+
+Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido del proyecto real, en su tarjeta. Empieza por La Fabiana como piloto.
+
+- **Cuándo se ve.** Con mouse o teclado, al entrar en la tarjeta, y da vueltas mientras siga ahí. En el celular se reproduce una vez en la tarjeta que cruza el medio de la pantalla. La vista previa animada sigue siendo el estado de reposo.
+- **Dónde va.** Se abre sobre la vista previa y llega a los bordes de la tarjeta. El texto nunca queda tapado.
+- **Cuándo no.** Con movimiento reducido o ahorro de datos no hay video. Nada se descarga hasta que alguien se queda en la tarjeta, y la vista previa no se va hasta que el video está corriendo.
+- **Cómo se graba.** `npm run clips` abre el proyecto real y lo filma cuadro por cuadro con un reloj falso, así sale fluido en cualquier máquina. Solo se muestra lo que el proyecto hace de verdad. Para sumar otro alcanza con un guion en `scripts/record-clips.mjs`; la tarjeta lo encuentra por el nombre del archivo.
+- **Peso.** Hasta 700 KB por clip, con una prueba que lo controla. El de La Fabiana pesa 292 KB.
+
 ## 18. Formulario de contacto (19 de diciembre de 2026)
 
 - **Por qué.** Contacto solo tenía un link `mailto:`, que no sirve a quien no usa un programa de correo. Ahora se puede escribir desde la página y el mensaje llega al email de Max.
@@ -89,7 +99,7 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 
 - **Por qué.** El muro de stickers solo se arrastraba y no le contaba nada a nadie. Además estaba oculto para lectores de pantalla.
 - **Qué hace ahora.** Arrastrar sigue igual. Un toque (o Enter con el teclado) abre una tarjetita con el dato detrás de cada sticker; los tres íconos también tienen el suyo. Se cierra con Escape, tocando afuera o arrastrando. Cada dato sale de textos que ya estaban en el sitio (Sobre mí, la trayectoria y LockIT!).
-- **Dale Boca.** No tiene tarjeta: tira cohetes que explotan y confeti azul y dorado sobre toda la página, y prende el huevo de Pascua de Boca. Es un canvas que se borra solo al terminar. Con movimiento reducido no hay animación, solo el aviso y el acento azul y oro.
+- **Dale Boca.** No tiene tarjeta: tira cohetes que explotan y confeti sobre toda la página, con el azul al frente y el dorado como acento (una pieza de cada cinco), y prende el huevo de Pascua de Boca. Es un canvas que se borra solo al terminar. Con movimiento reducido no hay animación, solo el aviso y el acento azul, con dorado encima.
 - **Accesibilidad.** Cada sticker es un botón con `aria-expanded`, y la tarjeta es una región `status` que se lee al abrirse.
 
 ## 16. Logo nuevo: la estrella MHC (14 de diciembre de 2026)
