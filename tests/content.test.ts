@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { CLIP_NOTES } from '../src/content/clips'
 import { PROJECT_LIST, PROJECTS, FEATURED, REST, FINAL_PROJECT } from '../src/content/projects'
 import { PROJECT_SLUGS } from '../src/content/slugs'
 import { UI } from '../src/content/ui'
@@ -96,7 +97,7 @@ describe('projects', () => {
     expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'faro', 'flota-ops'])
     for (const p of neutral) {
       expect(p.links.some((link) => link.kind === 'code'), `${p.slug} links to its code`).toBe(true)
-      const copy = [p.context.en, p.role.en, ...p.highlights.en, p.decision?.body.en ?? ''].join(' ')
+      const copy = [p.context.en, p.role.en, ...p.highlights.en, p.decision?.body.en ?? '', CLIP_NOTES[p.slug]?.note.en ?? ''].join(' ')
       expect(/\b(I|we|my|our)\b/.test(copy), `${p.slug} uses a first-person claim`).toBe(false)
     }
   })
@@ -119,6 +120,7 @@ describe('copy rules', () => {
     ...strings(TOOLBOX, 'toolbox'),
     ...strings(PIECES_COPY, 'pieces'),
     ...strings(MINI_COPY, 'minis'),
+    ...strings(CLIP_NOTES, 'clips'),
   ]
 
   it('never uses em or en dashes in visible copy', () => {

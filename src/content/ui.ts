@@ -70,6 +70,7 @@ const en = {
     lcd: ['LOCKIT! READY', 'PICK A DOOR'] as [string, string],
     lcdOpen: ['DOOR OPEN', 'TAKE YOUR PARCEL'] as [string, string],
     rail: 'Steps of the chapter',
+    clip: 'The real app, with sample data',
     spots: {
       esp32: {
         title: 'ESP32',
@@ -177,6 +178,12 @@ const en = {
     source: 'See the code',
     example: 'Example data',
     close: 'Close',
+  },
+  clip: {
+    title: 'See it running',
+    label: 'Video without sound',
+    play: 'Play the video',
+    pause: 'Pause the video',
   },
   record: {
     title: 'Track record',
@@ -402,6 +409,7 @@ const es: Dict = {
     lcd: ['LOCKIT! LISTO', 'ELEGI UNA PUERTA'] as [string, string],
     lcdOpen: ['PUERTA ABIERTA', 'RETIRE SU ENVIO'] as [string, string],
     rail: 'Pasos del capítulo',
+    clip: 'La app real, con datos de prueba',
     spots: {
       esp32: {
         title: 'ESP32',
@@ -509,6 +517,12 @@ const es: Dict = {
     source: 'Ver el código',
     example: 'Datos de ejemplo',
     close: 'Cerrar',
+  },
+  clip: {
+    title: 'Verlo en marcha',
+    label: 'Video sin sonido',
+    play: 'Reproducir el video',
+    pause: 'Pausar el video',
   },
   record: {
     title: 'Trayectoria',

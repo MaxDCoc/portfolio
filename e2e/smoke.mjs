@@ -392,6 +392,125 @@ for (const [label, path, theme] of [
   }
 }
 
+// ---------------------------------------------------------------- the clips with a place on a page
+{
+  const state = (page) =>
+    page.evaluate(() => {
+      const v = document.querySelector('.clip video')
+      return { time: v.currentTime, paused: v.paused, sound: !v.muted, label: document.querySelector('.clip__button').innerText.trim() }
+    })
+  const show = (page, q) => page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), q)
+
+  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho']) {
+    const { page, context, errors } = await open(`/work/${slug}`)
+    await show(page, '.clip')
+    await page.waitForTimeout(2500)
+    const s = await state(page)
+    check(`page clip: ${slug} plays, without sound`, s.time > 0.5 && !s.paused && !s.sound && errors.length === 0, JSON.stringify(s) + errors.join())
+    await context.close()
+  }
+  {
+    const { page, context } = await open('/es/work/faro', { width: 390, height: 844, locale: 'es-AR', touch: true })
+    await show(page, '.clip')
+    await page.waitForTimeout(1500)
+    await page.locator('.clip__button').click()
+    const off = await state(page)
+    check('page clip: the button pauses it', off.paused && off.label === 'Reproducir el video', JSON.stringify(off))
+    await show(page, '#case-stack')
+    await page.waitForTimeout(300)
+    await show(page, '.clip')
+    await page.waitForTimeout(900)
+    check('page clip: it stays paused when the visitor comes back', (await state(page)).paused)
+    await page.locator('.clip__button').click()
+    await page.waitForTimeout(500)
+    check('page clip: the button plays it again', !(await state(page)).paused)
+    await show(page, '#case-stack')
+    await page.waitForTimeout(400)
+    check('page clip: it stops out of sight', (await state(page)).paused)
+    await context.close()
+  }
+  {
+    const { page, context } = await open('/work/lockit', { reducedMotion: 'reduce' })
+    const asked = []
+    page.on('request', (r) => r.url().endsWith('.mp4') && asked.push(r.url()))
+    await show(page, '.clip')
+    await page.waitForTimeout(1200)
+    const s = await state(page)
+    check('page clip: with reduced motion it waits for the visitor', s.paused && s.label === 'Play the video' && asked.length === 0, JSON.stringify(s))
+    await page.locator('.clip__button').click()
+    await page.waitForTimeout(1200)
+    check('page clip: and plays if they ask', !(await state(page)).paused)
+    await context.close()
+  }
+  for (const [name, size] of [
+    ['desktop', {}],
+    ['phone', { width: 390, height: 844, touch: true }],
+  ]) {
+    const { page, context, errors } = await open('/', size)
+    await show(page, '.step')
+    await page.waitForTimeout(3000)
+    const s = await state(page)
+    const fits = await page.evaluate(() => {
+      const r = document.querySelector('.step .clip').getBoundingClientRect()
+      return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth
+    })
+    check(`LockIT! chapter (${name}): the app plays on the App step`, s.time > 0.5 && !s.paused && errors.length === 0, JSON.stringify(s) + errors.join())
+    check(`LockIT! chapter (${name}): it fits on the screen`, fits)
+    await context.close()
+  }
+  {
+    // The locker is drawn on a canvas: on a wide screen its left side is a little before the middle.
+    const { page, context } = await open('/')
+    const over = []
+    for (const [width, height] of [[1024, 768], [1180, 820], [1279, 720], [1280, 720], [1366, 768], [1439, 900], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width, height })
+      await page.waitForTimeout(250)
+      const right = await page.evaluate(() => document.querySelector('.step .clip').getBoundingClientRect().right / innerWidth)
+      if (right > 0.49) over.push(`${width}: ${right.toFixed(3)}`)
+    }
+    check('LockIT! chapter: the phone stays off the locker at every width', over.length === 0, over.join(', '))
+    await context.close()
+  }
+}
+
+// ---------------------------------------------------------------- the previews play again, taking turns
+{
+  // Every time a preview starts over its node is new, so counting new nodes counts the replays.
+  const watch = async (page) => {
+    await page.evaluate(() => {
+      window.__plays = []
+      const from = performance.now()
+      new MutationObserver((list) => {
+        for (const m of list)
+          for (const n of m.addedNodes)
+            if (n.nodeType === 1 && n.matches('.mini'))
+              window.__plays.push({ slug: n.closest('.feat__card').dataset.slug, at: Math.round(performance.now() - from) })
+      }).observe(document.querySelector('.feat'), { childList: true, subtree: true })
+      document.querySelector('.feat').scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    return () => page.evaluate(() => window.__plays)
+  }
+  {
+    const { page, context, errors } = await open('/')
+    const plays = await watch(page)
+    await page.waitForTimeout(32000)
+    const seen = await plays()
+    const gaps = seen.slice(1).map((p, i) => p.at - seen[i].at)
+    check('previews: they rest first, then play again', seen.length >= 3 && seen[0].at >= 13500, JSON.stringify(seen))
+    check('previews: one at a time, with a pause in between', gaps.every((g) => g >= 4500), gaps.join())
+    check('previews: a different card each time', new Set(seen.map((p) => p.slug)).size === seen.length)
+    check('previews: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+    await context.close()
+  }
+  {
+    const { page, context } = await open('/', { reducedMotion: 'reduce' })
+    const plays = await watch(page)
+    await page.waitForTimeout(17000)
+    check('previews: with reduced motion they stay still', (await plays()).length === 0)
+    await context.close()
+  }
+}
+
 // ---------------------------------------------------------------- contact form (no message leaves this machine)
 for (const [label, path, size, sentText] of [
   ['desktop', '/', { theme: 'dark' }, 'MESSAGE SENT'],

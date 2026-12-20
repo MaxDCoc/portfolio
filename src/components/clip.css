@@ -1,0 +1,71 @@
+/* The clip of a project with a place of its own: in its case study and in the LockIT! chapter. */
+@layer components {
+  .clip {
+    display: grid;
+    gap: 0.9rem;
+    width: min(100%, 40rem);
+  }
+  .clip[data-phone] {
+    width: min(100%, 18rem);
+  }
+  .clip__frame {
+    position: relative;
+  }
+  .clip figcaption {
+    max-width: 62ch;
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .clip video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-card);
+    background: var(--bg-elev);
+  }
+  .clip__button {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 50%;
+    background: rgb(12 12 14 / 0.78);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+  }
+  .clip__button:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .clip__button:active {
+    transform: scale(0.94);
+  }
+  .clip__button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* A phone app keeps the shape of the phone. The button sits over its menu, off what is going on. */
+  .clip[data-phone] video {
+    border-width: 5px;
+    border-color: #26262b;
+    border-radius: 1.9rem;
+  }
+  .clip[data-phone] .clip__button {
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  @media print {
+    .clip__button {
+      display: none;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Cube } from '@phosphor-icons/react
 import { FINAL_PROJECT, PROJECTS, nextProject } from '../content/projects'
 import { l, type L } from '../content/types'
 import type { ProjectSlug } from '../content/slugs'
+import { ClipPlayer } from '../components/ClipPlayer'
 import { Cover } from '../components/Covers'
 import { Fade, RevealText } from '../components/Reveal'
 import { BrandIcon } from '../components/BrandIcon'
@@ -10,6 +11,7 @@ import { Magnetic } from '../components/Magnetic'
 import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
 import { shot } from '../lib/assets'
+import { clipOf } from '../lib/clips'
 import { TOOLBOX } from '../content/toolbox'
 import { plateOf } from '../lib/plates'
 import { PieceSlot } from '../pieces/PieceSlot'
@@ -182,6 +184,15 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
         )}
 
         <div className="case__body">
+          {clipOf(slug) && (
+            <section className="case__block" aria-labelledby="case-clip">
+              <h2 id="case-clip" className="h3">
+                {t.clip.title}
+              </h2>
+              <ClipPlayer key={slug} slug={slug} />
+            </section>
+          )}
+
           <section className="case__block" aria-labelledby="case-context">
             <h2 id="case-context" className="h3">
               {t.caseStudy.context}

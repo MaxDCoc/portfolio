@@ -31,7 +31,18 @@ export function useCentred(ref: RefObject<HTMLElement | null>, enabled: boolean)
  * it is wanted, and the preview stays in place until the clip is actually playing, so a slow
  * connection or a browser that refuses to play it never leaves a hole.
  */
-export function ProjectClip({ src, wanted, mode }: { src: string; wanted: boolean; mode: Exclude<ClipMode, 'off'> }) {
+export function ProjectClip({
+  src,
+  wanted,
+  mode,
+  onCover,
+}: {
+  src: string
+  wanted: boolean
+  mode: Exclude<ClipMode, 'off'>
+  /** Tells the card when the clip covers its preview, and when it gives it back. */
+  onCover: (covered: boolean) => void
+}) {
   const ref = useRef<HTMLVideoElement>(null)
   const [loaded, setLoaded] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -54,13 +65,20 @@ export function ProjectClip({ src, wanted, mode }: { src: string; wanted: boolea
     video.play().catch(() => undefined)
   }, [wanted, loaded])
 
+  const open = wanted && playing
+  useEffect(() => {
+    if (!open) return
+    onCover(true)
+    return () => onCover(false)
+  }, [open, onCover])
+
   if (!loaded) return null
   return (
     <video
       ref={ref}
       className="feat__clip"
       src={src}
-      data-open={(wanted && playing) || undefined}
+      data-open={open || undefined}
       // With the mouse on the card it goes round; on a phone it plays once and gives the preview back.
       loop={mode === 'hover'}
       muted

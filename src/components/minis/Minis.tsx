@@ -7,8 +7,9 @@ import './minis.css'
 
 /*
  * Small live previews for the home grid, one per featured project. Each one plays a short
- * sequence of what its case-study piece does, once, when its card scrolls into view. Their
- * resting style is the last frame, so with reduced motion they simply show it.
+ * sequence of what its case-study piece does when its card scrolls into view, and again from time
+ * to time (lib/turns.ts). Their resting style is the last frame, so with reduced motion they
+ * simply show it.
  */
 
 const at = (i: number, extra?: Record<string, string>) => ({ '--i': i, ...extra }) as CSSProperties

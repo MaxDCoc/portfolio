@@ -101,6 +101,18 @@
     container-type: inline-size;
   }
 
+  /* A preview that starts over fades out and in again, so it never blinks (FADE in FeaturedGrid.tsx). */
+  @media (prefers-reduced-motion: no-preference) {
+    .feat__mini[data-again] > .mini {
+      animation: mini-fade 0.32s var(--ease-out) both;
+    }
+    .feat__mini[data-leaving] > .mini {
+      opacity: 0;
+      animation: none;
+      transition: opacity 0.32s var(--ease-out);
+    }
+  }
+
   /*
    * The clip of the real project opens over the preview and runs to the edges of the card, away
    * from the words: downwards from the top, or from the outer side on a wide card.
@@ -108,6 +120,10 @@
   .feat__card[data-clip] .feat__mini {
     position: relative;
     z-index: 1;
+  }
+  /* Whatever a preview stacks inside stays under the clip. */
+  .feat__mini > .mini {
+    isolation: isolate;
   }
   .feat__clip {
     --shut: inset(0 0 100% 0);

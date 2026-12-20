@@ -8,6 +8,7 @@ import { shot } from '../lib/assets'
 import { gsap, ScrollTrigger, scrollToY } from '../lib/smooth'
 import { canRunScene, clamp, isCoarsePointer, smoothstep, useReducedMotion, whenIdle } from '../lib/motion'
 import type { DoorId, HotspotId, HotspotPoint, SceneHandle } from '../three/LockerScene'
+import { ClipPlayer } from './ClipPlayer'
 import { Magnetic } from './Magnetic'
 import { RevealText } from './Reveal'
 import './stage.css'
@@ -458,7 +459,7 @@ export function Stage() {
               }}
               aria-labelledby={`step-${s.id}`}
             >
-              <div className="step__card">
+              <div className="step__card" data-clip={s.id === 'app' || undefined}>
                 <p className="step__count dot" aria-label={fill(t.a11y.storyProgress, { n: i + 1, total: t.story.steps.length })}>
                   {i + 1}/{t.story.steps.length}
                 </p>
@@ -473,6 +474,7 @@ export function Stage() {
                     </li>
                   ))}
                 </ul>
+                {s.id === 'app' && <ClipPlayer slug="lockit" caption={t.story.clip} />}
               </div>
             </article>
           ))}
