@@ -157,6 +157,11 @@
     border: 1px solid var(--line-strong);
     background: var(--bg-elev);
   }
+  /* Photos of different shapes line up; a capture is never cropped. */
+  .gallery--photos img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
   .gallery__phone img {
     border-radius: 2rem;
   }

@@ -23,7 +23,7 @@ interface GalleryItem {
   phone?: boolean
 }
 
-const GALLERY: Partial<Record<ProjectSlug, { items: GalleryItem[]; caption?: L }>> = {
+const GALLERY: Partial<Record<ProjectSlug, { items: GalleryItem[]; caption?: L; photos?: boolean }>> = {
   lockit: {
     caption: l(
       'Screens of the demo app from the LockIT! stand at UTN FRRe. The code screen talks to the real firmware over USB.',
@@ -37,6 +37,23 @@ const GALLERY: Partial<Record<ProjectSlug, { items: GalleryItem[]; caption?: L }
         shot: 'lockit-code',
         phone: true,
         alt: l('Pickup code as a QR and a six digit PIN, with a USB connection to the locker', 'Código de retiro como QR y PIN de seis dígitos, con conexión USB al locker'),
+      },
+    ],
+  },
+  susi: {
+    photos: true,
+    caption: l('The INARIA Award, and the talk at CoNaIISI 2026.', 'El Premio INARIA y la charla en CoNaIISI 2026.'),
+    items: [
+      {
+        shot: 'inaria-group',
+        alt: l(
+          'Maximiliano with the trophy, between two people; one of them holds the certificate awarded to SUSI',
+          'Maximiliano con el trofeo, entre dos personas; una de ellas sostiene el certificado que recibió SUSI',
+        ),
+      },
+      {
+        shot: 'conaiisi-susi',
+        alt: l('Maximiliano and another person on either side of the title slide of SUSI', 'Maximiliano y otra persona a los lados de la diapositiva de título de SUSI'),
       },
     ],
   },
@@ -265,9 +282,9 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
         {gallery && (
           <section className="case__gallery" aria-labelledby="case-gallery">
             <h2 id="case-gallery" className="h3">
-              {t.caseStudy.gallery}
+              {gallery.photos ? t.caseStudy.photos : t.caseStudy.gallery}
             </h2>
-            <ul className={gallery.items.some((i) => i.phone) ? 'gallery gallery--phones' : 'gallery'}>
+            <ul className={gallery.photos ? 'gallery gallery--photos' : gallery.items.some((i) => i.phone) ? 'gallery gallery--phones' : 'gallery'}>
               {gallery.items.map((item) => {
                 const img = shot(item.shot)
                 if (!img) return null

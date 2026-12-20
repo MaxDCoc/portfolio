@@ -99,6 +99,9 @@
     --card-accent: var(--boca-blue);
   }
   /* The door behind the photo is the flag, and so is the notice: its words sit on the gold band. */
+  :root[data-boca='on'] .folder[data-tone='inaria'] .folder__value {
+    color: var(--boca-gold);
+  }
   :root[data-boca='on'] .hero__door {
     background: var(--boca-flag);
   }

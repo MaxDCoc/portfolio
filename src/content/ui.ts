@@ -52,7 +52,9 @@ const en = {
     proofValue: '2nd',
     proof: 'Huawei ICT Competition, Global Final. Out of more than 210,000 participants.',
     based: 'Resistencia, Argentina',
-    photoAlt: 'Portrait of Maximiliano Cocito',
+    photoAlt: 'Portrait of Maximiliano Cocito in a navy suit and tie',
+    playPhotos: 'Play the photos',
+    pausePhotos: 'Pause the photos',
   },
   story: {
     kicker: 'My final degree project, UTN FRRe',
@@ -169,6 +171,7 @@ const en = {
     links: 'Links',
     next: 'Next project',
     gallery: 'Screens',
+    photos: 'Photos',
     see3d: 'See it in 3D',
   },
   piece: {
@@ -187,7 +190,10 @@ const en = {
   },
   record: {
     title: 'Track record',
+    nextPhoto: 'Next photo',
+    seeSusi: 'See SUSI',
     global: {
+      tab: 'Huawei ICT Competition',
       value: '2nd',
       title: 'Huawei ICT Competition, Global Final',
       body: 'Shenzhen, China. 179 teams from 48 countries reached the final, out of more than 210,000 participants.',
@@ -198,19 +204,22 @@ const en = {
       body: 'Huawei ICT Competition 2024-2025, Computing track.',
     },
     rally: {
+      tab: 'Innovation Rally',
       value: '2nd',
       title: 'Latin American Innovation Rally',
-      body: '2023 edition.',
+      body: '2023 edition, with the PulseTech team.',
     },
     inaria: {
+      tab: 'INARIA Award',
       value: '1st',
       title: 'INARIA Award for Argentine AI 2026',
-      body: 'Innovation for the Planet category, with SUSI, out of more than 200 projects. I presented the platform at CoNaIISI 2026.',
+      body: 'Innovation for the Planet category, with SUSI, out of more than 200 projects.',
     },
     papers: {
+      tab: 'CoNaIISI',
       value: '2 papers',
       title: 'Submitted to CoNaIISI 2026',
-      body: 'The Argentine national congress of information systems engineering.',
+      body: 'The Argentine national congress of information systems engineering. I also presented SUSI there.',
       items: [
         'Decoupling delivery from collection: design of an open smart-locker network for Argentine last-mile logistics',
         'The wisdom of crowds on Reddit: measuring its impact on the stock market',
@@ -315,7 +324,6 @@ const en = {
       { value: 48, label: 'countries' },
       { value: 210000, plus: true, label: 'participants' },
     ] as { value: number; plus?: boolean; label: string }[],
-    awardTag: 'Global Final. Shenzhen, China',
   },
   palette: {
     placeholder: 'Search sections, projects and actions',
@@ -391,7 +399,9 @@ const es: Dict = {
     proofValue: '2.º',
     proof: 'Huawei ICT Competition, final mundial. Entre más de 210.000 participantes.',
     based: 'Resistencia, Argentina',
-    photoAlt: 'Retrato de Maximiliano Cocito',
+    photoAlt: 'Retrato de Maximiliano Cocito, de traje azul y corbata',
+    playPhotos: 'Pasar las fotos',
+    pausePhotos: 'Pausar las fotos',
   },
   story: {
     kicker: 'Mi proyecto final de carrera, UTN FRRe',
@@ -508,6 +518,7 @@ const es: Dict = {
     links: 'Enlaces',
     next: 'Próximo proyecto',
     gallery: 'Pantallas',
+    photos: 'Fotos',
     see3d: 'Verlo en 3D',
   },
   piece: {
@@ -526,7 +537,10 @@ const es: Dict = {
   },
   record: {
     title: 'Trayectoria',
+    nextPhoto: 'Otra foto',
+    seeSusi: 'Ver SUSI',
     global: {
+      tab: 'Huawei ICT Competition',
       value: '2.º',
       title: 'Huawei ICT Competition, final mundial',
       body: 'Shenzhen, China. 179 equipos de 48 países llegaron a la final, entre más de 210.000 participantes.',
@@ -537,19 +551,22 @@ const es: Dict = {
       body: 'Huawei ICT Competition 2024-2025, categoría Computing.',
     },
     rally: {
+      tab: 'Innovation Rally',
       value: '2.º',
       title: 'Latin American Innovation Rally',
-      body: 'Edición 2023.',
+      body: 'Edición 2023, con el equipo PulseTech.',
     },
     inaria: {
+      tab: 'Premio INARIA',
       value: '1.º',
       title: 'Premio INARIA a la IA Argentina 2026',
-      body: 'Categoría Innovación para el Planeta, con SUSI, entre más de 200 proyectos. Presenté la plataforma en CoNaIISI 2026.',
+      body: 'Categoría Innovación para el Planeta, con SUSI, entre más de 200 proyectos.',
     },
     papers: {
+      tab: 'CoNaIISI',
       value: '2 papers',
       title: 'Enviados a CoNaIISI 2026',
-      body: 'El congreso nacional argentino de ingeniería en sistemas de información.',
+      body: 'El congreso nacional argentino de ingeniería en sistemas de información. Ahí también presenté SUSI.',
       items: [
         'Desacoplar la entrega del retiro: diseño de una red abierta de lockers inteligentes para la logística de última milla argentina',
         'La sabiduría de las multitudes en Reddit: medición de su impacto en el mercado de valores',
@@ -653,7 +670,6 @@ const es: Dict = {
       { value: 48, label: 'países' },
       { value: 210000, plus: true, label: 'participantes' },
     ],
-    awardTag: 'Final mundial. Shenzhen, China',
   },
   palette: {
     placeholder: 'Buscá secciones, proyectos y acciones',

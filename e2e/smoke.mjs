@@ -335,6 +335,118 @@ for (const size of [{ width: 1280, height: 640 }, { width: 1536, height: 730 }, 
   await context.close()
 }
 
+// The hero: the portrait first, then the event photos, with the display saying what each one is.
+{
+  const { page, context } = await open('/es/', { width: 1536, height: 730 })
+  const now = () =>
+    page.evaluate(() => ({
+      photo: [...document.querySelectorAll('.hero__photo')].findIndex((el) => el.dataset.layer === 'on'),
+      says: document.querySelector('.hero__plate').innerText.replace(/\s+/g, ' '),
+    }))
+  const first = await now()
+  check('hero: opens on the portrait', first.photo === -1 && /resistencia/i.test(first.says), JSON.stringify(first))
+  const turned = await page.waitForSelector('.hero__photo[data-layer="on"]', { timeout: 20000 }).then(() => true, () => false)
+  await page.waitForTimeout(1200)
+  const second = await now()
+  check('hero: an event photo takes over and the display names it', turned && second.photo === 0 && /huawei/i.test(second.says), JSON.stringify(second))
+  await page.locator('.hero__turns').click()
+  await page.waitForTimeout(6500)
+  check('hero: the button holds the photo', (await now()).photo === 0)
+  await page.locator('.hero__turns').click()
+  await page.waitForFunction(() => document.querySelectorAll('.hero__photo')[1]?.dataset.layer === 'on', null, { timeout: 4000 }).then(
+    () => check('hero: and it goes on at once when asked', true),
+    () => check('hero: and it goes on at once when asked', false),
+  )
+  await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }))
+  await page.waitForTimeout(500)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.waitForTimeout(500)
+  check('hero: whoever comes back finds the portrait', (await now()).photo === -1)
+  await context.close()
+}
+{
+  const { page, context } = await open('/', { reducedMotion: 'reduce' })
+  await page.waitForTimeout(9000)
+  check('hero: with reduced motion the portrait stays', (await page.locator('.hero__photo[data-layer="on"]').count()) === 0)
+  await page.locator('.hero__turns').click()
+  check('hero: and the button still shows the other photos', await page.waitForSelector('.hero__photo[data-layer="on"]', { timeout: 8000 }).then(() => true, () => false))
+  await context.close()
+}
+
+// The folders of the track record: every tab brings its own to the front, whole and readable.
+const onTop = (page, selector) =>
+  page.evaluate((selector) => {
+    const el = document.querySelector(selector)
+    const box = el.getBoundingClientRect()
+    const hit = document.elementFromPoint(box.left + Math.min(20, box.width / 2), box.top + box.height / 2)
+    return Boolean(hit && (el === hit || el.contains(hit) || hit.contains(el)) && hit.closest('.folder') === el.closest('.folder'))
+  }, selector)
+for (const [path, width, height] of [['/es/', 1536, 730], ['/', 1280, 640], ['/es/', 1024, 700]]) {
+  const { page, context } = await open(path, { width, height })
+  await page.evaluate(() => document.querySelector('#award-rally').scrollIntoView({ behavior: 'instant' }))
+  await page.waitForTimeout(1500)
+  const bad = []
+  for (const id of ['rally', 'huawei', 'conaiisi', 'inaria']) {
+    if (id !== 'rally') await page.locator(`.folder[data-tone="${id}"] .folder__tab`).click()
+    await page.waitForTimeout(2600)
+    const fits = await page.evaluate((id) => {
+      const folder = document.querySelector(`.folder[data-tone="${id}"]`)
+      const body = folder.querySelector('.folder__body').getBoundingClientRect()
+      const inside = [...folder.querySelectorAll('.folder__text > *, .pile__caption')].every((el) => el.getBoundingClientRect().bottom <= body.bottom + 1)
+      return inside && body.bottom <= innerHeight + 1
+    }, id)
+    if (!fits || !(await onTop(page, `#award-${id}-title`))) bad.push(`${id} fits=${fits}`)
+  }
+  check(`folders: every tab brings its folder, whole, at ${width}x${height}`, bad.length === 0, bad.join(', '))
+  await context.close()
+}
+{
+  const { page, context } = await open('/es/', { width: 1536, height: 730 })
+  await page.evaluate(() => document.querySelector('#award-huawei').scrollIntoView({ behavior: 'instant' }))
+  await page.waitForTimeout(3000)
+  const top = () => page.evaluate(() => [...document.querySelectorAll('.folder[data-tone="huawei"] .pile__print')].findIndex((el) => !el.inert))
+  const film = () => page.evaluate(() => !document.querySelector('.folder[data-tone="huawei"] video').paused)
+  check('pile: the film of the medals plays on top', (await top()) === 0 && (await film()))
+  await page.locator('.folder[data-tone="huawei"] .pile__next').click()
+  await page.waitForTimeout(1100)
+  check('pile: the button brings the next photo, and the film waits', (await top()) === 1 && !(await film()))
+  const drag = async (by) => {
+    const box = await page.locator('.folder[data-tone="huawei"] .pile__print:not([inert])').boundingBox()
+    const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+    await page.mouse.move(at.x, at.y)
+    await page.mouse.down()
+    for (let i = 1; i <= 8; i++) {
+      await page.mouse.move(at.x + (by * i) / 8, at.y + 4)
+      await page.waitForTimeout(16)
+    }
+    await page.waitForTimeout(160)
+    await page.mouse.up()
+    await page.waitForTimeout(1100)
+  }
+  await drag(50)
+  check('pile: a short drag puts the photo back', (await top()) === 1)
+  await drag(-320)
+  check('pile: a long one sends it to the back', (await top()) === 2)
+  const said = await page.locator('.folder[data-tone="huawei"] .pile__caption').innerText()
+  check('pile: the line under the photos follows', /ceremonia/i.test(said), said)
+  const broken = await page.evaluate(async () => {
+    const all = [...document.querySelectorAll('.pile__print img')]
+    for (const img of all) img.loading = 'eager'
+    await Promise.all(all.map((img) => img.decode().catch(() => null)))
+    return all.filter((img) => !img.naturalWidth).length
+  })
+  check('pile: every photo loads', broken === 0, `${broken} broken`)
+  // With the keyboard, backwards: the folder that gets the focus cannot stay covered.
+  await page.evaluate(() => document.querySelector('#award-conaiisi').scrollIntoView({ behavior: 'instant' }))
+  await page.waitForTimeout(1200)
+  await page.locator('.folder[data-tone="conaiisi"] .folder__tab').focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.waitForTimeout(2600)
+  const focused = await page.evaluate(() => document.activeElement.closest('.folder')?.dataset.tone)
+  check('folders: the keyboard never lands on a covered folder', focused === 'inaria' && (await onTop(page, '.folder[data-tone="inaria"] .pile__next')), focused)
+  await context.close()
+}
+
 // From a short page to a section far down the long one, and back with the browser's button.
 {
   const { page, context } = await open('/es/', { width: 1536, height: 730 })

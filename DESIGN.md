@@ -33,11 +33,11 @@ Señales de contratación (búsquedas sobre qué mira un reclutador en ~30 segun
 
 ## 4. Estructura y familias de layout
 
-1. **Hero personal**: rol, nombre grande, una frase, dos acciones y una sola prueba dura (2.º puesto en la final mundial de Huawei, enlazada a la trayectoria). A la derecha, el retrato parado sobre una puerta naranja de locker con su manija, y una etiqueta tipo placa de equipo con la ciudad y la hora local en vivo. En el celular la cara va primero. Sin WebGL.
+1. **Hero personal**: rol, nombre grande, una frase, dos acciones y una sola prueba dura (2.º puesto en la final mundial de Huawei, enlazada a la trayectoria). A la derecha, el retrato parado sobre una puerta naranja de locker con su manija, y una etiqueta tipo placa de equipo con la ciudad y la hora local en vivo. Después del retrato pasan tres fotos de eventos (sección 22). En el celular la cara va primero. Sin WebGL.
 2. **Sobre mí**: segunda sección, para que la información personal quede arriba. Un párrafo grande, dos columnas de texto y una ficha de cuatro datos: dónde vive, qué estudia, idiomas y qué busca.
 3. **Proyecto final, LockIT!**: capítulo propio. Abre con qué es, su parte, el equipo y el paper, un enlace al caso y otro para saltar la historia. Después, escenario fijo con el locker 3D y los 6 pasos de un toque a una puerta abierta. "LockIT!" gigante va detrás del locker.
 4. **Proyectos**: pila pegajosa de 3 casos + índice filtrable de 11 proyectos con vista previa al pasar el mouse. LockIT! no se repite acá.
-5. **Trayectoria**: bento con 6 celdas exactas.
+5. **Trayectoria**: cuatro carpetas con solapa que se apilan, una por premio, con una pila de fotos adentro (sección 22). Debajo, dos celdas: la beca de investigación y la certificación.
 6. **Herramientas**: ficha técnica con los 9 grupos a la vista, uno por fila, con logos reales (Simple Icons). Sin pestañas: se puede escanear, buscar con Ctrl+F e imprimir.
 7. **Contacto**: la puerta del locker se abre y revela el email.
 
@@ -74,6 +74,20 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Confirmar "Desarrollador" en lugar de "Ingeniero" en la versión en español.
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
+
+## 22. Fotos y videos de los eventos (20 de diciembre de 2026)
+
+Max pasó fotos y videos de la final de Huawei, INARIA, CoNaIISI y el Innovation Rally, y su foto nueva de LinkedIn para usar como principal. Pidió elegir con libertad la forma de mostrarlos, con prioridad en el diseño, el dinamismo y la fluidez.
+
+- **El hero abre siempre con el retrato.** Se queda 6,5 segundos y después suben por delante de la puerta tres fotos: la medalla, el trofeo de INARIA y Shenzhen, 4,8 segundos cada una. La pantallita LCD, que muestra ciudad y hora, se reescribe y dice qué es cada foto. Así la explicación usa una pieza que ya estaba y no hace falta un texto encima de la imagen.
+- **Cuándo no rota.** Con movimiento reducido o ahorro de datos queda el retrato, y el botón permite verlas igual. Fuera de pantalla se detiene, y al volver empieza otra vez por el retrato. Las fotos se piden recién cuando la página terminó de cargar.
+- **La trayectoria es un archivo de carpetas.** Cada premio tiene su solapa, y al bajar una carpeta tapa a la anterior dejando la solapa a la vista. Tocar una solapa lleva a esa carpeta. En pantallas de menos de 900 px de ancho o 600 de alto van una debajo de la otra.
+- **Las fotos son copias en papel.** Están apiladas y se tiran con el mouse o el dedo, con un toque o con el botón "Otra foto"; la de arriba va al fondo. Debajo, una línea dice qué es. El movimiento responde a la mano: nada pasa solo, salvo el video.
+- **El video.** 6,7 segundos de la entrega de medallas, sin sonido, recortados del original a la parte en que el equipo levanta la bandera. Pesa 543 KB, tiene pausa y espera cuando no está arriba de la pila.
+- **SUSI.** Su página suma la foto del premio y la de la charla.
+- **Qué se retocó.** Recortes, el fondo del retrato, y la selfie, que estaba espejada. Nadie fue modificado. Se borronearon los códigos QR de las credenciales y el nombre que aparecía en una videollamada. Los archivos publicados no llevan ubicación ni otros datos de la cámara.
+- **De quiénes son las caras.** Los textos no nombran a las otras personas. Los originales quedan fuera del repositorio (`assets-src/photos/` está ignorada).
+- **Para sumar una foto.** Va a `assets-src/photos/`, con su recorte en `scripts/optimize-assets.mjs`; su texto alternativo y su línea, en `src/content/awards.ts` o `src/content/heroPhotos.ts`. Una prueba controla que exista, que tenga texto en los dos idiomas y que lo de la pantallita entre en 22 caracteres.
 
 ## 21. Escala en notebooks (20 de diciembre de 2026)
 
@@ -165,10 +179,10 @@ Pedido de Max: sumar muchos más elementos estéticos de su landing de LockIT! y
 - **Awwwards:** al scrollear, el nav se condensa en una píldora flotante.
 - **Webby (ganadores de sitios web):** en el índice de proyectos, una píldora se desliza hasta el filtro activo.
 - **CSS Design Awards:** el sello circular que gira (más rápido cuando se scrollea) y la luz que sigue al puntero en las tarjetas destacadas.
-- **Web Design Awards:** la fila de cifras grandes. En la celda de Huawei, 179 equipos, 48 países y más de 210.000 participantes cuentan hacia arriba la primera vez que se ven.
-- **A' Design Award:** la etiqueta vertical tipo afiche en la celda del premio.
+- **Web Design Awards:** la fila de cifras grandes. En la carpeta de Huawei, 179 equipos, 48 países y más de 210.000 participantes cuentan hacia arriba la primera vez que se ven.
+- **A' Design Award:** la etiqueta vertical tipo afiche en la celda del premio. Se sacó el 20 de diciembre de 2026, cuando los premios pasaron a ser carpetas.
 - **Orpetron:** los anillos de puntaje, convertidos en un botón para volver arriba que muestra cuánto se leyó de la página. Se esconde al llegar al pie, donde ya hay otro.
-- **Expo App Awards 2026:** la medalla que se inclina hacia el puntero (tarjetas destacadas y celda del premio). La marca "COCITO" gigante al pie se sacó el 14 de diciembre de 2026: hacía que el pie ocupara casi una pantalla.
+- **Expo App Awards 2026:** la medalla que se inclina hacia el puntero (tarjetas destacadas). La marca "COCITO" gigante al pie se sacó el 14 de diciembre de 2026: hacía que el pie ocupara casi una pantalla.
 - **Extras:** el nombre del hero pierde peso y se ensancha cerca del puntero (la tipografía cinética de las galerías de premios), la barra de scroll es naranja y la consola saluda con el link al código.
 
 **Reglas que se mantuvieron**

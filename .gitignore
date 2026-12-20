@@ -14,3 +14,6 @@ assets-src/shots$1.png
 .vercel
 .env*
 !.env.example
+
+# The event photos as they came out of the phone. Only the crops in src/assets/shots are published.
+assets-src/photos

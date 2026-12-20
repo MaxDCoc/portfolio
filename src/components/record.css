@@ -1,40 +1,252 @@
 @layer components {
-  .bento {
+  /* ── File folders ───────────────────────────────────────────────────────────────────────────
+     All of them stick at the same height and each covers the one before. Their tabs sit side by
+     side, so the covered ones can still be read and pressed. */
+  .folders {
+    --tab-h: 2.9rem;
+    --folder-r: var(--r-card);
+    --folder-pad: clamp(1.25rem, 2.4vw, 2.25rem);
+    --folder-gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
+  .folder + .folders__mark {
+    margin-top: var(--folder-gap);
+  }
+  .folder {
+    --paper: var(--bg-elev);
+    --text: var(--ink);
+    --edge: var(--line-strong);
+    position: relative;
+    /* Only what can be seen of a folder takes the pointer: beside its tab, the one behind does. */
+    pointer-events: none;
+    color: var(--text);
+  }
+  .folder > * {
+    pointer-events: auto;
+  }
+  .folder__tab {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    height: var(--tab-h);
+    padding: 0 var(--folder-pad);
+    border: 1px solid var(--edge);
+    border-bottom: 0;
+    border-radius: 0.9rem 0.9rem 0 0;
+    background: var(--paper);
+    color: inherit;
+    font-size: var(--step--1);
+    font-weight: 680;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .folder__tab:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -6px;
+  }
+  /* The tab and the folder are one piece of card: the border does not run between them. */
+  .folder__tab::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -2px 0;
+    height: 3px;
+    background: var(--paper);
+  }
+  .folder__body {
     display: grid;
-    gap: 1rem;
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas:
-      'global global latam rally'
-      'global global inaria inaria'
-      'papers papers research research'
-      'papers papers cert cert';
+    gap: 1.75rem;
+    padding: var(--folder-pad);
+    border: 1px solid var(--edge);
+    border-radius: 0 var(--folder-r) var(--folder-r) var(--folder-r);
+    background: var(--paper);
+  }
+  .folder[data-tone='huawei'] {
+    --paper: var(--accent);
+    --text: var(--on-accent);
+    --edge: var(--accent);
+  }
+  .folder[data-tone='inaria'] {
+    --paper: #14161c;
+    --text: #edeef1;
+    --edge: #14161c;
+  }
+  :root[data-theme='dark'] .folder[data-tone='inaria'] {
+    --paper: #262a34;
+    --edge: #262a34;
+  }
+  .folder[data-tone='rally'] {
+    --paper: var(--bg-sunk);
   }
 
+  .folder__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+  .folder__value {
+    font-size: clamp(4.6rem, 9vw, 9.5rem);
+    font-weight: 900;
+    line-height: 0.86;
+    white-space: nowrap;
+  }
+  .folder[data-tone='inaria'] .folder__value {
+    color: var(--accent);
+  }
+  /* A unit word ("2 papers") needs a smaller figure to stay on one line. */
+  .folder[data-tone='conaiisi'] .folder__value {
+    font-size: clamp(3.2rem, 5.4vw, 5.6rem);
+  }
+  .folder__title {
+    font-size: var(--step-2);
+    font-weight: 700;
+    font-variation-settings: 'wdth' 92;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .folder__copy {
+    max-width: 42ch;
+    margin-top: 0.65rem;
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+  .folder__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    width: 100%;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
+  .folder__stats > div {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .folder__stat {
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .folder__stat-label {
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .folder__also {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+    line-height: 1.3;
+  }
+  .folder__also-value {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .folder__also h4 {
+    font-size: var(--step-0);
+    font-weight: 700;
+  }
+  .folder__also div p {
+    font-size: var(--step--1);
+  }
+  .folder__link {
+    margin-top: 1.3rem;
+    border-color: color-mix(in oklab, currentColor 45%, transparent);
+    color: inherit;
+  }
+  .folder__list {
+    display: grid;
+    gap: 0.7rem;
+    max-width: 46ch;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  .folder__list li::before {
+    content: '“';
+  }
+  .folder__list li::after {
+    content: '”';
+  }
+
+  @media (min-width: 900px) {
+    .folder__body {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    }
+    /* Each tab has its own place along the edge. */
+    .folder__tab {
+      width: calc(100% / var(--tabs) - 0.35rem);
+      margin-left: calc(100% / var(--tabs) * var(--i));
+    }
+    .folder:not([data-tone='huawei']) .folder__body {
+      border-top-left-radius: var(--folder-r);
+    }
+    /* The last tab ends where the folder does, so the corner under it is square. */
+    .folder:last-of-type .folder__tab {
+      width: calc(100% / var(--tabs));
+    }
+    .folder:last-of-type .folder__body {
+      border-top-right-radius: 0;
+    }
+  }
+  /* The stack needs room for a whole folder under the menu. Without it they just follow one another. */
+  @media (min-width: 900px) and (min-height: 600px) {
+    /* The gap is the stretch of scroll in which a folder is read before the next one covers it. */
+    .folders {
+      --folder-gap: 22vh;
+    }
+    .folders::after {
+      content: '';
+      height: var(--folder-gap);
+    }
+    .folder {
+      position: sticky;
+      top: calc(var(--nav-h) + 1rem);
+    }
+    .folder__body {
+      height: clamp(29rem, calc(100dvh - var(--nav-h) - var(--tab-h) - 2.75rem), 44rem);
+    }
+    .folder:not([data-tone='huawei']) .folder__body {
+      box-shadow: 0 -0.8rem 1.6rem -1rem rgb(0 0 0 / 0.3);
+    }
+  }
+
+  /* ── The rest ────────────────────────────────────────────────────────────────────────────── */
+  .record__rest {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
   .cell {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1.25rem;
-    min-height: 15rem;
+    min-height: 13rem;
     padding: clamp(1.25rem, 2.2vw, 2rem);
     border-radius: var(--r-card);
     overflow: clip;
   }
   .cell__num {
-    font-size: clamp(3.2rem, 6.4vw, 6.5rem);
-    line-height: 0.9;
-  }
-  .cell__num--xl {
-    font-size: clamp(6rem, 16vw, 15rem);
-    margin-bottom: 1.25rem;
-  }
-  /* Values with a unit word ("2 papers", "2 years") need a smaller numeral so they stay on one line. */
-  .cell--papers .cell__num,
-  .cell--research .cell__num,
-  .cell--cert .cell__num {
     font-size: clamp(2.6rem, 4.6vw, 4.8rem);
+    line-height: 0.9;
     white-space: nowrap;
   }
   .cell__title {
@@ -51,127 +263,37 @@
     opacity: 0.78;
     max-width: 44ch;
   }
-
-  .cell--global {
-    grid-area: global;
-    min-height: 31rem;
-    padding-right: clamp(3rem, 5vw, 4.25rem);
-    background: var(--accent);
-    color: var(--on-accent);
-    transition: rotate 0.35s var(--ease-out);
-  }
-  .record .bento {
-    perspective: 1400px;
-  }
-  .cell__tag {
-    position: absolute;
-    top: clamp(1.25rem, 2.2vw, 2rem);
-    right: clamp(0.9rem, 1.6vw, 1.4rem);
-    writing-mode: vertical-rl;
-    font-size: var(--step--1);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .cell__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent);
-  }
-  .cell__stats > div {
-    display: grid;
-    gap: 0.15rem;
-  }
-  .cell__stat {
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .cell__stat-label {
-    font-size: var(--step--1);
-    font-weight: 600;
-  }
-  .cell--latam {
-    grid-area: latam;
-    background: var(--ink);
-    color: var(--bg);
-  }
-  .cell--rally {
-    grid-area: rally;
-    border: 1px solid var(--line-strong);
-  }
-  .cell--inaria {
-    grid-area: inaria;
-    background: var(--bg-elev);
-    border: 1px solid var(--line-strong);
-  }
-  .cell--inaria .cell__num {
-    color: var(--accent);
-  }
-  .cell--papers {
-    grid-area: papers;
-    background: var(--bg-elev);
-    border: 1px solid var(--line);
-  }
   .cell--research {
-    grid-area: research;
     background-color: var(--bg-sunk);
     background-image: radial-gradient(var(--line-strong) 1px, transparent 1.3px);
     background-size: 15px 15px;
   }
   .cell--cert {
-    grid-area: cert;
     background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 34%, var(--bg-elev)), var(--bg-elev) 72%);
   }
 
-  .cell__row {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-  }
-  .cell__list {
-    display: grid;
-    gap: 0.6rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    font-size: var(--step--1);
-    line-height: 1.35;
-    color: var(--ink-2);
-  }
-  .cell__list li::before {
-    content: '“';
-  }
-  .cell__list li::after {
-    content: '”';
-  }
-
-  @media (max-width: 1023px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        'global global'
-        'latam rally'
-        'inaria inaria'
-        'papers papers'
-        'research cert';
+  @media print {
+    .folders {
+      --folder-gap: 0.6cm;
     }
-    .cell--global {
-      min-height: 22rem;
+    .folders::after {
+      display: none;
     }
-  }
-  @media (max-width: 599px) {
-    .bento {
-      grid-template-columns: 1fr;
-      grid-template-areas: 'global' 'latam' 'rally' 'inaria' 'papers' 'research' 'cert';
+    .folder {
+      position: static;
     }
-    .cell__row {
-      flex-direction: column;
-      gap: 0.75rem;
+    .folder .folder__body {
+      height: auto;
+      padding: 0;
+      border: 0;
+      box-shadow: none !important;
+    }
+    .folder__tab {
+      display: none;
+    }
+    .folder {
+      --paper: #fff !important;
+      --text: #111 !important;
     }
   }
 }

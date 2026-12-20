@@ -101,6 +101,9 @@
 
   /* The portrait stands on a locker door: the head rises above it, the shoulders stay inside. */
   .hero__visual {
+    --hero-turn: 1s;
+    --spin-rise: -16cqh;
+    container-type: size;
     position: relative;
     width: min(100%, 26rem);
     aspect-ratio: 4 / 5;
@@ -131,6 +134,67 @@
     clip-path: inset(-60% 0 0 0 round 0 0 var(--r-card) var(--r-card));
     filter: drop-shadow(0 1.2rem 1.4rem rgb(var(--shadow-tint) / 0.28));
   }
+  /* An event photo rises over the door and covers whatever was there. Going back to the portrait,
+     the photo rolls up and lets the door show from below. */
+  .hero__photo {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    clip-path: inset(100% 0 0 0 round var(--r-card));
+  }
+  .hero__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    transform: translateY(9%) scale(1.14);
+  }
+  .hero__photo:not([data-layer='off']) {
+    visibility: visible;
+    clip-path: inset(0 round var(--r-card));
+  }
+  .hero__photo:not([data-layer='off']) img {
+    transform: none;
+  }
+  .hero__photo[data-layer='on'],
+  .hero__photo[data-layer='leaving'] {
+    z-index: 1;
+  }
+  .hero__photo[data-layer='leaving'] {
+    clip-path: inset(0 0 100% 0 round var(--r-card));
+  }
+  .hero__photo[data-layer='leaving'] img {
+    transform: translateY(-9%) scale(1.14);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__photo[data-layer='on'],
+    .hero__photo[data-layer='leaving'] {
+      transition: clip-path var(--hero-turn) var(--ease-in-out);
+    }
+    .hero__visual > .spin {
+      transition:
+        scale var(--dur-2) var(--ease-out),
+        translate var(--hero-turn) var(--ease-in-out);
+    }
+    .hero__photo[data-layer='on'] img,
+    .hero__photo[data-layer='leaving'] img {
+      transition: transform calc(var(--hero-turn) * 1.25) var(--ease-out);
+    }
+  }
+  /* The seal sits on the corner of the door, and climbs with the frame when a photo is taller. */
+  .hero__visual[data-framed] > .spin {
+    translate: 0 var(--spin-rise);
+  }
+  .hero__visual > .spin,
+  .hero__plate,
+  .hero__turns {
+    z-index: 2;
+  }
+  .hero__turns {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
   /* The door's display: the same blue character LCD the real locker has, with its dark bezel. */
   .hero__plate {
     position: absolute;
@@ -138,6 +202,9 @@
     bottom: 1rem;
     display: grid;
     gap: 0.2rem;
+    /* The longest line has 22 characters: the display keeps its size whatever it says. */
+    box-sizing: content-box;
+    min-width: calc(22 * (1ch + 0.04em));
     padding: 0.6rem 0.85rem 0.55rem;
     border-radius: 7px;
     background: var(--lcd);
@@ -174,6 +241,16 @@
     .hero__plate {
       animation: hero-rise 0.8s var(--ease-out) 0.35s both;
     }
+    /* A character display writes from left to right, one cell at a time. */
+    .hero__plate[data-fresh] {
+      animation: none;
+    }
+    .hero__plate[data-fresh] span {
+      animation: hero-write 0.45s steps(22) 0.05s both;
+    }
+    .hero__plate[data-fresh] span + span {
+      animation-delay: 0.3s;
+    }
     /* Letters settle back slowly after the pointer leaves (see useProximityType). */
     .hero__name [data-ch] {
       transition: font-variation-settings 0.5s var(--ease-out);
@@ -182,6 +259,11 @@
   @keyframes hero-rise {
     from {
       transform: translateY(0.3em);
+    }
+  }
+  @keyframes hero-write {
+    from {
+      clip-path: inset(0 100% 0 0);
     }
   }
   @keyframes hero-door {
@@ -205,6 +287,7 @@
     }
     .hero__visual {
       order: -1;
+      --spin-rise: -10cqh;
       width: min(80vw, 21rem);
       aspect-ratio: 1 / 1;
       justify-self: start;
@@ -218,6 +301,16 @@
       bottom: 0.7rem;
       padding: 0.45rem 0.65rem 0.42rem;
       font-size: 0.82rem;
+    }
+    .hero__turns {
+      right: 0.7rem;
+      bottom: 0.7rem;
+    }
+  }
+  @media print {
+    .hero__photo,
+    .hero__turns {
+      display: none;
     }
   }
 

@@ -1,0 +1,121 @@
+/* A pile of printed photos (PhotoPile.tsx). Each one keeps its own shape; GSAP places and moves them. */
+@layer components {
+  .pile {
+    /* A pile with only wide photos needs less height: --slim is the shape of its narrowest one. */
+    --pile-h: min(74vw, 24rem, calc(80vw / var(--slim) + 2.5rem));
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 1.1rem;
+    min-width: 0;
+    margin: 0;
+  }
+  .pile__box {
+    display: grid;
+    place-items: center;
+    height: var(--pile-h);
+  }
+  .pile__print {
+    grid-area: 1 / 1;
+    width: min(92%, calc(var(--pile-h) * 0.94 * var(--ratio)));
+    padding: 0.5rem;
+    border-radius: 6px;
+    background: #f7f8fa;
+    box-shadow:
+      0 0 0 1px rgb(14 16 20 / 0.08),
+      0 1rem 2rem -0.9rem rgb(0 0 0 / 0.5);
+    will-change: transform;
+  }
+  .pile__print:not([inert]) {
+    cursor: grab;
+    /* The page still scrolls with a finger on the photo: only sideways moves belong to it. */
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .pile__print[data-drag] {
+    cursor: grabbing;
+  }
+  .pile__print img,
+  .pile__print video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    border-radius: 2px;
+    background: #d9dce2;
+    pointer-events: none;
+  }
+  .pile__caption {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--step--1);
+    font-weight: 560;
+    line-height: 1.35;
+  }
+  .pile__next {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+    border-radius: var(--r-pill);
+    font-weight: 640;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+  .pile__next:hover {
+    background: color-mix(in oklab, currentColor 12%, transparent);
+  }
+  .pile__next:active {
+    transform: scale(0.97);
+  }
+  .pile__next:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .pile__next svg {
+    transition: rotate var(--dur-3) var(--ease-out);
+  }
+  .pile__next:hover svg {
+    rotate: 180deg;
+  }
+
+  @media (min-width: 900px) {
+    .pile {
+      --pile-h: 24rem;
+    }
+  }
+  @media (min-width: 900px) and (min-height: 600px) {
+    .pile {
+      /* The folder's height, less its padding and the line under the photos. */
+      --pile-h: calc(clamp(29rem, 100dvh - var(--nav-h) - var(--tab-h) - 2.75rem, 44rem) - 2 * clamp(1.25rem, 2.4vw, 2.25rem) - 4rem);
+    }
+  }
+
+  /* On paper there is nothing to turn: the photos go side by side. */
+  @media print {
+    .pile__box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4cm;
+      height: auto;
+    }
+    /* The place in the pile, and the wait to be dealt, are written on the element. */
+    .pile__print {
+      position: static;
+      width: 5cm;
+      box-shadow: none;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .pile__caption,
+    .pile__print .clip__button {
+      display: none;
+    }
+  }
+}
