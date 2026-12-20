@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { Barbell, GameController, SoccerBall } from '@phosphor-icons/react'
 import { clampToBoard, isTap } from '../../lib/fx'
-import { confetti, explode, launch, step, type Particle } from '../../lib/celebrate'
+import { BOCA_GOLD, confetti, explode, launch, step, type Particle } from '../../lib/celebrate'
 import { prefersReducedMotion } from '../../lib/motion'
 
 /*
@@ -275,7 +275,11 @@ function celebrate() {
         ctx.translate(p.x, p.y)
         ctx.rotate(p.angle)
         ctx.globalAlpha = Math.min(1, p.life)
-        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2)
+        // The flag: three bands of the same height, on a 4:3 cloth.
+        const band = p.size / 4
+        ctx.fillRect(-p.size / 2, -band * 1.5, p.size, band * 3)
+        ctx.fillStyle = BOCA_GOLD
+        ctx.fillRect(-p.size / 2, -band / 2, p.size, band)
         ctx.restore()
       } else {
         ctx.globalAlpha = p.kind === 'spark' ? Math.min(1, p.life * 1.4) : 1

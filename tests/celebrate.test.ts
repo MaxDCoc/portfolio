@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOCA_BLUES, BOCA_COLORS, confetti, explode, launch, step } from '../src/lib/celebrate'
+import { BOCA_BLUE, BOCA_GOLD, confetti, explode, launch, step } from '../src/lib/celebrate'
 import { isTap } from '../src/lib/fx'
 import { UI } from '../src/content/ui'
 
@@ -34,20 +34,27 @@ describe('stickers: every sticker has a story', () => {
 describe('Boca celebration: rockets and confetti in blue and gold', () => {
   const view = { w: 1200, h: 800 }
 
-  it('only uses the club colours', () => {
+  it('uses the two colours of the flag Max gave, and no other', () => {
+    expect([BOCA_BLUE, BOCA_GOLD]).toEqual(['#0000ff', '#ffc000'])
     const r = seq()
     const all = [...launch(view, 5, r), ...confetti(view, 80, r), ...explode({ x: 600, y: 200 }, 40, r)]
     expect(all.length).toBe(125)
-    for (const p of all) expect(BOCA_COLORS).toContain(p.color)
+    for (const p of all) expect([BOCA_BLUE, BOCA_GOLD]).toContain(p.color)
   })
 
   it('is mostly blue, with gold as the accent', () => {
     const r = seq()
-    const blues: readonly string[] = BOCA_BLUES
-    for (const burst of [confetti(view, 400, r), explode({ x: 600, y: 200 }, 400, r), launch(view, 5, r)]) {
-      const blue = burst.filter((p) => blues.includes(p.color)).length / burst.length
+    for (const burst of [explode({ x: 600, y: 200 }, 400, r), launch(view, 5, r)]) {
+      const blue = burst.filter((p) => p.color === BOCA_BLUE).length / burst.length
       expect(blue).toBeGreaterThan(0.7)
       expect(blue).toBeLessThan(0.9)
+    }
+  })
+
+  it('makes every piece of confetti a blue flag, big enough for its gold band to show', () => {
+    for (const p of confetti(view, 100, seq())) {
+      expect(p.color).toBe(BOCA_BLUE)
+      expect(p.size).toBeGreaterThanOrEqual(9)
     }
   })
 

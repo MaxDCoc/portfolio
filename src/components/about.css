@@ -67,15 +67,48 @@
     text-wrap: pretty;
   }
 
-  /* Easter egg: the page turns Boca blue for a moment, with gold only on top of the blue. */
+  /*
+   * Easter egg: for a moment the page wears the two colours of the club's flag (the same two are in
+   * lib/celebrate.ts), blue in front and gold on top of it. That blue cannot be read on something
+   * dark, so there the words and the small marks turn gold.
+   */
+  :root {
+    --boca-blue: #0000ff;
+    --boca-gold: #ffc000;
+    --boca-flag: linear-gradient(var(--boca-blue) 33.4%, var(--boca-gold) 33.4% 66.6%, var(--boca-blue) 66.6%);
+  }
   :root[data-boca='on'] {
-    --accent: #2061b6;
-    --accent-press: #174c92;
-    --on-accent: #ffdf80;
-    --accent-text: #7fb2ff;
+    --accent: var(--boca-blue);
+    --accent-press: #0000c8;
+    --on-accent: var(--boca-gold);
+    --accent-text: var(--boca-gold);
   }
   :root[data-theme='light'][data-boca='on'] {
-    --accent-text: #0a3d91;
+    --accent-text: var(--boca-blue);
+  }
+  :root[data-boca='on'] :focus-visible {
+    outline-color: var(--accent-text);
+  }
+  :root[data-boca='on'] .feat__card[data-surface='plate'] {
+    --card-accent: var(--boca-gold);
+  }
+  :root[data-theme='light'][data-boca='on'] .sticker--icon {
+    color: var(--boca-gold);
+  }
+  :root[data-boca='on'] .feat__card[data-surface='plate'][data-tone='light'] {
+    --card-accent: var(--boca-blue);
+  }
+  /* The door behind the photo is the flag, and so is the notice: its words sit on the gold band. */
+  :root[data-boca='on'] .hero__door {
+    background: var(--boca-flag);
+  }
+  :root[data-boca='on'] .toast {
+    padding-block: 1.5em;
+    border-radius: 10px;
+    background: var(--boca-flag);
+    color: var(--boca-blue);
+    font-weight: 700;
+    line-height: 1.5;
   }
 
   @media (min-width: 900px) {

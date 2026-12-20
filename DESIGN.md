@@ -99,7 +99,7 @@ Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido de
 
 - **Por qué.** El muro de stickers solo se arrastraba y no le contaba nada a nadie. Además estaba oculto para lectores de pantalla.
 - **Qué hace ahora.** Arrastrar sigue igual. Un toque (o Enter con el teclado) abre una tarjetita con el dato detrás de cada sticker; los tres íconos también tienen el suyo. Se cierra con Escape, tocando afuera o arrastrando. Cada dato sale de textos que ya estaban en el sitio (Sobre mí, la trayectoria y LockIT!).
-- **Dale Boca.** No tiene tarjeta: tira cohetes que explotan y confeti sobre toda la página, con el azul al frente y el dorado como acento (una pieza de cada cinco), y prende el huevo de Pascua de Boca. Es un canvas que se borra solo al terminar. Con movimiento reducido no hay animación, solo el aviso y el acento azul, con dorado encima.
+- **Dale Boca.** No tiene tarjeta: tira cohetes que explotan y confeti sobre toda la página, y prende el huevo de Pascua de Boca. Los dos colores son los exactos de la bandera que pasó Max, azul `#0000ff` y dorado `#ffc000`: cada papelito es una banderita, el aviso y la puerta detrás de la foto llevan las tres franjas, y todo lo que era naranja pasa a azul con dorado encima. Sobre fondos oscuros ese azul no se lee (2,2:1), así que ahí las palabras y las marcas chicas van en dorado. Es un canvas que se borra solo al terminar. Con movimiento reducido no hay animación, solo el aviso y los colores.
 - **Accesibilidad.** Cada sticker es un botón con `aria-expanded`, y la tarjeta es una región `status` que se lee al abrirse.
 
 ## 16. Logo nuevo: la estrella MHC (14 de diciembre de 2026)

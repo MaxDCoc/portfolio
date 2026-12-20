@@ -1,13 +1,13 @@
 /**
  * The Boca sticker's celebration: rockets that climb and burst into sparks, and confetti that
- * falls from the top, all in the club's colours: blue leads and gold is the accent. Pure particle maths, so it can be tested;
- * the sticker wall owns the canvas and the animation frame.
+ * falls from the top, all in the two colours of the club's flag: blue leads and gold is the accent.
+ * Pure particle maths, so it can be tested; the sticker wall owns the canvas and the animation frame.
  */
 
-export const BOCA_BLUES = ['#103f79', '#2f6fc4', '#4f92ee'] as const
-const BOCA_GOLDS = ['#f3b229', '#ffd35c'] as const
-export const BOCA_COLORS = [...BOCA_BLUES, ...BOCA_GOLDS] as const
-type Color = (typeof BOCA_COLORS)[number]
+/** The exact colours of the flag Max gave. about.css has the same two for the page. */
+export const BOCA_BLUE = '#0000ff'
+export const BOCA_GOLD = '#ffc000'
+type Color = typeof BOCA_BLUE | typeof BOCA_GOLD
 
 export interface Particle {
   kind: 'rocket' | 'spark' | 'confetti'
@@ -26,10 +26,7 @@ export interface Particle {
 type Rand = () => number
 /** Gold shines far more than blue on either theme, so one piece in five is already plenty. */
 const GOLD_SHARE = 0.2
-const pick = (r: Rand): Color => {
-  const set: readonly Color[] = r() < GOLD_SHARE ? BOCA_GOLDS : BOCA_BLUES
-  return set[Math.floor(r() * set.length) % set.length]
-}
+const pick = (r: Rand): Color => (r() < GOLD_SHARE ? BOCA_GOLD : BOCA_BLUE)
 const between = (r: Rand, lo: number, hi: number) => lo + r() * (hi - lo)
 
 const GRAVITY = { rocket: 380, spark: 260, confetti: 300 }
@@ -47,7 +44,7 @@ export function launch(view: { w: number; h: number }, n: number, r: Rand = Math
     vy: -Math.sqrt(2 * GRAVITY.rocket * view.h * between(r, 0.55, 0.8)),
     life: 3,
     // One gold rocket among the blue ones.
-    color: i % 5 === 2 ? '#f3b229' : '#4f92ee',
+    color: i % 5 === 2 ? BOCA_GOLD : BOCA_BLUE,
     size: 3,
     angle: 0,
     spin: 0,
@@ -74,7 +71,7 @@ export function explode(at: { x: number; y: number }, n: number, r: Rand = Math.
   })
 }
 
-/** Confetti strips that start just above the screen. */
+/** Confetti that starts just above the screen: every piece is a small flag, blue with a gold band. */
 export function confetti(view: { w: number; h: number }, n: number, r: Rand = Math.random): Particle[] {
   return Array.from({ length: n }, () => ({
     kind: 'confetti' as const,
@@ -83,8 +80,8 @@ export function confetti(view: { w: number; h: number }, n: number, r: Rand = Ma
     vx: between(r, -60, 60),
     vy: between(r, 60, 180),
     life: between(r, 3.5, 5),
-    color: pick(r),
-    size: between(r, 6, 11),
+    color: BOCA_BLUE,
+    size: between(r, 9, 17),
     angle: between(r, 0, Math.PI * 2),
     spin: between(r, -8, 8),
   }))

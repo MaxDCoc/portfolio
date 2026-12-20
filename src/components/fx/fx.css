@@ -234,8 +234,8 @@
   }
   /* The one sticker in club colours, next to the Boca easter egg above it. */
   .sticker[data-tone='boca'] {
-    background: #103f79;
-    color: #f3b229;
+    background: var(--boca-blue);
+    color: var(--boca-gold);
   }
   .sticker[data-dot] {
     font-family: var(--font-dot);
