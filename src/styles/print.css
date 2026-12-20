@@ -36,6 +36,7 @@
     .toast,
     .palette,
     .peek,
+    .sq,
     .stage__pin,
     .stage__doors,
     .stage__hint,
@@ -48,6 +49,11 @@
     .cform > :not(.cform__actions),
     .cform__actions .btn {
       display: none !important;
+    }
+
+    /* Without the squirrel there is no need for its room. */
+    .locker {
+      margin-top: 1.5rem !important;
     }
 
     /* Content that scroll or motion would reveal is printed in its final state. */

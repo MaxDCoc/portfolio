@@ -1,0 +1,30 @@
+@layer components {
+  /* The squirrel of LockIT!, in the colours of its brand manual. It stands behind the form, so its bottom edge is the form's top. */
+  .sq {
+    --sq-body: #392f5a;
+    --sq-line: #fff8f0;
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3.5rem);
+    bottom: 100%;
+    width: var(--sq-w);
+    height: auto;
+    aspect-ratio: 94.45 / 80;
+    overflow: visible;
+    fill: none;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .sq__cut {
+    fill: var(--sq-body);
+    stroke: var(--sq-body);
+    stroke-width: 6;
+  }
+  .sq__line {
+    fill: var(--sq-body);
+    stroke: var(--sq-line);
+    stroke-width: 1.42;
+  }
+  .sq__mark {
+    fill: var(--sq-line);
+  }
+}

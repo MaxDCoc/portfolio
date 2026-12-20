@@ -1,4 +1,8 @@
 @layer components {
+  .contact {
+    /* The squirrel that peeks over the form. */
+    --sq-w: min(62vw, 18rem);
+  }
   .contact__title {
     max-width: 12ch;
     font-size: clamp(3rem, 1.4rem + 7.2vw, 8.5rem);
@@ -10,7 +14,8 @@
   /* The locker: a dark compartment with the form inside and an orange door on a left hinge. */
   .locker {
     position: relative;
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    /* On a narrow screen the squirrel gets its own room between the text and the form. */
+    margin-top: calc(1.25rem + var(--sq-w) * 80 / 94.45);
     border-radius: var(--r-card);
     perspective: 1800px;
   }
@@ -284,6 +289,16 @@
   }
 
   @media (min-width: 900px) {
+    /* Here it takes the empty side of the title, so the page is not longer for it. */
+    .contact {
+      --sq-w: min(34vw, 31rem);
+    }
+    .locker {
+      margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    }
+    .contact .lead {
+      max-width: min(52ch, 100% - var(--sq-w) - 6rem);
+    }
     .contact__cols {
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
     }

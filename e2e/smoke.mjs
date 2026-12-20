@@ -538,6 +538,46 @@ for (const [label, path, size, sentText] of [
   await page.waitForTimeout(2000)
   await shot('form')
 
+  // The squirrel of LockIT! comes up behind the form, clear of the text.
+  const squirrel = () =>
+    page.evaluate(() => {
+      const rect = (el) => el.getBoundingClientRect()
+      const sq = document.querySelector('.sq')
+      if (!sq) return null
+      const edge = rect(document.querySelector('.locker')).top
+      const body = rect(sq.querySelector('.sq__cut'))
+      const text = [...document.querySelectorAll('.contact__title, .contact .lead')].map((el) => {
+        const range = document.createRange()
+        range.selectNodeContents(el)
+        return rect(range)
+      })
+      const hits = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+      const [face, eyes] = ['.sq__face', '.sq__eyes'].map((s) => new DOMMatrix(getComputedStyle(sq.querySelector(s)).transform))
+      return {
+        up: edge - body.top > rect(sq).height * 0.85,
+        clear: !text.some((t) => hits(t, body)),
+        hidden: sq.getAttribute('aria-hidden') === 'true' && getComputedStyle(sq).pointerEvents === 'none',
+        seen: body.top >= document.querySelector('.nav').getBoundingClientRect().bottom - rect(sq).height * 0.3 && edge <= window.innerHeight,
+        look: { x: face.e + eyes.e, y: face.f + eyes.f },
+      }
+    })
+  await page.waitForTimeout(2200)
+  const peek = await squirrel()
+  check(`contact (${label}): the squirrel comes up, clear of the text`, peek?.up && peek.clear && peek.hidden, JSON.stringify(peek))
+  if (size.width === undefined) {
+    const looks = []
+    for (const x of [40, 1400]) {
+      await page.mouse.move(x, 450)
+      await page.waitForTimeout(700)
+      looks.push((await squirrel()).look.x)
+    }
+    check(`contact (${label}): its eyes follow the pointer`, looks[0] < -1 && looks[1] > 0.8, looks.join(' '))
+  }
+  await field('message').focus()
+  await page.waitForTimeout(700)
+  const reading = await squirrel()
+  check(`contact (${label}): it looks at the field being written in`, reading.look.y > 1, JSON.stringify(reading.look))
+
   await button.click()
   const empty = await page.evaluate(() => ({
     errors: document.querySelectorAll('.cform__error').length,
@@ -606,6 +646,8 @@ for (const [label, path, size, sentText] of [
   })
   check(`contact (${label}): the confirmation is on the screen, clear of the navigation`, inView)
   check(`contact (${label}): a double click sends once, with an empty trap`, posted.length === before + 1 && posted.at(-1).website2 === '' && posted.at(-1).name === 'Ada Lovelace', `sent=${posted.length - before}`)
+  const party = await squirrel()
+  check(`contact (${label}): the squirrel is seen over the thanks`, party.up && party.seen, JSON.stringify(party))
   const doorIssues = await violations()
   check(`contact (${label}): a11y with the door shut`, doorIssues === '', doorIssues)
   await shot('sent')
@@ -618,6 +660,21 @@ for (const [label, path, size, sentText] of [
   // The browser itself logs the 502 this test asked for.
   const real = errors.filter((e) => !e.includes('502'))
   check(`contact (${label}): no sideways scroll, no console errors`, overflow <= 1 && real.length === 0, `overflow=${overflow} ${real.slice(0, 2).join(' | ')}`)
+  await context.close()
+}
+
+{
+  const { page, context } = await open('/', { reducedMotion: 'reduce' })
+  await page.locator('.locker').scrollIntoViewIfNeeded()
+  await page.locator('.sq').waitFor({ state: 'attached', timeout: 8000 })
+  await page.mouse.move(40, 300)
+  await page.waitForTimeout(500)
+  const still = await page.evaluate(() => {
+    const top = (s) => document.querySelector(s).getBoundingClientRect().top
+    const style = (s) => getComputedStyle(document.querySelector(s))
+    return { up: top('.locker') - top('.sq__cut') > 200, look: [style('.sq__face').transform, style('.sq__eyes').transform].join() }
+  })
+  check('reduced motion: the squirrel is there and stays still', still.up && still.look === 'none,none', JSON.stringify(still))
   await context.close()
 }
 

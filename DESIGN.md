@@ -75,6 +75,18 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
 
+## 20. La ardilla de LockIT! en Contacto (20 de diciembre de 2026)
+
+Pedido de Max: un personaje como el que se asoma entre las secciones de zuppo.webflow.io, pero con la cara de la ardilla de LockIT! vista de frente.
+
+- **De dónde sale.** Son los trazos y los colores del manual de marca, en sus proporciones (el manual marca como mal uso deformarla) y sin agregados. De Zuppo se tomó la idea, no el dibujo.
+- **Lo que se sacó.** La primera versión tenía brazos, pupilas y parpadeo, como el personaje de Zuppo. No convenció: Max pidió el estilo original y que los ojos solo se movieran.
+- **Dónde va.** Detrás del formulario, a la derecha de "Abierto a trabajo remoto.". Ese lado estaba vacío, así que en pantallas de 900 px o más la página no se alarga. En pantallas más angostas tiene su propio lugar entre el texto y el formulario.
+- **Para qué está.** Acompaña al formulario. Se asoma cuando se abre la puerta y mira hacia el formulario hasta que hay un puntero que seguir: gira la cara, y los ojos un poco más que el resto. Cuando alguien entra en un campo, mira ese campo. Si el mensaje sale, da unos saltitos.
+- **Al enviar.** La página sube hasta donde se ven juntos la ardilla y el agradecimiento. Si no entran los dos, gana el agradecimiento (`thanksScroll` en `src/lib/gaze.ts`).
+- **Accesibilidad.** Es decoración: está oculta para los lectores de pantalla, no recibe clics y lo que festeja ya lo dice el cartel. Con movimiento reducido aparece quieta, sin saltar ni seguir el puntero. No se imprime.
+- **Peso.** Se descarga recién cuando se abre la puerta (unos 3 KB gzip). Si no llega, el formulario funciona igual. El puntero solo se escucha mientras la ardilla está a la vista.
+
 ## 19. Videos de los proyectos (20 de diciembre de 2026)
 
 Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido del proyecto real, en su tarjeta y en su página. Empezó por La Fabiana como piloto; después se sumaron VoltCare, Faro, carpincho, SUSI, Climax, Subastas, LockIT!, DataLeak y DeployFlow.

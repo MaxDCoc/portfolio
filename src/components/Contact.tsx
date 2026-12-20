@@ -1,16 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowUp, Copy, DownloadSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { SITE } from '../content/site'
 import { useI18n } from '../lib/i18n'
 import type { Draft } from '../lib/contact'
 import { fill, relativeTime, localTime } from '../lib/format'
+import { thanksScroll } from '../lib/gaze'
 import { ACTIVITY_SNAPSHOT, fetchActivity, type RepoActivity } from '../lib/github'
-import { ScrollTrigger, scrollToId, scrollToY } from '../lib/smooth'
+import { ScrollTrigger, scrollToY } from '../lib/smooth'
 import { prefersReducedMotion } from '../lib/motion'
 import { ContactForm } from './ContactForm'
 import { RevealText } from './Reveal'
 import { toast } from './Toaster'
 import './contact.css'
+
+// Only decoration, so it loads when the door opens, and if it never arrives the form works the same.
+const Squirrel = lazy(() => import('./Squirrel').catch(() => ({ default: () => null })))
 
 function copyEmail(message: string) {
   navigator.clipboard
@@ -45,9 +49,19 @@ export function Contact() {
   useEffect(() => {
     if (!sent) return
     thanksRef.current?.focus({ preventScroll: true })
-    // On a phone the send button is a screen below the LCD that says it was sent.
-    const top = lockerRef.current?.getBoundingClientRect().top ?? 0
-    if (top < parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) scrollToId('contact-locker')
+    // On a phone the send button is a screen below the LCD that says it was sent. Going up, the squirrel fits too.
+    const locker = lockerRef.current
+    if (!locker) return
+    const top = (el: Element) => el.getBoundingClientRect().top + window.scrollY
+    const thanks = thanksRef.current
+    const target = thanksScroll({
+      top: top(locker.querySelector('.sq') ?? locker),
+      // Measured on the layout: the door is still turning.
+      bottom: top(locker) + (thanks ? thanks.offsetTop + thanks.offsetHeight : 0) + 24,
+      viewport: window.innerHeight,
+      nav: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
+    })
+    if (window.scrollY > target) scrollToY(target)
   }, [sent])
   const writeAnother = () => {
     setSent(null)
@@ -89,6 +103,11 @@ export function Contact() {
               </div>
             </ContactForm>
           </div>
+          {open && (
+            <Suspense fallback={null}>
+              <Squirrel happy={sent !== null} />
+            </Suspense>
+          )}
           {/* The door is decoration until a message goes out: then it shuts and says so. */}
           <div className="locker__door" aria-hidden={sent ? undefined : true} data-sent={sent !== null}>
             <span className="locker__lcd dot">{sent ? f.sent : f.open}</span>
