@@ -77,7 +77,7 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 
 ## 19. Videos de los proyectos (20 de diciembre de 2026)
 
-Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido del proyecto real, en su tarjeta y en su página. Empezó por La Fabiana como piloto; después se sumaron VoltCare, Faro, carpincho, SUSI, Climax, Subastas y LockIT!.
+Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido del proyecto real, en su tarjeta y en su página. Empezó por La Fabiana como piloto; después se sumaron VoltCare, Faro, carpincho, SUSI, Climax, Subastas, LockIT!, DataLeak y DeployFlow.
 
 - **Cuándo se ve.** Con mouse o teclado, al entrar en la tarjeta, y da vueltas mientras siga ahí. En el celular se reproduce una vez en la tarjeta que cruza el medio de la pantalla. La vista previa animada sigue siendo el estado de reposo.
 - **La vista previa se repite.** Max no quería que los videos se comieran la animación de cada cuadrito. Las tarjetas a la vista se turnan para volver a hacerla: cada una descansa al menos 14 segundos, entre el arranque de dos pasan al menos 5 y nunca se mueven dos a la vez. Mientras hay un video abierto las demás esperan, y al cerrarse esa tarjeta repite la suya. Con movimiento reducido no se repite nada. La regla está en `src/lib/turns.ts`, con sus tests.
@@ -87,7 +87,8 @@ Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido de
 - **Cuándo no.** Con movimiento reducido o ahorro de datos no hay video en las tarjetas, y en las páginas queda su último cuadro con un botón para verlo. Nada se descarga hasta que alguien se queda en la tarjeta, y la vista previa no se va hasta que el video está corriendo.
 - **Cómo se graba.** `npm run clips` abre el proyecto real y lo filma cuadro por cuadro con un reloj falso, así sale fluido en cualquier máquina. Solo se muestra lo que el proyecto hace de verdad. Para sumar otro hace falta un guion en `scripts/clips.mjs`, donde dice qué tiene que estar corriendo, y su nota en `src/content/clips.ts`; la tarjeta lo encuentra por el nombre del archivo. VoltCare es un reporte de Power BI, así que sale de una grabación de pantalla de Max (`film`, en la carpeta `FILMS`).
 - **Qué es inventado.** Los clientes de Climax, el paquete de LockIT! y quienes pujan en Subastas. En LockIT! también se simula la respuesta del locker, porque la placa no estaba conectada. Nunca se graba con datos de clientes reales.
-- **Los que faltan.** CrowdWisdom (su página necesita archivos de datos que no están en el repositorio), DeployFlow (pide unos ocho contenedores a la vez), ChePrecio (es una app de celular) y DataLeak (son notebooks, no tiene interfaz).
+- **Qué se repite o se simula.** En DataLeak la página, el modelo de demanda y sus datos son los reales; los planes del asistente son los que dio el modelo en la evaluación del proyecto (A02 y A07), servidos por un programa local para no gastar el cupo de nadie. Corre sobre una copia, sin los chats guardados. DeployFlow se graba en el modo simulado de su propio panel, pensado para una máquina sin Docker. Las dos cosas están dichas debajo de cada video.
+- **Los que faltan.** CrowdWisdom (su página necesita archivos de datos que no están en el repositorio) y ChePrecio (es una app de celular).
 - **Peso.** Hasta 700 KB por clip, con una prueba que lo controla. Van de 75 KB (carpincho) a 603 KB (LockIT!).
 
 ## 18. Formulario de contacto (19 de diciembre de 2026)

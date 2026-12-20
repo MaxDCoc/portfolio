@@ -45,6 +45,20 @@ export const CLIP_NOTES: Partial<Record<ProjectSlug, ClipNote>> = {
       'Los últimos segundos de una subasta de prueba: las pujas compiten, la pantalla se actualiza en vivo y Redis la cierra cuando se acaba el tiempo.',
     ),
   },
+  dataleak: {
+    size: [440, 396],
+    note: l(
+      'The real page of the agent: it measures how much more people search in Corrientes than its supply explains, and a task waits until a person approves it. The plans are the ones the model gave in the evaluation of the project, repeated for the video.',
+      'La página real del agente: mide cuánto más se busca en Corrientes de lo que explica su oferta, y una tarea espera hasta que una persona la aprueba. Los planes son los que dio el modelo en la evaluación del proyecto, repetidos para el video.',
+    ),
+  },
+  deployflow: {
+    size: [700, 464],
+    note: l(
+      'The dashboard of the project: thirty requests arrive at once, the queue fills up and the workers go from one to three. It runs in its simulated mode, which plays the system in the browser without Docker.',
+      'El panel del proyecto: llegan treinta pedidos juntos, la cola se llena y los workers pasan de uno a tres. Corre en su modo simulado, que reproduce el sistema en el navegador sin Docker.',
+    ),
+  },
   susi: {
     size: [620, 428],
     note: l(

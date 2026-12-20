@@ -401,7 +401,7 @@ for (const [label, path, theme] of [
     })
   const show = (page, q) => page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), q)
 
-  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho']) {
+  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho', 'dataleak', 'deployflow']) {
     const { page, context, errors } = await open(`/work/${slug}`)
     await show(page, '.clip')
     await page.waitForTimeout(2500)

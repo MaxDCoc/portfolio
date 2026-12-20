@@ -214,9 +214,10 @@ async function poster(slug) {
 
 async function record(browser, slug, clip) {
   // `skip` leaves out that many pixels at the top: a fixed bar would take the part of a card that shows.
+  // `below` does the same at the bottom.
   const { width, height } = clip.viewport
-  const skip = clip.skip ?? 0
-  const context = await browser.newContext({ viewport: { width, height: height + skip }, deviceScaleFactor: 2, locale: clip.locale, colorScheme: clip.scheme })
+  const { skip = 0, below = 0 } = clip
+  const context = await browser.newContext({ viewport: { width, height: height + skip + below }, deviceScaleFactor: 2, locale: clip.locale, colorScheme: clip.scheme })
   if (clip.storage) await context.addInitScript((items) => Object.entries(items).forEach(([k, v]) => localStorage.setItem(k, v)), clip.storage)
   const page = await context.newPage()
   if (clip.before) await clip.before(page)

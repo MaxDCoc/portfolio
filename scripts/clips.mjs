@@ -147,6 +147,115 @@ async function lockitServer(page) {
 }
 
 export const CLIPS = {
+  /**
+   * A question to the agent, the chart that answers it, and a task that waits for a person to approve it.
+   * Needs the page of DataLeak (`python -m dataleak.agente pagina`) on port 8502, from a copy without the
+   * saved chats. The model is a local server that repeats the plans the real one gave to these two requests
+   * in the project's own evaluation (A02, there in other words, and A07).
+   */
+  dataleak: {
+    url: 'http://localhost:8502',
+    viewport: { width: 440, height: 396 },
+    skip: 56,
+    below: 46,
+    locale: 'es-AR',
+    ready: 'load',
+    async play(s) {
+      const main = s.page.locator('[data-testid="stMainBlockContainer"]')
+      // Scrolls the page's own panel until `target` is `gap` px from the top, under its bar.
+      const bring = async (target, gap, seconds) => {
+        const y = await main.evaluate((el) => {
+          while (!/auto|scroll/.test(getComputedStyle(el).overflowY)) el = el.parentElement
+          return el.scrollTop
+        })
+        await s.glide(main, y + (await target.boundingBox()).y - gap, seconds)
+      }
+      await s.until('[data-testid="stChatInput"] textarea')
+      const ask = main.locator('button', { hasText: 'En Corrientes se busca' })
+      await s.until('[data-testid="stMainBlockContainer"] button:has-text("En Corrientes se busca")')
+      await s.hold(1)
+      await bring(main.locator('text=saber del NEA').first(), 76, 0.1)
+      await s.place({ x: 350, y: 380 })
+      s.roll()
+      await s.hold(0.5)
+      await s.move(ask, 0.6)
+      await s.click()
+      await s.hold(0.25)
+      await s.until('[data-testid="stVegaLiteChart"] canvas, [data-testid="stVegaLiteChart"] svg')
+      await s.until('[data-testid="stExpander"]:has-text("Detalles de la corrida")')
+      await bring(main.locator('[data-testid="stChatMessage"]').first(), 64, 1 / 30)
+      await s.hold(0.7)
+      await bring(main.locator('[data-testid="stMetric"]').first(), 70, 0.7)
+      await s.hold(0.9)
+      const chart = main.locator('[data-testid="stVegaLiteChart"]')
+      await bring(chart, 66, 0.8)
+      await s.hold(1.2)
+      const box = s.page.locator('[data-testid="stChatInput"] textarea')
+      await s.move(box, 0.4)
+      await s.click()
+      await box.evaluate((el) => (el.spellcheck = false))
+      const order = 'Anotá una tarea para que el equipo releve el barrio Centro de Corrientes la semana que viene.'
+      for (let i = 0; i < order.length; i += 3) {
+        await s.page.keyboard.insertText(order.slice(i, i + 3))
+        await s.hold(1 / 30)
+      }
+      await s.page.keyboard.press('Enter')
+      await s.until('button:has-text("Aprobar")')
+      // The page goes down by itself to its newest message: let it finish before moving it.
+      await s.hold(0.4)
+      await bring(main.locator('text=propuesta para').last(), 78, 0.6)
+      await s.hold(0.9)
+      const name = s.page.locator('input[aria-label="Tu nombre"]').last()
+      await bring(name, 118, 0.5)
+      await s.move(name, 0.35)
+      await s.click()
+      for (const letter of 'Max') {
+        await s.page.keyboard.insertText(letter)
+        await s.hold(0.1)
+      }
+      await s.page.keyboard.press('Tab')
+      const approve = s.page.locator('button', { hasText: 'Aprobar' }).last()
+      await s.move(approve, 0.45)
+      await s.click()
+      await s.until('text=Aprobada por Max')
+      await s.hold(1.2)
+      // Ends on the chart, which is also the still.
+      await bring(chart, 66, 0.9)
+      await s.hold(0.4)
+    },
+  },
+
+  /**
+   * Thirty requests at once: the API answers them all, the queue fills up and the workers go from one to
+   * three. Needs the dashboard of DeployFlow (lab2/services/web, built) on port 5181. Its own simulated
+   * mode, made for a machine without Docker, plays the system in the browser.
+   */
+  deployflow: {
+    url: 'http://localhost:5181',
+    viewport: { width: 700, height: 464 },
+    crf: 28,
+    locale: 'es-AR',
+    before: (page) => page.route('**/api/**', (route) => route.fulfill({ status: 404 })),
+    async play(s) {
+      const button = (name) => s.page.locator('.layout button', { hasText: name })
+      await button('Escalar workers').click()
+      await button('Ver todo en vivo').click()
+      const launch = button('Lanzar 30 pipelines')
+      await s.hold(0.5)
+      await s.jump((await launch.evaluate((el) => el.getBoundingClientRect().top + scrollY)) - 150)
+      await s.place({ x: 520, y: 380 })
+      s.roll()
+      await s.hold(0.3)
+      await s.move(launch, 0.6)
+      await s.click()
+      await s.scroll((await s.top('.diagram-wrap')) + 28, 0.7, { x: 660, y: 432 })
+      await s.hold(2.6)
+      // The buttons that scale the workers are in the script of the demo, above what the clip shows.
+      await button(/^3$/).evaluate((el) => el.click())
+      await s.hold(5)
+    },
+  },
+
   /** The cost line gives its values month by month, the clients section opens, and the theme changes. */
   'la-fabiana': {
     url: 'https://dashboard-la-fabiana.vercel.app',
