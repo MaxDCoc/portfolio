@@ -15,6 +15,7 @@
     "test": "vitest run",
     "assets": "node scripts/optimize-assets.mjs",
     "posters": "node scripts/capture-posters.mjs",
+    "clips": "node scripts/record-clips.mjs",
     "og": "node scripts/make-og.mjs",
     "icons": "node scripts/make-icons.mjs",
     "e2e": "node e2e/smoke.mjs"

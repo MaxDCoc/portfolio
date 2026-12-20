@@ -27,8 +27,8 @@ const browser = await chromium.launch({
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 
-async function open(path, { theme = 'dark', width = 1440, height = 900, locale = 'en-US', reducedMotion = 'no-preference' } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, locale, reducedMotion })
+async function open(path, { theme = 'dark', width = 1440, height = 900, locale = 'en-US', reducedMotion = 'no-preference', touch = false } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, locale, reducedMotion, hasTouch: touch, isMobile: touch })
   await context.addInitScript(
     ([t, l]) => {
       try {
@@ -316,6 +316,80 @@ for (const [label, path, theme] of [
     console.log(`      note  ${label}: ${v.id} [${v.impact}] x${v.nodes.length}`)
   }
   await context.close()
+}
+
+// ---------------------------------------------------------------- project clips
+{
+  const CARD = '.feat__card[data-slug="la-fabiana"]'
+  const clip = (page) =>
+    page.evaluate((q) => {
+      const v = document.querySelector(`${q} video`)
+      return v && { open: v.hasAttribute('data-open'), time: v.currentTime, paused: v.paused, sound: !v.muted }
+    }, CARD)
+  // On screen the card may be tilted a little, so sizes are read from the layout, before transforms.
+  const reaches = (page, sides) =>
+    page.evaluate(
+      ([q, list]) => {
+        const card = document.querySelector(q)
+        const v = card.querySelector('video')
+        const mini = v.parentElement
+        const x = mini.offsetLeft + v.offsetLeft
+        const y = mini.offsetTop + v.offsetTop
+        const gap = { left: x, top: y, right: card.offsetWidth - x - v.offsetWidth, bottom: card.offsetHeight - y - v.offsetHeight }
+        return list.every((s) => Math.abs(gap[s]) <= 1.5)
+      },
+      [CARD, sides],
+    )
+  const opened = (page) => page.waitForSelector(`${CARD} video[data-open]`, { timeout: 8000 }).then(() => true, () => false)
+
+  {
+    const { page, context, errors } = await open('/')
+    const asked = []
+    page.on('request', (r) => r.url().endsWith('.mp4') && asked.push(r.url()))
+    await page.locator(CARD).scrollIntoViewIfNeeded()
+    await page.waitForTimeout(1200)
+    check('clip: nothing is downloaded before it is wanted', asked.length === 0 && (await clip(page)) === null, asked.join())
+    await page.hover(CARD)
+    check('clip: the mouse opens it', await opened(page))
+    await page.waitForTimeout(1500)
+    const on = await clip(page)
+    check('clip: it moves, without sound', on.time > 0.5 && !on.paused && !on.sound, JSON.stringify(on))
+    check('clip: it reaches the edges of the card', await reaches(page, ['top', 'right', 'bottom']))
+    await page.screenshot({ path: 'e2e/out/clip-desktop.png' })
+    await page.mouse.move(5, 5)
+    await page.waitForTimeout(400)
+    const off = await clip(page)
+    check('clip: it closes and stops when the mouse leaves', !off.open && off.paused, JSON.stringify(off))
+    await page.locator('.feat__card[data-slug="deployflow"]').focus()
+    await page.keyboard.press('Tab')
+    check('clip: the keyboard opens it too', await opened(page))
+    check('clip: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
+    await context.close()
+  }
+  {
+    const { page, context, errors } = await open('/es/', { width: 390, height: 844, locale: 'es-AR', touch: true })
+    const centre = (q) => page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), q)
+    await centre(CARD)
+    check('clip (phone): the card in the middle of the screen plays', await opened(page))
+    await page.waitForTimeout(1500)
+    check('clip (phone): it reaches the edges of the card', await reaches(page, ['top', 'left', 'right']))
+    await page.screenshot({ path: 'e2e/out/clip-phone.png' })
+    await centre('.feat__card[data-slug="susi"]')
+    await page.waitForTimeout(500)
+    const away = await clip(page)
+    check('clip (phone): it stops once the card leaves the middle', !away.open && away.paused, JSON.stringify(away))
+    const sideways = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    check('clip (phone): no sideways scroll, no console errors', sideways <= 0 && errors.length === 0, errors.slice(0, 2).join(' | '))
+    await context.close()
+  }
+  {
+    const { page, context } = await open('/', { reducedMotion: 'reduce' })
+    await page.locator(CARD).scrollIntoViewIfNeeded()
+    await page.hover(CARD)
+    await page.waitForTimeout(800)
+    check('clip: with reduced motion the preview stays and there is no video', (await clip(page)) === null)
+    await context.close()
+  }
 }
 
 // ---------------------------------------------------------------- contact form (no message leaves this machine)

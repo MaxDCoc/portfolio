@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import { FEATURED } from '../content/projects'
 import type { Project } from '../content/types'
@@ -6,7 +6,9 @@ import type { ProjectSlug } from '../content/slugs'
 import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
 import { plateOf } from '../lib/plates'
+import { clipOf } from '../lib/clips'
 import { Mini } from './minis/Minis'
+import { ProjectClip, useCentred, useClipMode } from './ProjectClip'
 import { useTilt } from './fx/Fx'
 import './featured.css'
 
@@ -33,8 +35,15 @@ function FeaturedCard({ project }: { project: Project }) {
   // The card leans toward the pointer and a soft light follows it (Expo awards tile, CSSDA cards).
   const tilt = useTilt(5)
 
+  // Some projects also have a clip of the real thing, which takes the place of the preview.
+  const itemRef = useRef<HTMLLIElement>(null)
+  const mode = useClipMode()
+  const clip = mode === 'off' ? undefined : clipOf(slug)
+  const [held, setHeld] = useState(false)
+  const centred = useCentred(itemRef, clip !== undefined && mode === 'centre')
+
   return (
-    <li className="feat__item" style={{ gridArea: slug }}>
+    <li className="feat__item" style={{ gridArea: slug }} ref={itemRef}>
       <Link
         className="feat__card"
         to={`/work/${slug}`}
@@ -43,13 +52,26 @@ function FeaturedCard({ project }: { project: Project }) {
         data-tone={plate.tone}
         data-dotted={DOTTED.has(slug) || undefined}
         data-wide={WIDE.has(slug) || undefined}
+        data-clip={clip ? '' : undefined}
         style={{ '--plate-bg': plate.bg, '--plate-fg': plate.fg } as CSSProperties}
-        onPointerEnter={replay}
-        onFocus={replay}
-        {...tilt}
+        onPointerEnter={() => {
+          replay()
+          setHeld(true)
+        }}
+        onFocus={() => {
+          replay()
+          setHeld(true)
+        }}
+        onBlur={() => setHeld(false)}
+        onPointerMove={tilt.onPointerMove}
+        onPointerLeave={(e: PointerEvent<HTMLElement>) => {
+          tilt.onPointerLeave(e)
+          setHeld(false)
+        }}
       >
         <div className="feat__mini" aria-hidden="true">
           <Mini key={take} slug={slug} />
+          {clip && mode !== 'off' && <ProjectClip src={clip} mode={mode} wanted={mode === 'hover' ? held : centred} />}
         </div>
         <div className="feat__text">
           <h3 className="feat__title">{project.title}</h3>

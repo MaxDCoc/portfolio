@@ -18,13 +18,18 @@ export function useReducedMotion(): boolean {
   )
 }
 
+/** True when the visitor asked the browser to save data. */
+export const savesData = (): boolean =>
+  typeof navigator !== 'undefined' &&
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+
 /**
  * False on devices where a live WebGL scene would hurt more than help: data saver on, or very
  * little memory. They get the still render of the locker instead, and the page works the same.
  */
 export function canRunScene(): boolean {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  if (nav.connection?.saveData) return false
+  const nav = navigator as Navigator & { deviceMemory?: number }
+  if (savesData()) return false
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2) return false
   return true
 }
