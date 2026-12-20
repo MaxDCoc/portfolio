@@ -1,10 +1,12 @@
 /**
  * The Boca sticker's celebration: rockets that climb and burst into sparks, and confetti that
- * falls from the top, all in the club's blue and gold. Pure particle maths, so it can be tested;
+ * falls from the top, all in the club's colours: blue leads and gold is the accent. Pure particle maths, so it can be tested;
  * the sticker wall owns the canvas and the animation frame.
  */
 
-export const BOCA_COLORS = ['#103f79', '#2f6fc4', '#f3b229', '#ffd35c'] as const
+export const BOCA_BLUES = ['#103f79', '#2f6fc4', '#4f92ee'] as const
+const BOCA_GOLDS = ['#f3b229', '#ffd35c'] as const
+export const BOCA_COLORS = [...BOCA_BLUES, ...BOCA_GOLDS] as const
 type Color = (typeof BOCA_COLORS)[number]
 
 export interface Particle {
@@ -22,7 +24,12 @@ export interface Particle {
 }
 
 type Rand = () => number
-const pick = (r: Rand): Color => BOCA_COLORS[Math.floor(r() * BOCA_COLORS.length) % BOCA_COLORS.length]
+/** Gold shines far more than blue on either theme, so one piece in five is already plenty. */
+const GOLD_SHARE = 0.2
+const pick = (r: Rand): Color => {
+  const set: readonly Color[] = r() < GOLD_SHARE ? BOCA_GOLDS : BOCA_BLUES
+  return set[Math.floor(r() * set.length) % set.length]
+}
 const between = (r: Rand, lo: number, hi: number) => lo + r() * (hi - lo)
 
 const GRAVITY = { rocket: 380, spark: 260, confetti: 300 }
@@ -39,7 +46,8 @@ export function launch(view: { w: number; h: number }, n: number, r: Rand = Math
     // Enough speed to peak somewhere in the top half.
     vy: -Math.sqrt(2 * GRAVITY.rocket * view.h * between(r, 0.55, 0.8)),
     life: 3,
-    color: i % 2 ? '#f3b229' : '#2f6fc4',
+    // One gold rocket among the blue ones.
+    color: i % 5 === 2 ? '#f3b229' : '#4f92ee',
     size: 3,
     angle: 0,
     spin: 0,

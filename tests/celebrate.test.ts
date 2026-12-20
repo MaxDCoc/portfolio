@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOCA_COLORS, confetti, explode, launch, step } from '../src/lib/celebrate'
+import { BOCA_BLUES, BOCA_COLORS, confetti, explode, launch, step } from '../src/lib/celebrate'
 import { isTap } from '../src/lib/fx'
 import { UI } from '../src/content/ui'
 
@@ -39,6 +39,16 @@ describe('Boca celebration: rockets and confetti in blue and gold', () => {
     const all = [...launch(view, 5, r), ...confetti(view, 80, r), ...explode({ x: 600, y: 200 }, 40, r)]
     expect(all.length).toBe(125)
     for (const p of all) expect(BOCA_COLORS).toContain(p.color)
+  })
+
+  it('is mostly blue, with gold as the accent', () => {
+    const r = seq()
+    const blues: readonly string[] = BOCA_BLUES
+    for (const burst of [confetti(view, 400, r), explode({ x: 600, y: 200 }, 400, r), launch(view, 5, r)]) {
+      const blue = burst.filter((p) => blues.includes(p.color)).length / burst.length
+      expect(blue).toBeGreaterThan(0.7)
+      expect(blue).toBeLessThan(0.9)
+    }
   })
 
   it('fires rockets upward from the bottom edge', () => {

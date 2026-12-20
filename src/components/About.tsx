@@ -16,7 +16,7 @@ export function About() {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  // A small easter egg: the accent turns blue and gold for a few seconds.
+  // A small easter egg: the page turns Boca blue, with gold on top, for a few seconds.
   const onBoca = () => {
     const root = document.documentElement
     root.dataset.boca = 'on'

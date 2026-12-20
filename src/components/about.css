@@ -67,12 +67,12 @@
     text-wrap: pretty;
   }
 
-  /* Easter egg: Boca blue and gold for a moment */
+  /* Easter egg: the page turns Boca blue for a moment, with gold only on top of the blue. */
   :root[data-boca='on'] {
-    --accent: #f5c518;
-    --accent-press: #d8ab00;
-    --on-accent: #0a2a66;
-    --accent-text: #f5c518;
+    --accent: #2061b6;
+    --accent-press: #174c92;
+    --on-accent: #ffdf80;
+    --accent-text: #7fb2ff;
   }
   :root[data-theme='light'][data-boca='on'] {
     --accent-text: #0a3d91;

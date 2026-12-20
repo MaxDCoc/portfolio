@@ -6,8 +6,8 @@ import { prefersReducedMotion } from '../../lib/motion'
 
 /*
  * Sticker wall, taken from the LockIT! landing. Drag a sticker to move it; tap it (or press Enter)
- * to read the small story behind it. "Dale Boca" has no story: it fires rockets and confetti in
- * blue and gold. It sits below the fold in About and carries three icons, so About loads it as its
+ * to read the small story behind it. "Dale Boca" has no story: it fires rockets and confetti,
+ * mostly blue. It sits below the fold in About and carries three icons, so About loads it as its
  * own chunk. Its styles live in fx.css.
  */
 
