@@ -85,6 +85,7 @@ Max notó que la página recién se veía bien con el navegador al 90%. Su panta
 - **Celulares y tablets quedan igual:** solo aplica desde 900 px y con mouse o touchpad.
 - De paso, la barra entra bien a 900 y 1280 px, donde antes sobresalía o partía "Ctrl K" en dos.
 - **Los enlaces del menú paran donde corresponde.** Lenis ya descuenta `scroll-padding`, y el código lo descontaba otra vez: cada sección quedaba unos 145 px más abajo. El capítulo de LockIT! ahora queda entero en pantalla.
+- **Contacto va un paso más chico que el resto** (pedido de Max): título, ardilla, textos, campos y columnas bajan juntos cerca de un 20%. Al entrar desde el menú ya se ven los primeros campos. En celulares no cambia: las letras están en el mínimo cómodo para leer y los campos necesitan 16 px para que iOS no haga zoom.
 - **Saltar desde una página de proyecto llega a destino.** El scroll suave guardaba la altura de la página anterior y frenaba ahí; ahora mide la nueva antes de moverse.
 - **El menú del celular volvió a funcionar.** Frena el scroll mientras está abierto, y el salto a la sección se pedía antes de soltarlo: el menú quedaba abierto y la página no se movía.
 - **El "LockIT!" gigante se achica en ventanas bajas** hasta entrar debajo del texto. Antes tapaba los botones "Leer el caso" y "Saltar a más proyectos".

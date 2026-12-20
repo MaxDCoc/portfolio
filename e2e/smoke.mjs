@@ -325,6 +325,16 @@ for (const size of [{ width: 1280, height: 640 }, { width: 1536, height: 730 }, 
   await context.close()
 }
 
+// On a laptop the link to Contact already shows where to write.
+{
+  const { page, context } = await open('/es/', { width: 1536, height: 730 })
+  await page.locator('.nav__link', { hasText: 'Contacto' }).click()
+  await page.waitForTimeout(3500)
+  const got = await page.evaluate(() => ({ email: Math.round(document.querySelector('#contact-email').getBoundingClientRect().bottom), height: innerHeight }))
+  check('contact: the link shows the first fields on a laptop', got.email < got.height, JSON.stringify(got))
+  await context.close()
+}
+
 // From a short page to a section far down the long one, and back with the browser's button.
 {
   const { page, context } = await open('/es/', { width: 1536, height: 730 })

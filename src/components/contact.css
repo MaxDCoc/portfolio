@@ -2,6 +2,7 @@
   .contact {
     /* The squirrel that peeks over the form. */
     --sq-w: min(62vw, 18rem);
+    --inset: clamp(1.25rem, 3vw, 2.75rem);
   }
   .contact__title {
     max-width: 12ch;
@@ -20,7 +21,7 @@
     perspective: 1800px;
   }
   .locker__cavity {
-    padding: clamp(1.25rem, 3vw, 2.75rem);
+    padding: var(--inset);
     border-radius: var(--r-card);
     background: var(--bg-sunk);
     border: 1px solid var(--line-strong);
@@ -284,23 +285,101 @@
     }
     /* The whole door fits on the screen: the thanks go where the send button was. */
     .locker__thanks {
-      inset: auto 4rem clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 3vw, 2.75rem);
+      inset: auto 4rem var(--inset) var(--inset);
     }
   }
 
   @media (min-width: 900px) {
     /* Here it takes the empty side of the title, so the page is not longer for it. */
     .contact {
-      --sq-w: min(34vw, 31rem);
+      --sq-w: min(27vw, 25rem);
+      --inset: clamp(1.25rem, 2.2vw, 2rem);
     }
-    .locker {
-      margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    /* One step smaller than the other sections: the link to it shows the first fields on a laptop. */
+    .contact.section {
+      padding-top: calc(var(--section-y) * 0.72);
+      padding-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+    }
+    .contact__title {
+      font-size: clamp(3rem, 1.1rem + 5.3vw, 6.6rem);
     }
     .contact .lead {
+      margin-top: 1.15rem;
       max-width: min(52ch, 100% - var(--sq-w) - 6rem);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    }
+    .contact .h3 {
+      font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
+    }
+    .locker {
+      margin-top: clamp(2rem, 4vw, 3rem);
+    }
+    .locker__lcd {
+      font-size: 1.2rem;
+    }
+    .locker__handle {
+      height: 4.4rem;
+    }
+    .locker__email {
+      font-size: var(--step-0);
+    }
+    .cform {
+      gap: 1.15rem;
+    }
+    .cform > [role='alert']:empty {
+      margin-top: -1.15rem;
+    }
+    .cform__fields {
+      gap: 0.95rem 1.15rem;
+    }
+    .cform__field {
+      gap: 0.4rem;
+    }
+    .cform__input {
+      min-height: 2.6rem;
+      padding: 0.5rem 0.8rem;
+    }
+    textarea.cform__input {
+      min-height: 6.5rem;
+    }
+    .cform__actions .btn {
+      min-height: 2.6rem;
+      padding-inline: 1.2rem;
+    }
+    .cform__actions .btn--sm {
+      min-height: 2.25rem;
+      padding-inline: 1rem;
     }
     .contact__cols {
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+      margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+      font-size: max(14px, 0.95rem);
+    }
+    .contact__label {
+      margin-bottom: 0.75rem;
+    }
+    .contact__links {
+      gap: 0.65rem;
+    }
+    .contact__links svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    .contact__clock {
+      font-size: clamp(2.2rem, 3.6vw, 3.3rem);
+    }
+    .contact__gmt {
+      font-size: max(14px, 0.95rem);
+    }
+    .contact__repos li {
+      padding: 0.42rem 0;
+    }
+  }
+
+  /* With a mouse there is no zoom on focus to avoid, so the fields can go under 16px. */
+  @media (min-width: 900px) and (pointer: fine) {
+    .cform__input {
+      font-size: max(15px, 1rem);
     }
   }
 }
