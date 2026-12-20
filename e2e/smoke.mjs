@@ -404,6 +404,7 @@ for (const [path, width, height] of [['/es/', 1536, 730], ['/', 1280, 640], ['/e
   const { page, context } = await open('/es/', { width: 1536, height: 730 })
   await page.evaluate(() => document.querySelector('#award-huawei').scrollIntoView({ behavior: 'instant' }))
   await page.waitForTimeout(3000)
+  check('record: the regional first place has its own card', (await page.locator('.record__rest .cell--latam h3').count()) === 1)
   const top = () => page.evaluate(() => [...document.querySelectorAll('.folder[data-tone="huawei"] .pile__print')].findIndex((el) => !el.inert))
   const film = () => page.evaluate(() => !document.querySelector('.folder[data-tone="huawei"] video').paused)
   check('pile: the film of the medals plays on top', (await top()) === 0 && (await film()))

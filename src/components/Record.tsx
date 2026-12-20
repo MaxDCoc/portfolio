@@ -11,7 +11,7 @@ import './record.css'
 /**
  * The awards are a set of file folders, each with its photos inside. Scrolling files them one over
  * the other, with every tab still showing, and a tab brings its folder back. On a phone they are
- * simply one under the other. What has no photos goes below, in two cells.
+ * simply one under the other. What has no photos goes below, in three cells.
  */
 export function TrackRecord() {
   const { t } = useI18n()
@@ -32,13 +32,6 @@ export function TrackRecord() {
                 <span className="folder__stat-label">{s.label}</span>
               </div>
             ))}
-          </div>
-          <div className="folder__also">
-            <p className="folder__also-value dot">{r.latam.value}</p>
-            <div>
-              <h4>{r.latam.title}</h4>
-              <p>{r.latam.body}</p>
-            </div>
           </div>
         </>
       ),
@@ -125,7 +118,7 @@ export function TrackRecord() {
         </div>
 
         <div className="record__rest">
-          {(['research', 'cert'] as const).map((key, i) => (
+          {(['latam', 'research', 'cert'] as const).map((key, i) => (
             <Fade as="article" key={key} className={`cell cell--${key}`} delay={i * 0.06}>
               <p className="cell__num dot">{r[key].value}</p>
               <div>

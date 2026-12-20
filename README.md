@@ -40,7 +40,7 @@ Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that sh
   contact form's rules and its function, with Resend replaced by a stub, when a project clip plays, how much it weighs and that it has a still and a
   note, whose turn it is to repeat its preview, where the squirrel of the contact form looks, the order of the hero photos
   and of the piles of event photos, and that every photo exists and is described in both languages.
-- 147 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
+- 148 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
   final project gets close, the eleven featured cards in order, every toolbox group visible, the HTML served for each
   address, theme and language switching, the command palette, 404, reduced motion, print, every case rendering its
   piece, a piece that keeps its state through a language switch, no horizontal scroll on a phone (every featured

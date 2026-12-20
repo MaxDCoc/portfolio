@@ -37,7 +37,7 @@ Señales de contratación (búsquedas sobre qué mira un reclutador en ~30 segun
 2. **Sobre mí**: segunda sección, para que la información personal quede arriba. Un párrafo grande, dos columnas de texto y una ficha de cuatro datos: dónde vive, qué estudia, idiomas y qué busca.
 3. **Proyecto final, LockIT!**: capítulo propio. Abre con qué es, su parte, el equipo y el paper, un enlace al caso y otro para saltar la historia. Después, escenario fijo con el locker 3D y los 6 pasos de un toque a una puerta abierta. "LockIT!" gigante va detrás del locker.
 4. **Proyectos**: pila pegajosa de 3 casos + índice filtrable de 11 proyectos con vista previa al pasar el mouse. LockIT! no se repite acá.
-5. **Trayectoria**: cuatro carpetas con solapa que se apilan, una por premio, con una pila de fotos adentro (sección 22). Debajo, dos celdas: la beca de investigación y la certificación.
+5. **Trayectoria**: cuatro carpetas con solapa que se apilan, una por premio, con una pila de fotos adentro (sección 22). Debajo, tres celdas: el 1.º puesto en Argentina y Latinoamérica (la más fuerte), la beca de investigación y la certificación.
 6. **Herramientas**: ficha técnica con los 9 grupos a la vista, uno por fila, con logos reales (Simple Icons). Sin pestañas: se puede escanear, buscar con Ctrl+F e imprimir.
 7. **Contacto**: la puerta del locker se abre y revela el email.
 
