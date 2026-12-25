@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, type ReactN
 import { UI, type Dict } from '../content/ui'
 import { PROJECTS } from '../content/projects'
 import type { L, Lang } from '../content/types'
-import { pathFor, useRouter } from './router'
+import { landing, pathFor, useRouter } from './router'
 
 interface I18nValue {
   lang: Lang
@@ -42,16 +42,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [lang, navigate, route],
   )
 
-  // First visit from a Spanish browser lands on /es/ unless the person chose before.
+  // The bare address opens in the language the person chose before, or in the browser's the first time.
   useEffect(() => {
-    if (window.location.pathname !== '/') return
     let stored: string | null = null
     try {
       stored = localStorage.getItem('lang')
     } catch {
       /* ignore */
     }
-    if (!stored && navigator.language.toLowerCase().startsWith('es')) navigate('/es/', { replace: true })
+    const to = landing(window.location.pathname, stored, navigator.language)
+    if (to) navigate(to, { replace: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -62,7 +62,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     let description = t.meta.description
     if (route.name === 'case') {
       const p = PROJECTS[route.slug]
-      title = `${p.title} | Maximiliano Cocito`
+      title = `${p.title[lang]} | Maximiliano Cocito`
       description = p.tagline[lang]
     } else if (route.name === 'notfound') {
       title = `${t.notFound.title} | Maximiliano Cocito`

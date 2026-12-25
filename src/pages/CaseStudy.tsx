@@ -148,7 +148,7 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
             {t.caseStudy.back}
           </Link>
           <RevealText as="h1" className="case__title display">
-            {p.title}
+            {pick(p.title)}
           </RevealText>
           <p className="case__tagline">{pick(p.tagline)}</p>
 
@@ -319,7 +319,7 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
       <Link to={`/work/${next.slug}`} className="case__next">
         <span className="case__next-label">{t.caseStudy.next}</span>
         <span className="case__next-title display">
-          {next.title}
+          {pick(next.title)}
           <ArrowRight size={48} weight="bold" aria-hidden="true" />
         </span>
       </Link>

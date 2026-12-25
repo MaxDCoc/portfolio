@@ -61,7 +61,8 @@ function opening(): World {
 export default function Faro() {
   const { t, pick } = useI18n()
   const [world, setWorld] = useState(opening)
-  const [said, setSaid] = useState('')
+  // The last check, not its sentence: the sentence follows the language of the page.
+  const [last, setLast] = useState<{ m: number; event: 'opened' | 'resolved' | null; state: HealthState } | null>(null)
 
   const statusText = (s: HealthState) => pick(s.status === 'down' ? FARO.down : s.status === 'up' ? FARO.up : FARO.unknown)
   const streak = (s: HealthState) =>
@@ -71,16 +72,17 @@ export default function Faro() {
 
   const check = (m: number, ok: boolean) => {
     const next = apply(world, m, ok)
-    const name = pick(FARO.monitors[m])
-    const event = next.events[0] !== world.events[0] ? next.events[0] : null
-    const st = next.monitors[m].state
-    const k = streak(st)
+    const event = next.events[0] !== world.events[0] ? next.events[0].event : null
     setWorld(next)
-    setSaid(
-      event
-        ? `${name}: ${pick(event.event === 'opened' ? FARO.opened : FARO.resolved)}.`
-        : `${name}: ${statusText(st)}. ${k.label} ${k.n} / ${k.of}.`,
-    )
+    setLast({ m, event, state: next.monitors[m].state })
+  }
+
+  const said = () => {
+    if (!last) return ''
+    const name = pick(FARO.monitors[last.m])
+    if (last.event) return `${name}: ${pick(last.event === 'opened' ? FARO.opened : FARO.resolved)}.`
+    const k = streak(last.state)
+    return `${name}: ${statusText(last.state)}. ${k.label} ${k.n} / ${k.of}.`
   }
 
   return (
@@ -89,7 +91,7 @@ export default function Faro() {
       simulation={CODE ? { href: CODE } : undefined}
       onReset={() => {
         setWorld(opening())
-        setSaid('')
+        setLast(null)
       }}
     >
       <div className="faro">
@@ -164,7 +166,7 @@ export default function Faro() {
           )}
         </div>
         <p className="sr-only" aria-live="polite">
-          {said}
+          {said()}
         </p>
       </div>
     </PieceFrame>

@@ -184,6 +184,57 @@ const scrollTop = (page, selector) =>
   await context.close()
 }
 
+// ---------------------------------------------------------------- language switch
+{
+  // Everything a person reads or hears on the page.
+  const texts = (page) =>
+    page.evaluate(() => {
+      const out = new Set()
+      const add = (s) => /\p{L}{2}/u.test(s) && out.add(s.replace(/\s+/g, ' ').trim())
+      for (const e of document.querySelectorAll('body *')) {
+        if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE') continue
+        for (const a of ['aria-label', 'alt', 'title', 'placeholder']) if (e.hasAttribute(a)) add(e.getAttribute(a))
+        for (const c of e.childNodes) if (c.nodeType === 3) add(c.data)
+        if (/^H[1-3]$/.test(e.tagName)) add(e.textContent)
+      }
+      return [...out]
+    })
+  const settle = async (page, use) => {
+    await page.waitForSelector('main h1, main h2')
+    await page.waitForTimeout(1200)
+    if (use) await page.locator(use).click()
+  }
+  const invalid = '.dfl__sends button:last-child'
+  for (const [path, use] of [['/'], ['/work/deployflow', invalid], ['/work/gis-viewer'], ['/work/c45']]) {
+    const seen = {}
+    const after = {}
+    let problems = []
+    await Promise.all(
+      ['en', 'es'].map(async (lang) => {
+        const { page, context, errors } = await open(lang === 'es' ? `/es${path}` : path)
+        await settle(page, use)
+        seen[lang] = await texts(page)
+        await page.locator('.nav button[lang]').first().click()
+        await page.waitForFunction((l) => document.documentElement.lang !== l, lang)
+        await page.waitForTimeout(500)
+        after[lang === 'en' ? 'es' : 'en'] = await texts(page)
+        problems = problems.concat(errors)
+        await context.close()
+      }),
+    )
+    for (const [lang, other] of [['es', 'en'], ['en', 'es']]) {
+      const left = after[lang].filter((s) => seen[other].includes(s) && !seen[lang].includes(s))
+      check(`language: switching ${path} to ${lang} leaves nothing in ${other}`, left.length === 0 && problems.length === 0, [...left, ...problems].slice(0, 4).join(' | '))
+    }
+  }
+  // Someone who chose Spanish on an English browser comes back to the bare address.
+  const { page, context } = await open('/es/')
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(400)
+  check('language: the choice is remembered on the next visit', page.url() === `${BASE}/es/`, page.url())
+  await context.close()
+}
+
 // ---------------------------------------------------------------- reduced motion
 {
   const { page, context, errors } = await open('/', { reducedMotion: 'reduce' })
@@ -381,6 +432,44 @@ for (const size of [{ width: 1280, height: 640 }, { width: 1536, height: 730 }, 
     }
   })
   check(`lockit: the link shows it whole at ${size.width}x${size.height}`, Math.abs(got.top) <= 4 && got.links <= got.name, JSON.stringify(got))
+  await context.close()
+}
+
+// The way into LockIT! stands out and never leaves the chapter: one orange button at a time.
+for (const [name, size, sel] of [['laptop', { width: 1536, height: 730 }, '.stage__open'], ['phone', { width: 390, height: 844, touch: true }, '.story__end .btn']]) {
+  const { page, context } = await open('/es/', size)
+  await page.waitForSelector('.lockit__actions')
+  const at = async (selector) => {
+    await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center' }), selector)
+    // The 3D scene may still be loading, so wait for the step to begin instead of a fixed time.
+    if (selector.startsWith('.step')) await page.waitForSelector('.stage[data-story="true"]', { timeout: 5000 }).catch(() => {})
+    await page.waitForTimeout(900)
+    return page.evaluate(() => {
+      const shown = [...document.querySelectorAll('#lockit a[href="/es/work/lockit"]')].filter((a) => {
+        const r = a.getBoundingClientRect()
+        return r.width > 0 && getComputedStyle(a).visibility === 'visible' && r.top >= 0 && r.bottom <= innerHeight
+      })
+      const cards = [...document.querySelectorAll('.step__card, .stage__toast')].map((e) => e.getBoundingClientRect())
+      const r = shown[0]?.getBoundingClientRect()
+      return {
+        n: shown.length,
+        color: shown[0] && getComputedStyle(shown[0]).backgroundColor,
+        width: Math.round(((r?.width ?? 0) / innerWidth) * 100),
+        over: !!r && cards.some((c) => c.width > 0 && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top),
+      }
+    })
+  }
+  const orange = (s) => s.n === 1 && s.color === 'rgb(255, 135, 25)' && !s.over
+  const start = await at('.lockit__actions')
+  const steps = name === 'laptop' ? [await at('.step:nth-of-type(1)'), await at('.step:nth-of-type(3)'), await at('.step:nth-of-type(6)')] : []
+  const end = await at('.story__end')
+  const wide = name === 'laptop' || (start.width > 75 && end.width > 75)
+  check(`lockit (${name}): one orange button all along the chapter`, [start, ...steps, end].every(orange) && wide, JSON.stringify({ start, steps, end }))
+  await page.locator(sel).click()
+  await page.waitForURL('**/es/work/lockit', { timeout: 8000 }).then(
+    () => check(`lockit (${name}): the button opens the case`, true),
+    () => check(`lockit (${name}): the button opens the case`, false, page.url()),
+  )
   await context.close()
 }
 

@@ -105,7 +105,7 @@ function FeaturedCard({ project, players }: { project: Project; players: Players
           )}
         </div>
         <div className="feat__text">
-          <h3 className="feat__title">{project.title}</h3>
+          <h3 className="feat__title">{pick(project.title)}</h3>
           <p className="feat__tagline">{pick(project.tagline)}</p>
           <div className="feat__foot">
             <ul className="feat__stack">

@@ -134,7 +134,7 @@ export function Work() {
                   onFocus={() => setPeek(p.slug)}
                   onBlur={() => setPeek(null)}
                 >
-                  <span className="irow__title">{p.title}</span>
+                  <span className="irow__title">{pick(p.title)}</span>
                   <span className="irow__tagline">{pick(p.tagline)}</span>
                   <span className="irow__kinds">{p.kinds.map((k) => t.work.filters[k]).join(', ')}</span>
                   <span className="irow__period">{pick(p.period)}</span>

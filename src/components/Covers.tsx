@@ -60,27 +60,35 @@ const T = {
   clients: { en: 'Clients', es: 'Clientes' },
   replicas: { en: 'API replicas', es: 'Réplicas de la API' },
   pipeline: { en: 'GitHub Actions', es: 'GitHub Actions' },
+  validator: { en: 'validator', es: 'validador' },
+  tennis: {
+    en: { outlook: 'Outlook', humidity: 'Humidity', wind: 'Wind', yes: 'Yes', no: 'No', sunny: 'Sunny', overcast: 'Overcast', rain: 'Rain', high: 'High', normal: 'Normal', strong: 'Strong', weak: 'Weak' },
+    es: { outlook: 'Pronóstico', humidity: 'Humedad', wind: 'Viento', yes: 'Sí', no: 'No', sunny: 'Soleado', overcast: 'Nublado', rain: 'Lluvia', high: 'Alta', normal: 'Normal', strong: 'Fuerte', weak: 'Débil' },
+  },
   layers: { en: ['Layers', 'Spatial query', 'Legend'], es: ['Capas', 'Consulta espacial', 'Leyenda'] },
 }
+
+/** Spanish writes decimals with a comma. */
+const fig = (text: string, lang: Lang) => (lang === 'es' ? text.replace(/(\d)\.(\d)/g, '$1,$2') : text)
 
 function CrowdWisdom({ lang }: { lang: Lang }) {
   return (
     <div className="cover cover--cw">
       <p className="cw__big dot">
-        <s>+55.0%</s>
+        <s>{fig('+55.0%', lang)}</s>
       </p>
       <p className="cw__note">{T.portfolio[lang]}</p>
       <dl className="cw__facts">
         <div>
-          <dt className="dot">+8.8%</dt>
+          <dt className="dot">{fig('+8.8%', lang)}</dt>
           <dd>{T.index[lang]}</dd>
         </div>
         <div>
-          <dt className="dot">0.15 → 0.01</dt>
+          <dt className="dot">{fig('0.15 → 0.01', lang)}</dt>
           <dd>{T.corr[lang]}</dd>
         </div>
         <div>
-          <dt className="dot">β 2.25</dt>
+          <dt className="dot">{fig('β 2.25', lang)}</dt>
           <dd>{T.beta[lang]}</dd>
         </div>
       </dl>
@@ -172,7 +180,7 @@ function Auctions({ lang }: { lang: Lang }) {
   )
 }
 
-function DeployFlow() {
+function DeployFlow({ lang }: { lang: Lang }) {
   return (
     <div className="cover cover--diagram">
       <svg viewBox="0 0 440 300" aria-hidden="true" focusable="false">
@@ -192,7 +200,7 @@ function DeployFlow() {
         <g className="dg-text">
           <text x="52" y="75">POST</text>
           <text x="173" y="75">API</text>
-          <text x="173" y="157" className="dg-small">validator</text>
+          <text x="173" y="157" className="dg-small">{T.validator[lang]}</text>
           <text x="287" y="75">RabbitMQ</text>
           <text x="392" y="75">worker</text>
           <text x="392" y="157">Redis</text>
@@ -238,7 +246,8 @@ function Gis({ lang }: { lang: Lang }) {
 }
 
 /** The Play Tennis tree: the classic C4.5 example the repo's tests use. */
-function C45() {
+function C45({ lang }: { lang: Lang }) {
+  const w = T.tennis[lang]
   return (
     <div className="cover cover--diagram">
       <svg viewBox="0 0 440 300" aria-hidden="true" focusable="false">
@@ -257,23 +266,23 @@ function C45() {
           <rect x="364" y="218" width="60" height="30" rx="15" className="dg-yes" />
         </g>
         <g className="dg-text">
-          <text x="220" y="43">Outlook</text>
-          <text x="96" y="139">Humidity</text>
-          <text x="344" y="139">Wind</text>
-          <text x="220" y="139">Yes</text>
-          <text x="46" y="238">No</text>
-          <text x="146" y="238">Yes</text>
-          <text x="294" y="238">No</text>
-          <text x="394" y="238">Yes</text>
+          <text x="220" y="43">{w.outlook}</text>
+          <text x="96" y="139">{w.humidity}</text>
+          <text x="344" y="139">{w.wind}</text>
+          <text x="220" y="139">{w.yes}</text>
+          <text x="46" y="238">{w.no}</text>
+          <text x="146" y="238">{w.yes}</text>
+          <text x="294" y="238">{w.no}</text>
+          <text x="394" y="238">{w.yes}</text>
         </g>
         <g className="dg-text dg-small">
-          <text x="140" y="96">Sunny</text>
-          <text x="236" y="96">Overcast</text>
-          <text x="316" y="96">Rain</text>
-          <text x="52" y="190">High</text>
-          <text x="148" y="190">Normal</text>
-          <text x="300" y="190">Strong</text>
-          <text x="398" y="190">Weak</text>
+          <text x="126" y="84">{w.sunny}</text>
+          <text x="248" y="100">{w.overcast}</text>
+          <text x="312" y="84">{w.rain}</text>
+          <text x="46" y="188">{w.high}</text>
+          <text x="148" y="190">{w.normal}</text>
+          <text x="284" y="188">{w.strong}</text>
+          <text x="398" y="190">{w.weak}</text>
         </g>
       </svg>
     </div>
@@ -386,7 +395,7 @@ export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
     case 'auctions':
       return <Auctions lang={lang} />
     case 'deployflow':
-      return <DeployFlow />
+      return <DeployFlow lang={lang} />
     case 'susi':
       return <Susi lang={lang} />
     case 'bienal':
@@ -394,7 +403,7 @@ export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
     case 'gis-viewer':
       return <Gis lang={lang} />
     case 'c45':
-      return <C45 />
+      return <C45 lang={lang} />
     case 'taller':
       return <Taller />
   }

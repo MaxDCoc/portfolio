@@ -28,6 +28,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { gsap } from '../lib/smooth'
 import { clamp, damp, lerp, smoothstep } from '../lib/motion'
 import { createLcd, type LcdDisplay } from './lcdFont'
+import { raisedBy, Z_FRONT } from './panel'
 import { hotspotVisible } from '../lib/hotspot'
 import { latest } from '../lib/seen'
 
@@ -119,7 +120,6 @@ const POCKETS: Record<DoorId, [number, number, number, number]> = {
   medium2: [-0.132, -0.004, 0.094, 0.13],
   large: [-0.132, -0.004, 0.023, 0.079],
 }
-const Z_FRONT = 0.0475
 const Z_BACK = -0.0475
 const Z_INNER = -0.038
 
@@ -219,6 +219,7 @@ export async function createLockerScene(canvas: HTMLCanvasElement, opts: SceneOp
     mat.envMapIntensity = 1
     mesh.material = mat
     const group = groupOf(mesh.name)
+    mesh.position.z += raisedBy(mesh.name)
     mesh.userData.group = group
     mesh.userData.led = LED_NAMES.has(mesh.name)
     mesh.userData.baseEmissive = mat.emissive.clone()

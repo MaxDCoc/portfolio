@@ -3,8 +3,8 @@
     position: relative;
     /* It fills the window and leaves its own room for the top bar, so links to it stop at its very top. */
     scroll-margin-top: calc(-1 * (var(--nav-h) + 1rem));
-    /* Size of the giant name: as big as fits under the introduction, which takes about 37rem. */
-    --name: clamp(5rem, min(21vw, 36vh, 118vh - 46.5rem), 22rem);
+    /* Size of the giant name: as big as fits under the introduction, which takes about 38rem. */
+    --name: clamp(5rem, min(21vw, 36vh, 118vh - 48rem), 22rem);
   }
 
   /* The pinned layer: project name, WebGL canvas, progress. Sticky, never overflow hidden on .stage. */
@@ -339,6 +339,27 @@
     opacity: 0;
     transform: translateY(8px);
   }
+  /* The way into the case while the steps go by. It comes in when the hint leaves. */
+  .stage__open {
+    position: absolute;
+    z-index: 3;
+    right: calc(var(--gutter) + 5vw);
+    bottom: clamp(1.25rem, 4vh, 2.5rem);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      color var(--dur-2) var(--ease-out),
+      opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out),
+      visibility var(--dur-3);
+  }
+  .stage[data-story='true'] .stage__open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
 
   .stage__doors {
     position: fixed;
@@ -541,6 +562,12 @@
   .story__end > * {
     pointer-events: auto;
   }
+  /* From a tablet up, the button in the scene is already there: one is enough. */
+  @media (min-width: 768px) {
+    .story__end .btn {
+      display: none;
+    }
+  }
 
   @media (min-width: 1100px) {
     .stage__rail {
@@ -629,6 +656,15 @@
       right: var(--gutter);
       bottom: auto;
       top: calc(var(--nav-h) + 0.75rem);
+    }
+    /* The cards and the notices take the whole phone, so there the button is at both ends of the chapter. */
+    .stage__open {
+      display: none;
+    }
+    .lockit__actions .btn,
+    .story__end > *,
+    .story__end .btn {
+      width: 100%;
     }
     .stage__notify {
       top: calc(var(--nav-h) + 0.5rem);

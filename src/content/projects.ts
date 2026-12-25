@@ -1,4 +1,4 @@
-import { l } from './types'
+import { l, name } from './types'
 import type { Project } from './types'
 import { PROJECT_SLUGS, type ProjectSlug } from './slugs'
 
@@ -14,7 +14,7 @@ const GH = 'https://github.com/MaxDCoc'
 export const PROJECTS: Record<ProjectSlug, Project> = {
   lockit: {
     slug: 'lockit',
-    title: 'LockIT!',
+    title: name('LockIT!'),
     featured: false,
     period: l('Jun 2026 - present', 'Jun 2026 - actualidad'),
     kinds: ['embedded', 'mobile', 'web'],
@@ -63,7 +63,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   crowdwisdom: {
     slug: 'crowdwisdom',
-    title: 'CrowdWisdom',
+    title: name('CrowdWisdom'),
     featured: false,
     period: l('2026', '2026'),
     kinds: ['data', 'web', 'research'],
@@ -112,7 +112,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   climax: {
     slug: 'climax',
-    title: 'Climax',
+    title: name('Climax'),
     featured: true,
     period: l('2026', '2026'),
     kinds: ['web', 'mobile'],
@@ -164,7 +164,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   cheprecio: {
     slug: 'cheprecio',
-    title: 'ChePrecio',
+    title: name('ChePrecio'),
     featured: true,
     period: l('2026', '2026'),
     kinds: ['mobile', 'web', 'data'],
@@ -218,7 +218,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   eike: {
     slug: 'eike',
-    title: 'Eike',
+    title: name('Eike'),
     featured: true,
     neutral: true,
     period: l('Dec 2026', 'Dic 2026'),
@@ -273,7 +273,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   'cuentas-claras': {
     slug: 'cuentas-claras',
-    title: 'Cuentas claras',
+    title: name('Cuentas claras'),
     featured: true,
     neutral: true,
     period: l('Dec 2026', 'Dic 2026'),
@@ -325,7 +325,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   'la-fabiana': {
     slug: 'la-fabiana',
-    title: 'La Fabiana dashboard',
+    title: l('La Fabiana dashboard', 'Dashboard de La Fabiana'),
     featured: false,
     period: l('2026', '2026'),
     kinds: ['web', 'data'],
@@ -371,7 +371,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   voltcare: {
     slug: 'voltcare',
-    title: 'VoltCare Analytics',
+    title: name('VoltCare Analytics'),
     featured: true,
     period: l('2026', '2026'),
     kinds: ['data', 'web'],
@@ -408,7 +408,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   auctions: {
     slug: 'auctions',
-    title: 'Real-time auctions and DevOps',
+    title: l('Real-time auctions and DevOps', 'Subastas en tiempo real y DevOps'),
     featured: true,
     period: l('2026', '2026'),
     kinds: ['infra', 'web'],
@@ -449,7 +449,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   deployflow: {
     slug: 'deployflow',
-    title: 'DeployFlow',
+    title: name('DeployFlow'),
     featured: true,
     period: l('Oct 2026', 'Oct 2026'),
     kinds: ['infra'],
@@ -498,7 +498,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   dataleak: {
     slug: 'dataleak',
-    title: 'DataLeak',
+    title: name('DataLeak'),
     featured: true,
     period: l('Nov 2026', 'Nov 2026'),
     kinds: ['data', 'research'],
@@ -547,7 +547,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   bottling: {
     slug: 'bottling',
-    title: 'Bottling line control',
+    title: l('Bottling line control', 'Control de línea de embotellado'),
     featured: false,
     period: l('2026', '2026'),
     kinds: ['embedded'],
@@ -590,7 +590,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   'pareto-funnel': {
     slug: 'pareto-funnel',
-    title: 'Sales funnel, Pareto Talent',
+    title: l('Sales funnel, Pareto Talent', 'Embudo de ventas, Pareto Talent'),
     featured: false,
     period: l('2026', '2026'),
     kinds: ['web'],
@@ -623,7 +623,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   susi: {
     slug: 'susi',
-    title: 'SUSI',
+    title: name('SUSI'),
     featured: true,
     period: l('2026 - present', '2026 - actualidad'),
     kinds: ['research', 'web', 'data'],
@@ -671,7 +671,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   'flota-ops': {
     slug: 'flota-ops',
-    title: 'flota-ops',
+    title: name('flota-ops'),
     featured: false,
     neutral: true,
     period: l('2026', '2026'),
@@ -722,7 +722,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   faro: {
     slug: 'faro',
-    title: 'Faro',
+    title: name('Faro'),
     featured: true,
     neutral: true,
     period: l('Nov 2026', 'Nov 2026'),
@@ -771,7 +771,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   carpincho: {
     slug: 'carpincho',
-    title: 'carpincho',
+    title: name('carpincho'),
     featured: true,
     neutral: true,
     period: l('Nov 2026', 'Nov 2026'),
@@ -823,7 +823,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   bienal: {
     slug: 'bienal',
-    title: 'Bienal del Chaco',
+    title: name('Bienal del Chaco'),
     featured: false,
     period: l('2024', '2024'),
     kinds: ['web'],
@@ -858,7 +858,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   'gis-viewer': {
     slug: 'gis-viewer',
-    title: 'Web GIS viewer',
+    title: l('Web GIS viewer', 'Visor GIS web'),
     featured: false,
     period: l('2025', '2025'),
     kinds: ['web', 'data'],
@@ -893,7 +893,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   c45: {
     slug: 'c45',
-    title: 'C4.5 from scratch',
+    title: l('C4.5 from scratch', 'C4.5 desde cero'),
     featured: false,
     period: l('2026', '2026'),
     kinds: ['data', 'research'],
@@ -932,7 +932,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
 
   taller: {
     slug: 'taller',
-    title: 'Car repair shop system',
+    title: l('Car repair shop system', 'Sistema para taller mecánico'),
     featured: false,
     period: l('2024', '2024'),
     kinds: ['web'],

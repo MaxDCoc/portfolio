@@ -99,7 +99,7 @@ function allPages(): Page[] {
     ...PROJECT_SLUGS.map((slug) => ({
       lang,
       path: `/work/${slug}`,
-      title: `${PROJECTS[slug].title} | Maximiliano Cocito`,
+      title: `${PROJECTS[slug].title[lang]} | Maximiliano Cocito`,
       description: PROJECTS[slug].tagline[lang],
     })),
   ])

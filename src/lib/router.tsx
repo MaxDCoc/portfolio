@@ -14,9 +14,9 @@ import {
 import type { Lang } from '../content/types'
 import { gsap, ScrollTrigger, scrollToId, scrollToY } from './smooth'
 import { prefersReducedMotion } from './motion'
-import { parsePath, pathFor, withLang, type Route } from './paths'
+import { landing, parsePath, pathFor, withLang, type Route } from './paths'
 
-export { parsePath, pathFor, withLang }
+export { landing, parsePath, pathFor, withLang }
 export type { Route }
 
 interface RouterContextValue {

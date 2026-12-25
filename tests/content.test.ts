@@ -94,10 +94,20 @@ describe('projects', () => {
     for (const p of PROJECT_LIST) {
       expect(p.highlights.en.length, `${p.slug} bullets`).toBe(p.highlights.es.length)
       expect(p.highlights.en.length).toBeGreaterThan(0)
-      for (const { path, text } of strings({ ...p, slug: undefined, title: p.title })) {
+      for (const { path, text } of strings({ ...p, slug: undefined })) {
         expect(text.trim().length, `${p.slug}.${path}`).toBeGreaterThan(0)
       }
     }
+  })
+
+  it('translates the names that are a description, and leaves the proper names alone', () => {
+    const same = PROJECT_LIST.filter((p) => p.title.en === p.title.es).map((p) => p.slug)
+    expect(same.sort()).toEqual(
+      [
+        'bienal', 'carpincho', 'cheprecio', 'climax', 'crowdwisdom', 'cuentas-claras', 'dataleak',
+        'deployflow', 'eike', 'faro', 'flota-ops', 'lockit', 'susi', 'voltcare',
+      ].sort(),
+    )
   })
 
   it('describes README-sourced projects in a neutral voice, with a link to the repository', () => {

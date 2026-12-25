@@ -418,6 +418,11 @@ export function Stage() {
         <p className="stage__hint" data-hidden={hintDone || step >= 0 || status !== 'ready'} aria-hidden="true">
           {coarse ? t.story.hintTouch : t.story.hint}
         </p>
+        {/* Takes the place of the hint once the steps begin, so the case is one click away all along. */}
+        <Link className="btn btn--accent stage__open" to="/work/lockit">
+          {t.story.cta}
+          <ArrowRight size={18} weight="bold" aria-hidden="true" />
+        </Link>
       </div>
 
       <div className="stage__flow" ref={flowRef}>
@@ -437,9 +442,9 @@ export function Stage() {
               ))}
             </dl>
             <div className="lockit__actions">
-              <Link className="btn btn--ghost btn--sm" to="/work/lockit">
+              <Link className="btn btn--accent" to="/work/lockit">
                 {t.story.cta}
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                <ArrowRight size={18} weight="bold" aria-hidden="true" />
               </Link>
               <Link className="lockit__skip" to="/" hash="work">
                 {t.story.skip}
@@ -481,7 +486,7 @@ export function Stage() {
 
           <div className="story__end">
             <Magnetic>
-              <Link className="btn" to="/work/lockit">
+              <Link className="btn btn--accent" to="/work/lockit">
                 {t.story.cta}
                 <ArrowRight size={18} weight="bold" aria-hidden="true" />
               </Link>

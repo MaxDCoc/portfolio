@@ -8,6 +8,9 @@ export type L<T = string> = Record<Lang, T>
 /** Shorthand used by the content files: l('English', 'Español'). */
 export const l = (en: string, es: string): L => ({ en, es })
 
+/** A proper name, the same in both languages. */
+export const name = (text: string): L => ({ en: text, es: text })
+
 export type Kind = 'web' | 'mobile' | 'data' | 'infra' | 'embedded' | 'research'
 
 export interface Metric {
@@ -23,7 +26,8 @@ export interface ProjectLink {
 
 export interface Project {
   slug: ProjectSlug
-  title: string
+  /** A proper name with `name`, or a description in both languages with `l`. */
+  title: L
   featured: boolean
   period: L
   kinds: Kind[]

@@ -25,7 +25,8 @@ export default function DeployFlow() {
     latest.current = typeof next === 'function' ? next(latest.current) : next
     setFlowState(latest.current)
   }
-  const [answer, setAnswer] = useState<{ code: 202 | 422; text: string } | null>(null)
+  // What the API said, not the sentence: the sentence follows the language of the page.
+  const [answer, setAnswer] = useState<{ code: 202; id: number | null } | { code: 422; fields: string } | null>(null)
 
   // The clock only runs while there is work, so an idle piece costs nothing.
   const busy = flow.jobs.some((j) => j.status === 'queued' || j.status === 'running')
@@ -45,11 +46,7 @@ export default function DeployFlow() {
     if (!last) return
     // The API answers at once; free workers pick the job up on the next tick.
     setFlow(f)
-    setAnswer(
-      last.code === 202
-        ? { code: 202, text: fill(pick(C.accepted), { id: last.id ?? '' }) }
-        : { code: 422, text: fill(pick(C.rejected), { fields: last.errors.join(', ') }) },
-    )
+    setAnswer(last.code === 202 ? { code: 202, id: last.id } : { code: 422, fields: last.errors.join(', ') })
   }
 
   const reset = () => {
@@ -103,14 +100,15 @@ export default function DeployFlow() {
 
           <ol className="dfl__path" aria-label={pick(C.services)}>
             {C.path.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s.en}>{pick(s)}</li>
             ))}
           </ol>
 
           <p className="dfl__answer" data-code={answer?.code} role="status">
             {answer ? (
               <>
-                <span className="dot">{answer.code}</span> {answer.text}
+                <span className="dot">{answer.code}</span>{' '}
+                {answer.code === 202 ? fill(pick(C.accepted), { id: answer.id ?? '' }) : fill(pick(C.rejected), { fields: answer.fields })}
               </>
             ) : (
               pick(C.empty)

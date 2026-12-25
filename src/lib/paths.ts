@@ -29,6 +29,16 @@ export function withLang(path: string, lang: Lang): string {
   return clean === '/' ? '/es/' : `/es${clean}`
 }
 
+/**
+ * Where a visit to the root goes when it is not the English home: what the person chose before wins,
+ * and the first time the browser's language decides. Any other address already says its language.
+ */
+export function landing(pathname: string, chosen: string | null, browser: string): string | null {
+  if (pathname !== '/') return null
+  const lang = chosen ?? (browser.toLowerCase().startsWith('es') ? 'es' : 'en')
+  return lang === 'es' ? withLang('/', 'es') : null
+}
+
 /** The same page in another language. */
 export function pathFor(route: Route, lang: Lang): string {
   return route.name === 'case' ? withLang(`/work/${route.slug}`, lang) : withLang('/', lang)

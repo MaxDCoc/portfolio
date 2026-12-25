@@ -2,7 +2,7 @@
  * Copy for the interactive pieces of each case study. Every value traces to the project's CV entry,
  * README, code or screenshots; values that are only examples say so on the page.
  */
-import { l, type L } from './types'
+import { l, name, type L } from './types'
 
 export interface Spot {
   id: string
@@ -674,8 +674,7 @@ export const DEPLOYFLOW = {
   workers: l('Workers', 'Workers'),
   queue: l('In the queue', 'En la cola'),
   services: l('Request path', 'Recorrido del pedido'),
-  /** Service names stay as the project names them. */
-  path: ['API', 'Validator', 'RabbitMQ', 'Worker', 'Redis'],
+  path: [name('API'), l('Validator', 'Validador'), name('RabbitMQ'), name('Worker'), name('Redis')],
   accepted: l('Accepted: job {id} is queued, before any work starts', 'Aceptado: el trabajo {id} está en cola, antes de que empiece el trabajo'),
   rejected: l('The validator rejected: {fields}', 'El validador rechazó: {fields}'),
   empty: l('No jobs yet. The API is waiting.', 'Todavía no hay trabajos. La API espera.'),

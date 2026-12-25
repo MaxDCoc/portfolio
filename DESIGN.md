@@ -75,6 +75,27 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de CrowdWisdom si existen: su portada es tipográfica porque no hay imágenes en el repo.
 
+## 26. El botón de LockIT! (25 de diciembre de 2026)
+
+Max pidió un botón que resalte más para ver la sección de LockIT!: sentía que siempre estaba escondido. Tenía razón. LockIT! no está en la grilla de proyectos, así que se llega a su página solo desde su capítulo, y ahí el botón era chico y de contorno, y no volvía a aparecer hasta después de los seis pasos.
+
+- **Naranja de entrada.** Es el único enlace de la portada que nace naranja (`btn--accent`), el color de las puertas que tiene al lado. Los demás siguen siendo negros o de contorno, y por eso este se ve.
+- **Siempre a mano.** En la computadora ocupa el lugar del cartel "Tocá una puerta" cuando empiezan los pasos, y acompaña hasta el final del capítulo. Hay uno solo a la vista en cada momento.
+- **En el celular** las tarjetas ocupan todo, así que está al principio y al final, a lo ancho.
+- **El nombre gigante cede un poco.** El botón es más alto que el anterior, así que "LockIT!" se achica apenas en pantallas bajas para que no queden pegados.
+
+## 25. Cada idioma en su página, y el lector QR del locker (25 de diciembre de 2026)
+
+Max avisó que en inglés quedaban cosas en español y al revés, y que el lector QR del locker 3D se veía roto.
+
+- **Los títulos.** La animación por líneas guarda el texto con el que empezó y lo repone al terminar, después de que la página ya escribió el nuevo. Al cambiar de idioma, los títulos de cada sección volvían al anterior. Ahora un texto nuevo estrena su propio elemento (`Reveal.tsx`).
+- **Los mensajes de las piezas.** DeployFlow y Faro guardaban la frase ya escrita; ahora guardan qué pasó y la frase se arma en el idioma de la página. Regla: en el estado de una pieza van datos, nunca frases.
+- **Los nombres de los proyectos.** Siete nombres eran descripciones en inglés y se mostraban igual en español ("Bottling line control"). Ahora tienen los dos idiomas, con las palabras del CV en español. Los nombres propios quedan iguales, y el código obliga a decir cuál es cuál: `name()` o `l()`.
+- **Los dibujos.** El árbol del C4.5 y el validador de DeployFlow también se traducen (y las palabras del árbol ya no quedan sobre las líneas), y las cifras de la tapa de CrowdWisdom llevan coma decimal en español.
+- **La dirección sin idioma.** Quien eligió español y vuelve a la dirección principal entra en español. Antes solo se miraba el idioma del navegador, y solo la primera vez.
+- **El lector QR.** El frente de su placa estaba justo en el plano de la pared, y dos superficies en el mismo plano parpadean porque no se sabe cuál va adelante. Ahora sobresale dos milímetros, como la pantalla y el teclado (`panel.ts`), y una prueba mide el modelo para que no vuelva a pasar.
+- **Qué no se traduce.** Las capturas y los videos de las aplicaciones reales, los nombres de tecnologías y las columnas de la base de Climax.
+
 ## 24. Once destacados, y dos animaciones que se mudan a su página (24 de diciembre de 2026)
 
 Max pidió sacar de los destacados a La Fabiana y a CrowdWisdom, y poner las animaciones de sus tarjetas en sus propias secciones.

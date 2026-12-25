@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '../lib/motion'
 interface RevealTextProps {
   as?: ElementType
   className?: string
-  children: ReactNode
+  children: string
   delay?: number
   id?: string
 }
@@ -14,6 +14,10 @@ interface RevealTextProps {
  * Headline that rises line by line out of a mask when it enters the viewport.
  * It re-splits itself when the fonts load or the width changes, so line breaks stay correct.
  * Motion has one job here: to show reading order. It is skipped for reduced motion.
+ *
+ * A new text gets a new element (the key). Undoing the split puts back the text it started from, and
+ * that happens after React writes the new one: on the same element, a language switch would leave the
+ * headline in the language before.
  */
 export function RevealText({ as: Tag = 'h2', className, children, delay = 0, id }: RevealTextProps) {
   const ref = useRef<HTMLElement>(null)
@@ -56,7 +60,7 @@ export function RevealText({ as: Tag = 'h2', className, children, delay = 0, id 
   }, [children, delay])
 
   return (
-    <Tag ref={ref} id={id} className={className} data-reveal="pending">
+    <Tag key={children} ref={ref} id={id} className={className} data-reveal="pending">
       {children}
     </Tag>
   )

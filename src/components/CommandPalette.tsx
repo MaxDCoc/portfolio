@@ -102,9 +102,9 @@ function Palette({ onClose }: { onClose: () => void }) {
       list.push({
         id: `p-${p.slug}`,
         group: 'projects',
-        label: p.title,
+        label: p.title[lang],
         hint: p.period[lang],
-        keywords: `${p.stack.join(' ')} ${p.tagline[lang]}`,
+        keywords: `${p.title.en} ${p.title.es} ${p.stack.join(' ')} ${p.tagline[lang]}`,
         run: () => navigate(withLang(`/work/${p.slug}`, lang)),
       })
     }
