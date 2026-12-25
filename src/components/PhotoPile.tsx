@@ -8,6 +8,7 @@ import { useI18n } from '../lib/i18n'
 import { prefersReducedMotion } from '../lib/motion'
 import { flick, restAt, toBack } from '../lib/pile'
 import { gsap } from '../lib/smooth'
+import { latest } from '../lib/seen'
 import { Film } from './Film'
 import './pile.css'
 
@@ -54,8 +55,8 @@ export function PhotoPile({ prints, name }: { prints: Print[]; name: string }) {
     const cards = prints.map((_, i) => els.current[i]).reverse()
     gsap.set(cards, { opacity: 0 })
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
+      (entries) => {
+        if (!latest(entries).isIntersecting) return
         io.disconnect()
         dealt.current = true
         gsap.to(cards, { opacity: 1, duration: 0.2, stagger: 0.12, overwrite: false })

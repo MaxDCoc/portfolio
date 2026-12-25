@@ -3,6 +3,7 @@ import { Pause, Play } from '@phosphor-icons/react'
 import { plays } from '../lib/clips'
 import { useI18n } from '../lib/i18n'
 import { savesData, useReducedMotion } from '../lib/motion'
+import { latest } from '../lib/seen'
 import './clip.css'
 
 /** Long enough that scrolling past does not download anything. */
@@ -34,7 +35,7 @@ export function Film({ src, still, size, label, active = true }: FilmProps) {
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.5 })
+    const io = new IntersectionObserver((entries) => setSeen(latest(entries).isIntersecting), { threshold: 0.5 })
     io.observe(video)
     return () => io.disconnect()
   }, [src])

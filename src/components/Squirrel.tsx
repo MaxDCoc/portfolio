@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { gaze } from '../lib/gaze'
 import { prefersReducedMotion } from '../lib/motion'
 import { gsap } from '../lib/smooth'
+import { latest } from '../lib/seen'
 import './squirrel.css'
 
 /**
@@ -94,8 +95,8 @@ export default function Squirrel({ happy }: { happy: boolean }): ReactNode {
 
     const locker = svg.closest<HTMLElement>('.locker')
     locker?.addEventListener('focusin', onFocus)
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
+    const io = new IntersectionObserver((entries) => {
+      if (latest(entries).isIntersecting) {
         window.addEventListener('pointermove', onPointer, { passive: true })
         window.addEventListener('pointerdown', onPointer, { passive: true })
       } else {

@@ -8,6 +8,7 @@ import { localTime } from '../lib/format'
 import { useI18n } from '../lib/i18n'
 import { savesData, useReducedMotion, whenIdle } from '../lib/motion'
 import { HOLD, TURN, layerOf, nextSlide } from '../lib/slides'
+import { latest } from '../lib/seen'
 import { SpinBadge } from './fx/Fx'
 
 const COUNT = HERO_PHOTOS.length + 1
@@ -44,7 +45,8 @@ export function HeroPhotos() {
     const el = ref.current
     if (!el) return
     const io = new IntersectionObserver(
-      ([e]) => {
+      (entries) => {
+        const e = latest(entries)
         setSeen(e.intersectionRatio >= 0.3)
         if (!e.isIntersecting) setTurn(START)
       },

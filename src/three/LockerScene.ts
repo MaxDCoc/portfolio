@@ -29,6 +29,7 @@ import { gsap } from '../lib/smooth'
 import { clamp, damp, lerp, smoothstep } from '../lib/motion'
 import { createLcd, type LcdDisplay } from './lcdFont'
 import { hotspotVisible } from '../lib/hotspot'
+import { latest } from '../lib/seen'
 
 /**
  * The LockIT! locker, loaded from the GLB exported from Max's Blender file.
@@ -647,8 +648,8 @@ export async function createLockerScene(canvas: HTMLCanvasElement, opts: SceneOp
   canvas.addEventListener('pointerleave', onLeave)
   window.addEventListener('pointermove', onWindowMove, { passive: true })
 
-  const io = new IntersectionObserver(([entry]) => {
-    state.visible = entry.isIntersecting
+  const io = new IntersectionObserver((entries) => {
+    state.visible = latest(entries).isIntersecting
   })
   io.observe(canvas)
 

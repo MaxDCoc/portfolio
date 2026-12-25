@@ -40,10 +40,13 @@
   .muted {
     color: var(--ink-2);
   }
-  /* Headlines wait for the line split before showing. If that never happens, show them anyway. */
-  [data-reveal='pending'] {
-    visibility: hidden;
-    animation: reveal-fallback 0s 2.5s forwards;
+  /* Headlines wait for the line split before showing. If that never happens, show them anyway.
+     With reduced motion there is no split, so there is nothing to wait for. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal='pending'] {
+      visibility: hidden;
+      animation: reveal-fallback 0s 2.5s forwards;
+    }
   }
   @keyframes reveal-fallback {
     to {

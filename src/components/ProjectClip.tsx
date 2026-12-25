@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { clipMode, type ClipMode } from '../lib/clips'
 import { isCoarsePointer, savesData, useReducedMotion } from '../lib/motion'
+import { latest } from '../lib/seen'
 
 /** Long enough that a pointer crossing the grid, or a quick scroll, does not download anything. */
 const DWELL: Record<Exclude<ClipMode, 'off'>, number> = { hover: 120, centre: 450 }
@@ -16,7 +17,7 @@ export function useCentred(ref: RefObject<HTMLElement | null>, enabled: boolean)
   useEffect(() => {
     const el = ref.current
     if (!enabled || !el) return
-    const io = new IntersectionObserver(([e]) => setCentred(e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' })
+    const io = new IntersectionObserver((entries) => setCentred(latest(entries).isIntersecting), { rootMargin: '-50% 0px -50% 0px' })
     io.observe(el)
     return () => {
       io.disconnect()

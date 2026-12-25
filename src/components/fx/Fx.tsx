@@ -5,6 +5,7 @@ import { Link } from '../../lib/router'
 import { gsap, ScrollTrigger, scrollToY, scrollVelocity } from '../../lib/smooth'
 import { isCoarsePointer, prefersReducedMotion } from '../../lib/motion'
 import { countAt, litCount, proximityWeight, scramble, wrapOffset } from '../../lib/fx'
+import { latest } from '../../lib/seen'
 import './fx.css'
 
 /*
@@ -92,7 +93,7 @@ export function SpinBadge({ label, text }: { label: string; text: string }) {
       angle = (angle + (0.016 + boost * 0.006) * Math.min(dt, 50)) % 360
       el.style.transform = `rotate(${angle.toFixed(2)}deg)`
     }
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+    const io = new IntersectionObserver((entries) => (visible = latest(entries).isIntersecting))
     io.observe(el)
     gsap.ticker.add(tick)
     return () => {
@@ -146,7 +147,7 @@ export function Marquee({ words }: { words: string[] }) {
       const skew = Math.max(-9, Math.min(9, boost * 0.22 * dir))
       el.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${(-skew).toFixed(2)}deg)`
     }
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+    const io = new IntersectionObserver((entries) => (visible = latest(entries).isIntersecting))
     io.observe(box)
     gsap.ticker.add(tick)
     return () => {
@@ -269,8 +270,8 @@ export function CountUp({ value, plus = false }: { value: number; plus?: boolean
     const state = { p: 0 }
     let tween: gsap.core.Tween | null = null
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
+      (entries) => {
+        if (!latest(entries).isIntersecting) return
         io.disconnect()
         tween = gsap.to(state, {
           p: 1,
@@ -381,8 +382,8 @@ export function TopRing({ label }: { label: string }) {
     const footer = document.querySelector('.footer')
     let nearFooter = false
     const io = footer
-      ? new IntersectionObserver(([e]) => {
-          nearFooter = e.isIntersecting
+      ? new IntersectionObserver((entries) => {
+          nearFooter = latest(entries).isIntersecting
           el.toggleAttribute('data-away', nearFooter)
         })
       : null

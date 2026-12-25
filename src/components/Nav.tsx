@@ -5,6 +5,7 @@ import { Link, useRouter } from '../lib/router'
 import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
 import { pauseScroll } from '../lib/smooth'
+import { latest } from '../lib/seen'
 import { usePalette } from './CommandPalette'
 import { Scramble } from './fx/Fx'
 import './nav.css'
@@ -54,7 +55,7 @@ export function Nav() {
   useEffect(() => {
     const el = sentinel.current
     if (!el) return
-    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting))
+    const io = new IntersectionObserver((entries) => setScrolled(!latest(entries).isIntersecting))
     io.observe(el)
     return () => io.disconnect()
   }, [])
