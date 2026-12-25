@@ -64,7 +64,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   crowdwisdom: {
     slug: 'crowdwisdom',
     title: 'CrowdWisdom',
-    featured: true,
+    featured: false,
     period: l('2026', '2026'),
     kinds: ['data', 'web', 'research'],
     tagline: l(
@@ -326,7 +326,7 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   'la-fabiana': {
     slug: 'la-fabiana',
     title: 'La Fabiana dashboard',
-    featured: true,
+    featured: false,
     period: l('2026', '2026'),
     kinds: ['web', 'data'],
     tagline: l(
@@ -969,16 +969,14 @@ export const PROJECT_LIST: Project[] = PROJECT_SLUGS.map((s) => PROJECTS[s])
 export const FEATURED_ORDER: ProjectSlug[] = [
   'susi',
   'faro',
-  'crowdwisdom',
-  'dataleak',
-  'eike',
   'cheprecio',
   'climax',
+  'dataleak',
+  'eike',
   'carpincho',
   'auctions',
-  'cuentas-claras',
   'deployflow',
-  'la-fabiana',
+  'cuentas-claras',
   'voltcare',
 ]
 export const FEATURED: Project[] = FEATURED_ORDER.map((s) => PROJECTS[s])

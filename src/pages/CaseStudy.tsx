@@ -3,10 +3,12 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Cube } from '@phosphor-icons/react
 import { FINAL_PROJECT, PROJECTS, nextProject } from '../content/projects'
 import { l, type L } from '../content/types'
 import type { ProjectSlug } from '../content/slugs'
+import { CaseMini } from '../components/CaseMini'
 import { ClipPlayer } from '../components/ClipPlayer'
 import { Cover } from '../components/Covers'
 import { Fade, RevealText } from '../components/Reveal'
 import { BrandIcon } from '../components/BrandIcon'
+import { hasMini } from '../components/minis/Minis'
 import { Magnetic } from '../components/Magnetic'
 import { useI18n } from '../lib/i18n'
 import { Link } from '../lib/router'
@@ -124,6 +126,8 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
   const next = nextProject(slug)
   const plate = plateOf(slug)
   const gallery = GALLERY[slug]
+  // A project that is not on the home grid keeps its animation here.
+  const mini = !p.featured && hasMini(slug)
   const paper = p.links.find((x) => x.kind === 'paper')
   const publication =
     slug === 'lockit' ? t.record.papers.items[0] : slug === 'crowdwisdom' ? t.record.papers.items[1] : null
@@ -137,7 +141,7 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
 
   return (
     <article className="case">
-      <header className="case__hero">
+      <header className="case__hero" data-mini={mini || undefined}>
         <div className="wrap">
           <Link to="/" hash="work" className="case__back link-arrow">
             <ArrowLeft size={18} weight="bold" aria-hidden="true" />
@@ -168,6 +172,7 @@ export function CaseStudy({ slug }: { slug: ProjectSlug }) {
               </Magnetic>
             ))}
           </div>
+          {mini && <CaseMini key={slug} slug={slug} />}
         </div>
       </header>
 

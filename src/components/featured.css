@@ -1,16 +1,15 @@
 @layer components {
-  /* Thirteen featured projects: an asymmetric grid where every card is one link to its case. */
+  /* Eleven featured projects: an asymmetric grid where every card is one link to its case. */
   .feat {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: minmax(19rem, auto);
     grid-template-areas:
-      'susi susi faro crowdwisdom'
-      'susi susi dataleak dataleak'
-      'eike eike cheprecio climax'
-      'carpincho auctions cheprecio cuentas-claras'
-      'deployflow deployflow la-fabiana la-fabiana'
-      'deployflow deployflow voltcare voltcare';
+      'susi susi faro cheprecio'
+      'susi susi climax cheprecio'
+      'dataleak dataleak eike eike'
+      'carpincho auctions deployflow deployflow'
+      'cuentas-claras voltcare deployflow deployflow';
     gap: clamp(0.75rem, 1.2vw, 1.25rem);
   }
   .feat__item {
@@ -104,18 +103,6 @@
     align-items: center;
     min-height: 8.5rem;
     container-type: inline-size;
-  }
-
-  /* A preview that starts over fades out and in again, so it never blinks (FADE in FeaturedGrid.tsx). */
-  @media (prefers-reduced-motion: no-preference) {
-    .feat__mini[data-again] > .mini {
-      animation: mini-fade 0.32s var(--ease-out) both;
-    }
-    .feat__mini[data-leaving] > .mini {
-      opacity: 0;
-      animation: none;
-      transition: opacity 0.32s var(--ease-out);
-    }
   }
 
   /*
@@ -244,15 +231,13 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas:
         'susi susi'
-        'faro crowdwisdom'
+        'faro cheprecio'
+        'climax cheprecio'
         'dataleak dataleak'
         'eike eike'
-        'cheprecio climax'
-        'cheprecio carpincho'
-        'auctions cuentas-claras'
+        'carpincho auctions'
         'deployflow deployflow'
-        'la-fabiana la-fabiana'
-        'voltcare voltcare';
+        'cuentas-claras voltcare';
     }
   }
 
@@ -263,16 +248,14 @@
       grid-template-areas:
         'susi'
         'faro'
-        'crowdwisdom'
-        'dataleak'
-        'eike'
         'cheprecio'
         'climax'
+        'dataleak'
+        'eike'
         'carpincho'
         'auctions'
-        'cuentas-claras'
         'deployflow'
-        'la-fabiana'
+        'cuentas-claras'
         'voltcare';
     }
     .feat__card[data-wide] {

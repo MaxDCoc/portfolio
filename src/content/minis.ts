@@ -64,6 +64,7 @@ export const MINI_COPY = {
     value: l('23.75%', '23,75%'),
     label: l('Administrative cost over revenue', 'Costo administrativo sobre ingresos'),
     target: l('Target 15% or less', 'Meta: 15% o menos'),
+    months: l('Administrative cost by month, 2023 and 2024', 'Costo administrativo por mes, 2023 y 2024'),
   },
   voltcare: { label: l('RFM segments', 'Segmentos RFM') },
 }

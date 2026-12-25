@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { hasMini } from '../src/components/minis/Minis'
 import { CLIP_NOTES } from '../src/content/clips'
 import { PROJECT_LIST, PROJECTS, FEATURED, REST, FINAL_PROJECT } from '../src/content/projects'
 import { PROJECT_SLUGS } from '../src/content/slugs'
@@ -34,22 +35,22 @@ describe('projects', () => {
     expect(new Set(PROJECT_SLUGS).size).toBe(PROJECT_SLUGS.length)
   })
 
-  it('features thirteen projects in the grid order, each with metrics', () => {
+  it('features eleven projects in the grid order, each with metrics', () => {
     expect(FEATURED.map((p) => p.slug)).toEqual([
       'susi',
       'faro',
-      'crowdwisdom',
-      'dataleak',
-      'eike',
       'cheprecio',
       'climax',
+      'dataleak',
+      'eike',
       'carpincho',
       'auctions',
-      'cuentas-claras',
       'deployflow',
-      'la-fabiana',
+      'cuentas-claras',
       'voltcare',
     ])
+    // The flag and the grid say the same, so no project is on both lists or on neither.
+    expect(PROJECT_LIST.filter((p) => p.featured).map((p) => p.slug).sort()).toEqual(FEATURED.map((p) => p.slug).sort())
     for (const p of FEATURED) expect(p.metrics.length, p.slug).toBeGreaterThan(0)
   })
 
@@ -75,6 +76,11 @@ describe('projects', () => {
     expect(FINAL_PROJECT.slug).toBe('lockit')
     expect([...FEATURED, ...REST]).not.toContain(FINAL_PROJECT)
     expect(FEATURED.length + REST.length).toBe(PROJECT_LIST.length - 1)
+  })
+
+  it('keeps the animation of a project that left the grid, in its own page', () => {
+    for (const p of FEATURED) expect(hasMini(p.slug), p.slug).toBe(true)
+    expect(REST.filter((p) => hasMini(p.slug)).map((p) => p.slug)).toEqual(['crowdwisdom', 'la-fabiana'])
   })
 
   it('says how many projects are featured, and the number is right', () => {

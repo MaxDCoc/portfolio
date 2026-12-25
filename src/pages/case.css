@@ -27,6 +27,41 @@
     margin-top: 2rem;
   }
 
+  /* The animation of a project that is not on the home grid, set as large type beside its title. */
+  .case__mini {
+    --card-bg: var(--bg);
+    --card-fg: var(--ink);
+    --card-accent: var(--accent-text);
+    --card-ink-2: var(--ink-2);
+    --card-line: var(--line-strong);
+    --figure: clamp(3.6rem, 17vw, 5.5rem);
+    margin-top: 2.75rem;
+  }
+  .case__mini .mini__big,
+  .case__mini .mini__value {
+    font-size: var(--figure);
+  }
+  /* At this size the line crosses the middle of the digits, thin enough to read them. */
+  .case__mini .mini__strike {
+    top: 57%;
+    height: 0.065em;
+  }
+  .case__mini .mini__corr {
+    gap: 0.6rem;
+    font-size: var(--step-0);
+  }
+  .case__mini .mini__corr .dot {
+    font-size: calc(var(--figure) * 0.54);
+    line-height: 1;
+  }
+  .case__mini .mini--crowd {
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+  .case__mini .mini__kpi-label {
+    margin-top: 0.4rem;
+    font-size: var(--step-0);
+  }
+
   .case__cover {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -217,6 +252,25 @@
   }
 
   @media (min-width: 900px) {
+    .case__hero[data-mini] .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+    .case__hero[data-mini] .wrap > * {
+      grid-column: 1;
+    }
+    .case__hero[data-mini] .case__back {
+      justify-self: start;
+    }
+    .case__hero[data-mini] .wrap > .case__mini {
+      --figure: clamp(4rem, 6.6vw, 7rem);
+      grid-column: 2;
+      grid-row: 2 / span 3;
+      align-self: center;
+      margin-top: 0;
+    }
+
     .case__block {
       grid-template-columns: minmax(10rem, 0.28fr) minmax(0, 1fr);
       gap: 2rem;

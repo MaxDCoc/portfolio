@@ -10,31 +10,28 @@ import { clipOf } from '../lib/clips'
 import { useReducedMotion } from '../lib/motion'
 import { nextTurn, type Turn } from '../lib/turns'
 import { Mini } from './minis/Minis'
+import { useReplay } from './minis/useReplay'
 import { ProjectClip, useCentred, useClipMode } from './ProjectClip'
 import { useTilt } from './fx/Fx'
 import './featured.css'
 
 type Surface = 'plate' | 'surface' | 'sunk' | 'lcd' | 'accent'
 
-/** Each card gets its own ground, so thirteen cards never read as one repeated tile. */
+/** Each card gets its own ground, so eleven cards never read as one repeated tile. */
 const SURFACE: Partial<Record<ProjectSlug, Surface>> = {
-  crowdwisdom: 'surface',
   dataleak: 'lcd',
   climax: 'accent',
   auctions: 'sunk',
   deployflow: 'surface',
 }
 const DOTTED = new Set<ProjectSlug>(['auctions', 'voltcare'])
-const WIDE = new Set<ProjectSlug>(['dataleak', 'eike', 'la-fabiana', 'voltcare'])
+const WIDE = new Set<ProjectSlug>(['dataleak', 'eike'])
 
 /** What the grid keeps of each card, to share out the turns: who can be seen, and how to play it again. */
 interface Player extends Turn {
   again: () => void
 }
 type Players = Map<Element, Player>
-
-/** The preview fades out before it starts over, so it never blinks. Same time as in featured.css. */
-const FADE = 320
 
 function FeaturedCard({ project, players }: { project: Project; players: Players }) {
   const { pick } = useI18n()
@@ -43,27 +40,19 @@ function FeaturedCard({ project, players }: { project: Project; players: Players
   const itemRef = useRef<HTMLLIElement>(null)
   // Hovering or focusing a card plays its preview again, as a hint that the case can be touched.
   // It also plays again when its video closes, and from time to time when the grid gives it the turn.
-  const [take, setTake] = useState(0)
-  const [leaving, setLeaving] = useState(false)
-  const replay = useCallback(() => {
-    setLeaving(false)
-    setTake((n) => n + 1)
+  const onStart = useCallback(() => {
     const player = itemRef.current && players.get(itemRef.current)
     if (player) player.at = performance.now()
   }, [players])
+  const { take, leaving, replay, again } = useReplay(onStart)
 
   useEffect(() => {
     const el = itemRef.current
     if (!el) return
-    players.set(el, { visible: false, covered: false, at: 0, again: () => setLeaving(true) })
+    players.set(el, { visible: false, covered: false, at: 0, again })
     return () => void players.delete(el)
-  }, [players])
+  }, [players, again])
 
-  useEffect(() => {
-    if (!leaving) return
-    const id = window.setTimeout(replay, FADE)
-    return () => window.clearTimeout(id)
-  }, [leaving, replay])
   // The card leans toward the pointer and a soft light follows it (Expo awards tile, CSSDA cards).
   const tilt = useTilt(5)
 
@@ -77,9 +66,9 @@ function FeaturedCard({ project, players }: { project: Project; players: Players
       const player = itemRef.current && players.get(itemRef.current)
       if (player) player.covered = covered
       // The video takes a moment to close: the preview starts over once part of it shows.
-      if (!covered) setLeaving(true)
+      if (!covered) again()
     },
-    [players],
+    [players, again],
   )
 
   return (
@@ -133,7 +122,7 @@ function FeaturedCard({ project, players }: { project: Project; players: Players
 }
 
 /**
- * The thirteen featured projects in an asymmetric grid. One observer follows which cards can be seen:
+ * The eleven featured projects in an asymmetric grid. One observer follows which cards can be seen:
  * the first time one shows up it is marked, which starts its preview, and from then on the cards in
  * sight take turns to play theirs again (lib/turns.ts).
  */

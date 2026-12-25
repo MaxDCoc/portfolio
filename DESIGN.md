@@ -75,6 +75,17 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de CrowdWisdom si existen: su portada es tipográfica porque no hay imágenes en el repo.
 
+## 24. Once destacados, y dos animaciones que se mudan a su página (24 de diciembre de 2026)
+
+Max pidió sacar de los destacados a La Fabiana y a CrowdWisdom, y poner las animaciones de sus tarjetas en sus propias secciones.
+
+- **Dónde quedan.** Los dos siguen en el índice de abajo, con su página completa.
+- **La grilla.** Pasa a once tarjetas en cinco filas, sin huecos. SUSI arriba a la izquierda y DeployFlow abajo a la derecha hacen de contrapeso; ChePrecio sube a la primera pantalla y VoltCare pasa a ser simple.
+- **Las animaciones.** Van en grande al lado del título de su página, en el lugar que estaba vacío en la computadora; en el celular van debajo de los botones. Se hacen al entrar, se repiten al pasar el mouse y cada 14 segundos mientras están a la vista, la misma pausa que en las tarjetas. Con movimiento reducido quedan quietas en su último cuadro.
+- **Sin recuadro.** Son números grandes, así que se apoyan en la página como el título, sin tarjeta alrededor.
+- **La línea de La Fabiana ahora es real.** Era un boceto; en su propia página, al lado del dashboard, se podía leer como un dato. Ahora es el costo administrativo de cada mes de 2023 y 2024, del repositorio del dashboard, y lo dice debajo.
+- **La regla.** Un proyecto con animación que no está en la grilla la muestra en su página (`CaseMini.tsx`). Si vuelve a los destacados, la animación vuelve a su tarjeta sola.
+
 ## 23. Eike, Cuentas claras y el ChePrecio nuevo (24 de diciembre de 2026)
 
 Max pidió sumar sus proyectos nuevos para que se vean como los otros, y actualizar los que cambiaron con sus videos y animaciones.

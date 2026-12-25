@@ -6,10 +6,10 @@ import { useI18n } from '../../lib/i18n'
 import './minis.css'
 
 /*
- * Small live previews for the home grid, one per featured project. Each one plays a short
- * sequence of what its case-study piece does when its card scrolls into view, and again from time
- * to time (lib/turns.ts). Their resting style is the last frame, so with reduced motion they
- * simply show it.
+ * Small live previews. Each one plays a short sequence of what its case-study piece does when it
+ * scrolls into view, and again from time to time (lib/turns.ts). A featured project has it on its
+ * card of the home grid; one that left the grid keeps it at the top of its own page (CaseMini.tsx).
+ * Their resting style is the last frame, so with reduced motion they simply show it.
  */
 
 const at = (i: number, extra?: Record<string, string>) => ({ '--i': i, ...extra }) as CSSProperties
@@ -54,7 +54,7 @@ function CrowdWisdom() {
   return (
     <div className="mini mini--crowd">
       <p className="mini__big dot">
-        <span className="mini__was">{pick(C.crowdwisdom.backtest)}</span>
+        <s className="mini__was">{pick(C.crowdwisdom.backtest)}</s>
         <span className="mini__strike" />
       </p>
       <p className="mini__corr">
@@ -236,9 +236,9 @@ function DeployFlow() {
   )
 }
 
-/** The shape of the line is a sketch; the figures beside it are the real report's. */
+/** The administrative cost of each month, January 2023 to December 2024, from the dashboard's own data (0 to 12 million). */
 const FABIANA_LINE =
-  '0,44 10,40 20,48 30,36 40,42 50,32 60,38 70,27 80,35 90,31 100,40 110,25 120,33 130,28 140,37 150,23 160,31 170,27 180,35 190,21 200,29 210,25 220,33 230,23 240,27'
+  '0.0,72.0 10.4,71.9 20.9,74.4 31.3,63.4 41.7,67.7 52.2,70.1 62.6,57.6 73.0,59.8 83.5,52.9 93.9,57.2 104.3,57.0 114.8,44.7 125.2,53.4 135.7,47.4 146.1,44.0 156.5,48.6 167.0,30.5 177.4,39.0 187.8,33.1 198.3,33.2 208.7,6.3 219.1,9.6 229.6,10.2 240.0,3.9'
 
 function LaFabiana() {
   const { pick } = useI18n()
@@ -251,12 +251,13 @@ function LaFabiana() {
         <p className="mini__caption">{pick(c.target)}</p>
       </div>
       <div className="mini__chart">
-        <svg viewBox="0 0 240 100" preserveAspectRatio="none">
-          <line x1="0" y1="74" x2="240" y2="74" />
+        <svg viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="99" x2="240" y2="99" />
           <polyline points={FABIANA_LINE} />
         </svg>
         <span className="mini__cover" />
       </div>
+      <p className="mini__caption mini__months">{pick(c.months)}</p>
     </div>
   )
 }
@@ -302,7 +303,9 @@ const MINIS: Partial<Record<ProjectSlug, ComponentType>> = {
   voltcare: VoltCare,
 }
 
-/** The preview for one featured project, or nothing for a project without one. */
+export const hasMini = (slug: ProjectSlug): boolean => slug in MINIS
+
+/** The preview of one project, or nothing for a project without one. */
 export function Mini({ slug }: { slug: ProjectSlug }) {
   const Preview = MINIS[slug]
   return Preview ? <Preview /> : null

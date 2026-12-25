@@ -95,10 +95,10 @@ const scrollTop = (page, selector) =>
   const tabs = await page.locator('#toolbox [role="tab"]').count()
   check('toolbox: every group is visible', groups >= 9 && tabs === 0, `groups=${groups} tabs=${tabs}`)
 
-  // The featured grid: thirteen cards in the order of the design, each one a link to its case.
+  // The featured grid: eleven cards in the order of the design, each one a link to its case.
   const featured = await page.evaluate(() => [...document.querySelectorAll('.feat a')].map((a) => new URL(a.href).pathname))
-  const order = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'eike', 'cheprecio', 'climax', 'carpincho', 'auctions', 'cuentas-claras', 'deployflow', 'la-fabiana', 'voltcare']
-  check('work: thirteen featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
+  const order = ['susi', 'faro', 'cheprecio', 'climax', 'dataleak', 'eike', 'carpincho', 'auctions', 'deployflow', 'cuentas-claras', 'voltcare']
+  check('work: eleven featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
 
   // doors can be opened without a mouse (dev server exposes the scene)
   await page.evaluate(() => {
@@ -200,7 +200,7 @@ const scrollTop = (page, selector) =>
     const running = document.getAnimations().filter((a) => a.effect?.target?.closest?.('.mini')).length
     return { count: all.length, empty: all.filter((m) => m.getBoundingClientRect().height < 40).length, running }
   })
-  check('reduced motion: minis show their final frame', minis.count === 13 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
+  check('reduced motion: minis show their final frame', minis.count === 11 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
   await page.screenshot({ path: 'e2e/out/home-reduced-motion.png' })
   check('reduced motion: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
   await context.close()
@@ -224,8 +224,9 @@ const scrollTop = (page, selector) =>
 }
 
 // ---------------------------------------------------------------- interactive pieces
-// Mirrors FEATURED_ORDER in src/content/projects.ts, plus LockIT!, which has its own chapter.
-const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'eike', 'cheprecio', 'climax', 'carpincho', 'auctions', 'cuentas-claras', 'deployflow', 'la-fabiana', 'voltcare', 'lockit']
+// Mirrors FEATURED_ORDER in src/content/projects.ts, plus LockIT!, which has its own chapter, and
+// the two of the index that have a piece.
+const PIECE_CASES = ['susi', 'faro', 'cheprecio', 'climax', 'dataleak', 'eike', 'carpincho', 'auctions', 'deployflow', 'cuentas-claras', 'voltcare', 'lockit', 'crowdwisdom', 'la-fabiana']
 {
   const missing = []
   const noisy = []
@@ -546,6 +547,7 @@ for (const [label, path, theme] of [
   ['home light', '/', 'light'],
   ['home es', '/es/', 'dark'],
   ['case', '/work/crowdwisdom', 'dark'],
+  ['case with a chart', '/es/work/la-fabiana', 'light'],
   ['case faro', '/work/faro', 'dark'],
   ['case carpincho', '/work/carpincho', 'light'],
   ['case dataleak', '/work/dataleak', 'dark'],
@@ -574,7 +576,7 @@ for (const [label, path, theme] of [
 
 // ---------------------------------------------------------------- project clips
 {
-  const CARD = '.feat__card[data-slug="la-fabiana"]'
+  const CARD = '.feat__card[data-slug="eike"]'
   const clip = (page) =>
     page.evaluate((q) => {
       const v = document.querySelector(`${q} video`)
@@ -614,7 +616,7 @@ for (const [label, path, theme] of [
     await page.waitForTimeout(400)
     const off = await clip(page)
     check('clip: it closes and stops when the mouse leaves', !off.open && off.paused, JSON.stringify(off))
-    await page.locator('.feat__card[data-slug="deployflow"]').focus()
+    await page.locator('.feat__card[data-slug="dataleak"]').focus()
     await page.keyboard.press('Tab')
     check('clip: the keyboard opens it too', await opened(page))
     check('clip: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
@@ -761,6 +763,47 @@ for (const [label, path, theme] of [
     const plays = await watch(page)
     await page.waitForTimeout(17000)
     check('previews: with reduced motion they stay still', (await plays()).length === 0)
+    await context.close()
+  }
+}
+
+// ---------------------------------------------------------------- the animations that live in their own page
+for (const [slug, words] of [
+  ['crowdwisdom', ['+55,0%', '0,15']],
+  ['la-fabiana', ['23,75%', 'Meta: 15%']],
+]) {
+  const moving = (page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.case__mini')).length)
+  {
+    const { page, context, errors } = await open(`/es/work/${slug}`, { width: 1536, height: 730 })
+    const text = await page.locator('.case__mini').innerText()
+    await page.waitForTimeout(3500)
+    const rest = await moving(page)
+    await page.mouse.move(5, 700)
+    await page.hover('.case__mini')
+    await page.waitForTimeout(250)
+    const again = await moving(page)
+    // Beside the title, whole on the first screen, and touching none of the words.
+    const place = await page.evaluate(() => {
+      const box = (q) => document.querySelector(q).getBoundingClientRect()
+      const mini = box('.case__mini')
+      const range = document.createRange()
+      const right = ['.case__title', '.case__tagline'].map((q) => (range.selectNodeContents(document.querySelector(q)), range.getBoundingClientRect().right))
+      return { free: Math.round(mini.left - Math.max(...right)), top: Math.round(mini.top), bottom: Math.round(mini.bottom) }
+    })
+    check(`${slug}: its animation is at the top of its page, and the pointer plays it again`,
+      words.every((w) => text.includes(w)) && rest === 0 && again > 0 && place.free > 0 && place.top > 60 && place.bottom <= 730 && errors.length === 0,
+      JSON.stringify({ rest, again, place }) + errors.join())
+    await context.close()
+  }
+  {
+    const { page, context } = await open(`/work/${slug}`, { width: 390, height: 844, touch: true, reducedMotion: 'reduce' })
+    await page.locator('.case__mini').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(500)
+    const wide = await page.evaluate(() => {
+      const mini = document.querySelector('.case__mini')
+      return [document.documentElement.scrollWidth - innerWidth, mini.scrollWidth - mini.clientWidth]
+    })
+    check(`${slug} (phone): its animation fits, and rests with reduced motion`, wide.every((n) => n <= 0) && (await moving(page)) === 0, wide.join())
     await context.close()
   }
 }

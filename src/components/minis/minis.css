@@ -1,7 +1,8 @@
 @layer components {
   /*
-   * Every preview reads its colours from the card around it: --card-bg, --card-fg, --card-accent,
-   * --card-ink-2 and --card-line. The resting style of each part is its last frame.
+   * Every preview reads its colours from what holds it, a card of the grid or the top of a page:
+   * --card-bg, --card-fg, --card-accent, --card-ink-2 and --card-line. The resting style of each
+   * part is its last frame.
    */
   .mini {
     --ok: #4cc38a;
@@ -112,7 +113,9 @@
     font-size: var(--step-3);
     line-height: 1;
   }
+  /* Struck out by the line that draws itself, not by the browser's. */
   .mini__was {
+    text-decoration: none;
     opacity: 0.55;
   }
   .mini__strike {
@@ -481,12 +484,13 @@
     font-weight: 680;
   }
 
-  /* La Fabiana: one indicator and its target */
+  /* La Fabiana: one indicator with its target, and the cost behind it month by month */
   .mini--fabiana {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: center;
     gap: 1.25rem;
+  }
+  .mini__months {
+    margin-top: -0.6rem;
   }
   .mini__kpi {
     display: grid;
@@ -520,9 +524,8 @@
     vector-effect: non-scaling-stroke;
   }
   .mini__chart line {
-    stroke: var(--card-accent);
+    stroke: var(--card-line);
     stroke-width: 1.5;
-    stroke-dasharray: 5 5;
     vector-effect: non-scaling-stroke;
   }
   .mini--fabiana .mini__cover {
@@ -568,21 +571,21 @@
     --c: color-mix(in oklab, var(--card-fg) 55%, transparent);
   }
 
-  /* Narrow cards stack La Fabiana's figure over its line. */
-  @container (max-width: 26rem) {
-    .mini--fabiana {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .mini__chart {
-      height: 5.5rem;
-    }
-  }
-
   /*
    * The sequences. Each one waits, paused on its first frame, until the grid marks the card as
    * in view. Without this block every part simply rests on its last frame.
    */
   @media (prefers-reduced-motion: no-preference) {
+    /* A preview that starts over fades out and in again, so it never blinks (FADE in useReplay.ts). */
+    [data-again] > .mini {
+      animation: mini-fade 0.32s var(--ease-out) both;
+    }
+    [data-leaving] > .mini {
+      opacity: 0;
+      animation: none;
+      transition: opacity 0.32s var(--ease-out);
+    }
+
     .mini *,
     .mini *::after {
       animation-duration: 0.5s;

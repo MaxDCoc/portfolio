@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { statSync } from 'node:fs'
 import { CLIP_NOTES } from '../src/content/clips'
-import { FEATURED, FINAL_PROJECT } from '../src/content/projects'
+import { PROJECT_SLUGS } from '../src/content/slugs'
 import { clipMode, clipOf, CLIP_SLUGS, plays, stillOf } from '../src/lib/clips'
 // @ts-expect-error the recorder's script is plain JavaScript
 import { CLIPS } from '../scripts/clips.mjs'
@@ -43,10 +43,9 @@ describe('the clip of a page, which has a button', () => {
 })
 
 describe('the clip files', () => {
-  it('belong to the final project or to a featured one, the ones with a place that plays them', () => {
-    const shown = [FINAL_PROJECT, ...FEATURED].map((p) => p.slug)
+  it('belong to a project, whose page plays them', () => {
     expect(CLIP_SLUGS.length).toBeGreaterThan(0)
-    for (const slug of CLIP_SLUGS) expect(shown).toContain(slug)
+    for (const slug of CLIP_SLUGS) expect(PROJECT_SLUGS).toContain(slug)
   })
 
   it('come with a still, and with a note in both languages on what they show', () => {
