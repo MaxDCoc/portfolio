@@ -1,0 +1,365 @@
+@layer components {
+  /* The list and the ticket keep Eike's own colours in both themes: they are its screens, not the page's. */
+  .ek {
+    --violet: #3d2a8c;
+    --violet-deep: #291a62;
+    --lime: #c6f04d;
+    --lavender: #efedf8;
+    --night: #1f1550;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  }
+  .ek__desk,
+  .ek__page {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    padding: clamp(1rem, 1.8vw, 1.5rem);
+    border-radius: 14px;
+    background: var(--lavender);
+    color: var(--night);
+  }
+  .ek__desk {
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+  .ek__title {
+    font-size: var(--step-0);
+    font-weight: 740;
+    line-height: 1.25;
+  }
+  .ek__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+  .ek__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    font-weight: 680;
+  }
+  .ek__status::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #2f8f4e;
+  }
+  .ek__status[data-status='offline'] {
+    color: #a3221c;
+  }
+  .ek__status[data-status='offline']::before {
+    background: currentColor;
+  }
+  .ek__status[data-status='sending']::before {
+    background: #b57a00;
+  }
+
+  .ek__label {
+    font-size: var(--step--1);
+    font-weight: 660;
+    color: #564c80;
+  }
+  .ek__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.6rem;
+  }
+  .ek__field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ek__input {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+    border: 2px solid var(--violet);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .ek__input:focus-within {
+    box-shadow: 0 0 0 3px rgb(61 42 140 / 0.28);
+  }
+  .ek__input input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: max(1rem, 16px);
+  }
+  .ek__gets {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+    max-width: 9rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: var(--lavender);
+    font-size: var(--step--1);
+    line-height: 1.15;
+  }
+  .ek__gets b {
+    font-size: var(--step-1);
+    color: var(--violet);
+    font-variant-numeric: tabular-nums;
+  }
+  .ek__add {
+    min-height: 3rem;
+    border-color: var(--violet);
+    border-radius: 12px;
+    background: var(--violet);
+    color: #fff;
+  }
+  .ek__add:hover:not(:disabled) {
+    border-color: var(--violet-deep);
+    background: var(--violet-deep);
+  }
+
+  /* Room for six people, so the piece does not jump as they come and go. */
+  .ek__list {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    min-height: 15.4rem;
+    max-height: 15.4rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .ek__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 10px;
+    background: #fff;
+    font-size: var(--step--1);
+    font-weight: 620;
+  }
+  .ek__list b {
+    min-width: 1.2em;
+    font-size: var(--step-0);
+    color: var(--violet);
+    font-variant-numeric: tabular-nums;
+  }
+  .ek__note {
+    margin-left: auto;
+    color: #564c80;
+    font-weight: 560;
+  }
+  .ek__note[data-unsent] {
+    color: #a3221c;
+    font-weight: 660;
+  }
+  .ek__list .ek__empty {
+    background: none;
+    padding-inline: 0;
+    color: #564c80;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ek__list li {
+      animation: ek-in 0.35s var(--ease-out);
+    }
+    .ek__ticket {
+      animation: ek-print 0.7s var(--ease-out);
+    }
+  }
+  @keyframes ek-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes ek-print {
+    from {
+      transform: translateY(-62%);
+    }
+  }
+
+  .ek__bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.7rem;
+    border-radius: 14px;
+    background: var(--violet);
+  }
+  .ek__inside {
+    display: grid;
+    place-items: center;
+    min-width: 4.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 10px;
+    background: #fff;
+    line-height: 1.1;
+  }
+  .ek__inside b {
+    font-size: var(--step-2);
+    color: var(--violet);
+    font-variant-numeric: tabular-nums;
+  }
+  .ek__next {
+    min-height: 3rem;
+    border-radius: 12px;
+    background: var(--lime);
+    color: var(--night);
+    font-weight: 740;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .ek__next:active {
+    transform: scale(0.98);
+  }
+  .ek__next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ek__bar .ek__net {
+    height: 100%;
+    border-color: transparent;
+    border-radius: 12px;
+    background: var(--violet-deep);
+    color: #fff;
+  }
+  .ek__bar .ek__net:hover {
+    background: var(--night);
+  }
+  .ek :is(button, .ek__list):focus-visible {
+    outline: 2px solid var(--night);
+    outline-offset: 2px;
+  }
+  .ek__bar button:focus-visible {
+    outline-color: #fff;
+  }
+
+  /* The public page: a paper number coming out of its slot. */
+  .ek__page {
+    grid-template-rows: auto 1fr auto;
+  }
+  .ek__machine {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    justify-items: center;
+    padding: 1.2rem 1.2rem 1.6rem;
+    border-radius: 14px;
+    background: var(--violet);
+    overflow: clip;
+  }
+  .ek__office {
+    padding-bottom: 0.9rem;
+    color: #fff;
+    font-weight: 720;
+    text-align: center;
+  }
+  .ek__slot {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 15rem);
+    height: 0.75rem;
+    border-radius: 99px;
+    background: var(--night);
+  }
+  .ek__machine::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 3.6rem;
+    background: var(--violet);
+  }
+  .ek__office {
+    position: relative;
+    z-index: 2;
+  }
+  .ek__ticket {
+    --tooth: 0.75rem;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.2rem;
+    width: min(88%, 13rem);
+    min-height: 13rem;
+    margin-top: -0.35rem;
+    padding: 1.6rem 1rem 1.9rem;
+    background: #fff;
+    text-align: center;
+    font-weight: 660;
+    /* The torn edge. */
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 0.5px) no-repeat,
+      conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 50% 100% / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  }
+  .ek__attends {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--step--1);
+    color: #564c80;
+  }
+  .ek__attends::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 2px var(--violet);
+  }
+  .ek__number {
+    font-size: calc(var(--step-4) * 1.25);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--violet);
+    font-variant-numeric: tabular-nums;
+  }
+  .ek__stale {
+    font-size: var(--step--1);
+    line-height: 1.4;
+    color: #564c80;
+    visibility: hidden;
+  }
+  .ek__stale[data-on] {
+    visibility: visible;
+  }
+  .ek__rule {
+    max-width: 70ch;
+    margin-top: 1rem;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .ek {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ek__list {
+      min-height: 10.2rem;
+      max-height: 10.2rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .ek__form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ek__bar {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .ek__bar .ek__net {
+      grid-column: 1 / -1;
+      min-height: 2.75rem;
+    }
+  }
+}

@@ -45,9 +45,6 @@ function Browser({ name, className = '' }: { name: string; className?: string })
 }
 
 const T = {
-  cheap: { en: 'Cheap', es: 'Barato' },
-  normal: { en: 'Normal', es: 'Normal' },
-  expensive: { en: 'Expensive', es: 'Caro' },
   portfolio: { en: 'backtest portfolio, 2024. Discarded.', es: 'cartera del backtest, 2024. Descartada.' },
   carpincho: {
     en: ['256 shards', 'Append-only file', 'Pub/sub', 'Fuzz-tested parser'],
@@ -91,21 +88,12 @@ function CrowdWisdom({ lang }: { lang: Lang }) {
   )
 }
 
-function ChePrecio({ lang }: { lang: Lang }) {
+function ChePrecio() {
   return (
     <div className="cover cover--cp">
-      <div className="cp__frame">
-        <span className="cp__corner cp__corner--tl" />
-        <span className="cp__corner cp__corner--tr" />
-        <span className="cp__corner cp__corner--bl" />
-        <span className="cp__corner cp__corner--br" />
-        <p className="cp__word">ChePrecio</p>
-      </div>
-      <ul className="cp__verdicts">
-        <li>{T.cheap[lang]}</li>
-        <li data-on="true">{T.normal[lang]}</li>
-        <li>{T.expensive[lang]}</li>
-      </ul>
+      <Phone name="cheprecio-home" className="cp__phone cp__phone--a" />
+      <Phone name="cheprecio-verdict" className="cp__phone cp__phone--b" />
+      <Phone name="cheprecio-where" className="cp__phone cp__phone--c" />
     </div>
   )
 }
@@ -354,7 +342,21 @@ export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
         </div>
       )
     case 'cheprecio':
-      return <ChePrecio lang={lang} />
+      return <ChePrecio />
+    case 'eike':
+      return (
+        <div className="cover cover--duo">
+          <Browser name="eike-desktop" />
+          <Phone name="eike-mobile" className="cover__phone cover__phone--c" />
+        </div>
+      )
+    case 'cuentas-claras':
+      return (
+        <div className="cover cover--duo">
+          <Browser name="cuentas-desktop" />
+          <Phone name="cuentas-mobile" className="cover__phone cover__phone--c" />
+        </div>
+      )
     case 'la-fabiana':
       return (
         <div className="cover cover--shot">

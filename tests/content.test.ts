@@ -34,16 +34,18 @@ describe('projects', () => {
     expect(new Set(PROJECT_SLUGS).size).toBe(PROJECT_SLUGS.length)
   })
 
-  it('features eleven projects in the grid order, each with metrics', () => {
+  it('features thirteen projects in the grid order, each with metrics', () => {
     expect(FEATURED.map((p) => p.slug)).toEqual([
       'susi',
       'faro',
       'crowdwisdom',
       'dataleak',
+      'eike',
+      'cheprecio',
       'climax',
       'carpincho',
-      'cheprecio',
       'auctions',
+      'cuentas-claras',
       'deployflow',
       'la-fabiana',
       'voltcare',
@@ -94,7 +96,7 @@ describe('projects', () => {
 
   it('describes README-sourced projects in a neutral voice, with a link to the repository', () => {
     const neutral = PROJECT_LIST.filter((p) => p.neutral)
-    expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'faro', 'flota-ops'])
+    expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'cuentas-claras', 'eike', 'faro', 'flota-ops'])
     for (const p of neutral) {
       expect(p.links.some((link) => link.kind === 'code'), `${p.slug} links to its code`).toBe(true)
       const copy = [p.context.en, p.role.en, ...p.highlights.en, p.decision?.body.en ?? '', CLIP_NOTES[p.slug]?.note.en ?? ''].join(' ')

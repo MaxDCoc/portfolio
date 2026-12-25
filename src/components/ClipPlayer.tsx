@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { CLIP_NOTES } from '../content/clips'
 import type { ProjectSlug } from '../content/slugs'
 import { clipOf, stillOf } from '../lib/clips'
@@ -14,8 +15,13 @@ export function ClipPlayer({ slug, caption }: { slug: ProjectSlug; /** In place 
   const src = clipOf(slug)
   const info = CLIP_NOTES[slug]
   if (!src || !info) return null
+  const [width, height] = info.size
   return (
-    <figure className="clip" data-phone={info.size[1] > info.size[0] || undefined}>
+    <figure
+      className="clip"
+      data-phone={height > width * 1.2 || undefined}
+      style={{ '--ratio': width / height } as CSSProperties}
+    >
       <Film src={src} still={stillOf(slug)} size={info.size} label={t.clip.label} />
       <figcaption>{caption ?? pick(info.note)}</figcaption>
     </figure>

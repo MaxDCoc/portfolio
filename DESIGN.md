@@ -73,7 +73,25 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Confirmar el dato "Busco: trabajo remoto en full stack o embebidos" de Sobre mí (es una inferencia).
 - Confirmar "Desarrollador" en lugar de "Ingeniero" en la versión en español.
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
-- Sumar capturas reales de ChePrecio y de CrowdWisdom si existen: sus portadas son tipográficas porque no hay imágenes en el repo.
+- Sumar capturas reales de CrowdWisdom si existen: su portada es tipográfica porque no hay imágenes en el repo.
+
+## 23. Eike, Cuentas claras y el ChePrecio nuevo (24 de diciembre de 2026)
+
+Max pidió sumar sus proyectos nuevos para que se vean como los otros, y actualizar los que cambiaron con sus videos y animaciones.
+
+- **Qué cambió.** Se revisaron todos los repositorios públicos. Entran Eike y Cuentas claras (`analizador-servicios`). ChePrecio se rehízo entero, así que su ficha se escribió de nuevo: ya no lee etiquetas con una foto, compara precios y calcula cuánto cuesta cada cosa por año, por kilo o por litro. Los demás no tenían cambios.
+- **La grilla.** Pasa a trece tarjetas y sigue sin huecos. Eike es ancha, porque su pantalla lo es; ChePrecio ocupa dos filas de alto, como un celular, y su video se ve casi entero; Cuentas claras es simple. El orden de lectura y el del teclado coinciden en los tres anchos.
+- **Cada tarjeta con su color.** Son los de cada proyecto: el violeta y el papel de turno de Eike, el celeste y la etiqueta amarilla de ChePrecio, el verde de Cuentas claras. El naranja sigue siendo el único acento de la página.
+- **Las vistas previas.** Eike imprime un número que avanza aunque se corte internet. ChePrecio divide el precio por los años y lo ubica entre barato y caro, con la cuenta real del lavarropas de su video. Cuentas claras cierra las deudas de su demo en los meses que da su plan (una prueba lo controla).
+- **Las piezas.** Repiten las reglas del código de cada uno, con sus tests:
+  - Eike: anotar gente, cortar internet y seguir. La lista reparte sus propios números y la página pública se entera cuando vuelve la conexión.
+  - Cuentas claras: cuánto pagar por mes y cuál deuda va primero. Los resultados son los mismos que da la app, al peso.
+  - ChePrecio: mover el precio y la duración de dos productos y ver cuál conviene, con los límites de la app.
+- **Los videos.** ChePrecio se grabó con precios reales de ese día; Eike en su modo prueba, con el corte de internet hecho a propósito; Cuentas claras en su modo demo. Nunca se abrieron los documentos ni la base personal de Max.
+- **La voz.** Eike y Cuentas claras se cuentan desde su README, sin primera persona, como Faro y carpincho.
+- **Herramientas.** Se suman HTMX, SQLite y MCP.
+- **Dos arreglos de paso.** En computadoras lentas el navegador avisa varias cosas juntas ("no se ve", "ahora sí") y el código leía solo la primera: un video podía quedar quieto para siempre, o las fotos y el locker 3D sin aparecer. Ahora vale el último aviso (`src/lib/seen.ts`, con su prueba). Y con movimiento reducido los títulos ya no esperan ocultos.
+- **Qué no se afirma.** ChePrecio no está alojada y a Eike le falta la prueba en un consultorio. Las dos cosas están dichas en sus páginas.
 
 ## 22. Fotos y videos de los eventos (20 de diciembre de 2026)
 
@@ -95,7 +113,7 @@ Max notó que la página recién se veía bien con el navegador al 90%. Su panta
 
 - **Se escala entera desde un solo lugar.** El tamaño base (`html` en `base.css`) va del 90% al 100% según el ancho: 14,4 px hasta 1536 px, 16 px desde 1707 px. Como todo está en `rem`, textos, espacios y cajas bajan juntos.
 - **Las medidas que estaban en píxeles pasaron a `rem`** (botones, ancho máximo, barra, radios de tarjeta). Bordes, sombras y puntos siguen en píxeles.
-- **Porcentajes en los dos extremos**, así se respeta el tamaño de letra que cada uno eligió en su navegador. El texto para leer no baja de 12 px (11,5 px en una etiqueta de ChePrecio).
+- **Porcentajes en los dos extremos**, así se respeta el tamaño de letra que cada uno eligió en su navegador. El texto para leer no baja de 12 px.
 - **Celulares y tablets quedan igual:** solo aplica desde 900 px y con mouse o touchpad.
 - De paso, la barra entra bien a 900 y 1280 px, donde antes sobresalía o partía "Ctrl K" en dos.
 - **Los enlaces del menú paran donde corresponde.** Lenis ya descuenta `scroll-padding`, y el código lo descontaba otra vez: cada sección quedaba unos 145 px más abajo. El capítulo de LockIT! ahora queda entero en pantalla.
@@ -129,8 +147,8 @@ Segunda etapa de lo tomado de codybrowndesign.com: un clip corto y sin sonido de
 - **Cómo se graba.** `npm run clips` abre el proyecto real y lo filma cuadro por cuadro con un reloj falso, así sale fluido en cualquier máquina. Solo se muestra lo que el proyecto hace de verdad. Para sumar otro hace falta un guion en `scripts/clips.mjs`, donde dice qué tiene que estar corriendo, y su nota en `src/content/clips.ts`; la tarjeta lo encuentra por el nombre del archivo. VoltCare es un reporte de Power BI, así que sale de una grabación de pantalla de Max (`film`, en la carpeta `FILMS`).
 - **Qué es inventado.** Los clientes de Climax, el paquete de LockIT! y quienes pujan en Subastas. En LockIT! también se simula la respuesta del locker, porque la placa no estaba conectada. Nunca se graba con datos de clientes reales.
 - **Qué se repite o se simula.** En DataLeak la página, el modelo de demanda y sus datos son los reales; los planes del asistente son los que dio el modelo en la evaluación del proyecto (A02 y A07), servidos por un programa local para no gastar el cupo de nadie. Corre sobre una copia, sin los chats guardados. DeployFlow se graba en el modo simulado de su propio panel, pensado para una máquina sin Docker. Las dos cosas están dichas debajo de cada video.
-- **Los que faltan.** CrowdWisdom (su página necesita archivos de datos que no están en el repositorio) y ChePrecio (es una app de celular).
-- **Peso.** Hasta 700 KB por clip, con una prueba que lo controla. Van de 75 KB (carpincho) a 603 KB (LockIT!).
+- **El que falta.** CrowdWisdom: su página necesita archivos de datos que no están en el repositorio.
+- **Peso.** Hasta 700 KB por clip, con una prueba que lo controla. Van de 75 KB (carpincho) a 635 KB (ChePrecio).
 
 ## 18. Formulario de contacto (19 de diciembre de 2026)
 
@@ -214,7 +232,7 @@ Pedido de Max: que los proyectos tengan más información y "cosas especiales", 
   - CrowdWisdom: mismo día contra día siguiente, para ver cómo cae la correlación.
   - DataLeak: las capas Bronze, Silver y Gold y tres preguntas reales al asistente, incluida una en la que se abstiene.
   - Climax: registrar un servicio calcula la próxima visita y la suma a la lista de servicios a contactar.
-  - ChePrecio: escanear una etiqueta de ejemplo y compararla con la media del mercado.
+  - ChePrecio: escanear una etiqueta de ejemplo y compararla con la media del mercado. (Reemplazada el 24 de diciembre: ver sección 23.)
   - La Fabiana y VoltCare: capturas reales con puntos "+" que explican cada indicador.
   - LockIT!: el slider antes/después de su landing.
 - **Capítulo de LockIT!:** puntos "+" que siguen a las piezas del modelo 3D (ESP32, servo y pestillo, reed switch, teclado y lector QR), visibles en la portada del capítulo y en el paso Firmware. Las pestañas de pasos se llenan con el scroll y llevan a cada paso. En App, Mensaje y Puerta aparece una notificación de la app que se va sola a los cinco segundos.

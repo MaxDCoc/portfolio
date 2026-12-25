@@ -2,7 +2,7 @@
 
 Software Engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
 The home page opens with the person (hero, then About), then the final degree project (LockIT!, with the live 3D locker), then the rest of the work.
-Eleven featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
+Thirteen featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
 piece that replays something true about the project (a queue, a Redis-compatible CLI, a SQL agent, a price check).
 
 The build writes one HTML file per address (`/es/`, `/work/<slug>`, `/es/work/<slug>`). The app is the same bundle
@@ -28,27 +28,27 @@ npm run og         # rebuilds public/og.jpg, the social share image
 Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that ships with Windows through
 `playwright-core`, so no browser is downloaded.
 
-## Checks that run clean today (20 December 2026)
+## Checks that run clean today (24 December 2026)
 
 - `tsc --noEmit` with `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
-- 142 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
+- 155 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
   every LCD line fits 16 columns and the 5x7 font, the final project stays out of the work lists, projects
   described from their README never use the first person, the phone number is never published, and the logic
   each piece replays (Faro's incident state machine, carpincho's commands, the auction close, Climax's next visit, the
-  ChePrecio price gap, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
+  ChePrecio cost per year, Eike's queue without internet, the Cuentas claras debt plan, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
   text scramble, the letter weights near the pointer, the sticker bounds, the count-up and the lit words), and the
   contact form's rules and its function, with Resend replaced by a stub, when a project clip plays, how much it weighs and that it has a still and a
-  note, whose turn it is to repeat its preview, where the squirrel of the contact form looks, the order of the hero photos
+  note, whose turn it is to repeat its preview, that everything that waits to be on the screen goes by the latest notice, where the squirrel of the contact form looks, the order of the hero photos
   and of the piles of event photos, and that every photo exists and is described in both languages.
-- 148 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
-  final project gets close, the eleven featured cards in order, every toolbox group visible, the HTML served for each
+- 158 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
+  final project gets close, the thirteen featured cards in order, every toolbox group visible, the HTML served for each
   address, theme and language switching, the command palette, 404, reduced motion, print, every case rendering its
   piece, a piece that keeps its state through a language switch, no horizontal scroll on a phone (every featured
   case at 375 px), the contact form on a desktop and on a phone (errors, failures, the door that shuts when a message
   goes out, and the squirrel that peeks over it), the project clips (mouse, keyboard, phone, reduced motion, nothing downloaded early; on every
   project page that has one and in the LockIT! chapter, with their pause button), the previews taking turns to play
   again, the hero photos (order, pause, reduced motion), the award folders (tabs, keyboard, three window sizes) and
-  their piles of photos (button, drag, video), and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on four case pages.
+  their piles of photos (button, drag, video), and axe (WCAG 2.1 A and AA) on home in both themes, in Spanish and on seven case pages.
   A 403 from the GitHub API (60 requests an hour per IP) is not counted as an error: the site falls back to its
   snapshot of recent repos.
 - Lighthouse was last run on 7 November 2026, before the two redesigns (accessibility, best practices and SEO at

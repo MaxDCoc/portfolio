@@ -1,5 +1,5 @@
 @layer components {
-  /* Eleven featured projects: an asymmetric grid where every card is one link to its case. */
+  /* Thirteen featured projects: an asymmetric grid where every card is one link to its case. */
   .feat {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -7,7 +7,8 @@
     grid-template-areas:
       'susi susi faro crowdwisdom'
       'susi susi dataleak dataleak'
-      'climax carpincho cheprecio auctions'
+      'eike eike cheprecio climax'
+      'carpincho auctions cheprecio cuentas-claras'
       'deployflow deployflow la-fabiana la-fabiana'
       'deployflow deployflow voltcare voltcare';
     gap: clamp(0.75rem, 1.2vw, 1.25rem);
@@ -53,6 +54,10 @@
   }
   .feat__card[data-tone='light'] {
     --card-accent: #b04a00;
+  }
+  /* Navy on a mid-tone sky: the secondary text needs more of the navy to stay readable. */
+  .feat__card[data-slug='cheprecio'] {
+    --card-ink-2: color-mix(in oklab, var(--card-fg) 88%, transparent);
   }
   .feat__card[data-surface='surface'] {
     --card-bg: var(--bg-elev);
@@ -241,8 +246,10 @@
         'susi susi'
         'faro crowdwisdom'
         'dataleak dataleak'
-        'climax carpincho'
-        'cheprecio auctions'
+        'eike eike'
+        'cheprecio climax'
+        'cheprecio carpincho'
+        'auctions cuentas-claras'
         'deployflow deployflow'
         'la-fabiana la-fabiana'
         'voltcare voltcare';
@@ -258,10 +265,12 @@
         'faro'
         'crowdwisdom'
         'dataleak'
+        'eike'
+        'cheprecio'
         'climax'
         'carpincho'
-        'cheprecio'
         'auctions'
+        'cuentas-claras'
         'deployflow'
         'la-fabiana'
         'voltcare';

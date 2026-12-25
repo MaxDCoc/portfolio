@@ -13,9 +13,9 @@ import { writeFile } from 'node:fs/promises'
 const KEYS = [
   'anthropic', 'apacheecharts', 'arduino', 'blender', 'clickup', 'cloudinary', 'cplusplus', 'django', 'docker',
   'dotnet', 'espressif', 'expo', 'express', 'fastapi', 'fastify', 'git', 'github', 'githubactions', 'gnubash', 'go',
-  'greensock', 'huawei', 'javascript', 'jest', 'jira', 'jsonwebtokens', 'linux', 'mariadb', 'mqtt', 'mysql', 'n8n',
+  'greensock', 'htmx', 'huawei', 'javascript', 'jest', 'jira', 'jsonwebtokens', 'linux', 'mariadb', 'modelcontextprotocol', 'mqtt', 'mysql', 'n8n',
   'nestjs', 'nextdotjs', 'numpy', 'ollama', 'pandas', 'postgresql', 'prisma', 'prometheus', 'pwa', 'pytest', 'python',
-  'railway', 'raspberrypi', 'react', 'redis', 'scikitlearn', 'socketdotio', 'sqlalchemy', 'supabase', 'svelte',
+  'railway', 'raspberrypi', 'react', 'redis', 'scikitlearn', 'socketdotio', 'sqlalchemy', 'sqlite', 'supabase', 'svelte',
   'tailwindcss', 'threedotjs', 'timescale', 'traefikproxy', 'trello', 'typeorm', 'typescript', 'vercel', 'vite',
   'vitest', 'zod',
 ]

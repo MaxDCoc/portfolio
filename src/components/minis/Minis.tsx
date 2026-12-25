@@ -112,19 +112,80 @@ function Carpincho() {
   )
 }
 
+/** ChePrecio: the price, divided by the years it lasts, lands somewhere between cheap and expensive. */
 function ChePrecio() {
   const { pick } = useI18n()
+  const c = C.cheprecio
   return (
     <div className="mini mini--cheprecio">
-      <div className="mini__tag">
-        {C.cheprecio.map((mark, i) => (
-          <p key={mark.en} className="mini__row" style={at(i)} data-row={i}>
-            <span className="mini__ink" />
-            <span className="mini__mark">{pick(mark)}</span>
-          </p>
+      <ol className="mini__sum">
+        {c.steps.map((s, i) => (
+          <li key={s.label.en} style={at(i)} data-sign={['', '÷', '='][i]}>
+            <span className="mini__amount">{pick(s.value)}</span>
+            <span className="mini__unit">{pick(s.label)}</span>
+          </li>
         ))}
-        <span className="mini__scan" />
+      </ol>
+      <div className="mini__scale">
+        <div className="mini__track">
+          <span className="mini__pin" />
+        </div>
+        <p className="mini__ends">
+          <span>{pick(c.cheap)}</span>
+          <span>{pick(c.expensive)}</span>
+        </p>
       </div>
+      <p className="mini__verdict">{pick(c.verdict)}</p>
+    </div>
+  )
+}
+
+/** Eike: the paper number comes out, and the list moves on while the internet is gone. */
+function Eike() {
+  const { pick } = useI18n()
+  const c = C.eike
+  return (
+    <div className="mini mini--eike">
+      <p className="mini__net">
+        <span className="mini__off">{pick(c.offline)}</span>
+        <span className="mini__on">{pick(c.online)}</span>
+      </p>
+      <span className="mini__slot" />
+      <div className="mini__paper">
+        <div className="mini__ticket">
+          <p>{pick(c.serving)}</p>
+          <p className="mini__turn">
+            <span className="mini__digits">
+              {[1, 2, 3].map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Cuentas claras: each debt keeps running until its month, and the plan closes them one by one. */
+function CuentasClaras() {
+  const { pick } = useI18n()
+  const c = C['cuentas-claras']
+  return (
+    <div className="mini mini--cuentas">
+      <ul className="mini__debts">
+        {c.debts.map((d, i) => (
+          <li key={d.name.en} style={at(i, { '--w': `${(d.months / c.total) * 100}%` })}>
+            <span className="mini__debt">{pick(d.name)}</span>
+            <span className="mini__lane">
+              <span className="mini__run">
+                <b>{d.months}</b>
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mini__caption">{pick(c.caption)}</p>
     </div>
   )
 }
@@ -233,6 +294,8 @@ const MINIS: Partial<Record<ProjectSlug, ComponentType>> = {
   climax: Climax,
   carpincho: Carpincho,
   cheprecio: ChePrecio,
+  eike: Eike,
+  'cuentas-claras': CuentasClaras,
   auctions: Auctions,
   deployflow: DeployFlow,
   'la-fabiana': LaFabiana,

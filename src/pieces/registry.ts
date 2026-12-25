@@ -15,6 +15,8 @@ export const PIECES: Partial<Record<ProjectSlug, LazyExoticComponent<ComponentTy
   dataleak: lazy(() => import('./DataLeak')),
   climax: lazy(() => import('./Climax')),
   cheprecio: lazy(() => import('./ChePrecio')),
+  eike: lazy(() => import('./Eike')),
+  'cuentas-claras': lazy(() => import('./CuentasClaras')),
   'la-fabiana': lazy(() => import('./LaFabiana')),
   voltcare: lazy(() => import('./VoltCare')),
   lockit: lazy(() => import('./LockIT')),

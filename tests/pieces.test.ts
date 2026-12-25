@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { initialHealth, observe, POLICY, type HealthState } from '../src/pieces/logic/faro'
 import { createStore, run } from '../src/pieces/logic/carpincho'
 import { INTERVAL_MONTHS, daysUntil, nextService, toContact, urgency } from '../src/pieces/logic/climax'
-import { percentDiff } from '../src/pieces/logic/cheprecio'
+import { costPerUse, levelOf, positionOf } from '../src/pieces/logic/cheprecio'
+import { DEMO_DEBTS, minimums, onlyMinimums, plan } from '../src/pieces/logic/debts'
+import { add, appNumbers, apply, callNext, nextFree, openDay, type Op } from '../src/pieces/logic/queue'
 import { hotspotVisible } from '../src/lib/hotspot'
 import { bid, open, tick } from '../src/pieces/logic/auction'
 
@@ -204,11 +206,101 @@ describe('climax: the services to contact', () => {
   })
 })
 
-describe('cheprecio: the gap to the market price', () => {
-  it('returns the percentage over or under the mean, with two decimals', () => {
-    expect(percentDiff(125_000, 100_000)).toBe(25)
-    expect(percentDiff(429_000, 548_000)).toBe(-21.72)
-    expect(percentDiff(100_000, 100_000)).toBe(0)
+describe('cheprecio: what a product costs per use', () => {
+  it('divides the price by what it brings or how long it lasts, with the figures the app shows', () => {
+    expect(Math.round(costPerUse(727_272, 11))).toBe(66_116)
+    expect(Math.round(costPerUse(2_805, 0.22))).toBe(12_750)
+  })
+
+  it('judges it with the limits of the app: 10% under the normal cost is good, 25% over is bad', () => {
+    expect(levelOf(0.9)).toBe('good')
+    expect(levelOf(0.91)).toBe('fair')
+    expect(levelOf(1.24)).toBe('fair')
+    expect(levelOf(1.25)).toBe('bad')
+  })
+
+  it('places half the normal cost at the start of the scale and twice at the end', () => {
+    expect(positionOf(0.5)).toBe(0)
+    expect(positionOf(1)).toBe(0.5)
+    expect(positionOf(2)).toBe(1)
+    expect(positionOf(0.1)).toBe(0)
+    expect(positionOf(9)).toBe(1)
+  })
+})
+
+describe('cuentas claras: the plan to get out of debt', () => {
+  // The results come from the project itself, in its demo mode.
+  it('pays the dearest debt first and matches the plan of the app', () => {
+    const p = plan(DEMO_DEBTS, 241_141, 'avalanche')
+    expect([p.months, Math.round(p.interest)]).toEqual([4, 66_111])
+    expect(p.order).toEqual(['mercado-pago', 'naranja', 'banco', 'ruben'])
+    // The months of the preview on the home page.
+    expect(p.closes).toEqual([1, 3, 4, 4])
+    expect([9, 226_316]).toEqual([plan(DEMO_DEBTS, 120_000, 'avalanche').months, Math.round(plan(DEMO_DEBTS, 120_000, 'avalanche').interest)])
+    expect([3, 40_208]).toEqual([plan(DEMO_DEBTS, 320_000, 'avalanche').months, Math.round(plan(DEMO_DEBTS, 320_000, 'avalanche').interest)])
+  })
+
+  it('costs more to start with the smallest one', () => {
+    const extra = (monthly: number) => Math.round(plan(DEMO_DEBTS, monthly, 'snowball').interest - plan(DEMO_DEBTS, monthly, 'avalanche').interest)
+    expect([extra(241_141), extra(120_000), extra(320_000)]).toEqual([20_371, 27_214, 15_561])
+  })
+
+  it('takes a year and a half paying only the minimums', () => {
+    expect(minimums(DEMO_DEBTS)).toBe(102_500)
+    const p = onlyMinimums(DEMO_DEBTS)
+    expect([p.months, Math.round(p.interest)]).toEqual([18, 394_189])
+  })
+
+  it('keeps the balance of every debt, from today to zero', () => {
+    const p = plan(DEMO_DEBTS, 241_141, 'avalanche')
+    expect(p.balances).toHaveLength(p.months + 1)
+    expect(p.balances[0].reduce((a, b) => a + b)).toBe(835_700)
+    expect(p.balances.at(-1)).toEqual([0, 0, 0, 0])
+  })
+})
+
+describe('eike: a list that never repeats a number', () => {
+  const day = () => openDay(12, 4, [{ number: 3, name: 'Juan' }])
+
+  it('leaves numbers for the app evenly spread among those of the queue', () => {
+    expect(appNumbers(12, 4)).toEqual([3, 6, 9, 12])
+    expect(appNumbers(10, 3)).toEqual([3, 6, 10])
+  })
+
+  it('gives the queue its next free number, skipping the ones of the app', () => {
+    let d = day()
+    const given: number[] = []
+    for (const [i, name] of ['Rosa', 'Marta', 'Pedro'].entries()) {
+      const op = add(d, name, `op-${i}`)!
+      given.push(op.number)
+      d = apply(d, op)
+    }
+    expect(given).toEqual([1, 2, 4])
+    expect(nextFree(d)).toBe(5)
+  })
+
+  it('calls the next person in the list, from the queue or from the app', () => {
+    let d = apply(day(), add(day(), 'Rosa', 'a')!)
+    d = apply(d, callNext(d, 'b')!)
+    expect(d.current).toBe(1)
+    d = apply(d, callNext(d, 'c')!)
+    expect(d.current).toBe(3)
+    expect(callNext(d, 'd')).toBeNull()
+    // Whoever arrives now goes after the one inside.
+    expect(nextFree(d)).toBe(4)
+  })
+
+  it('applies a change once, even if it is sent twice', () => {
+    const ops: Op[] = [add(day(), 'Rosa', 'a')!, { id: 'b', type: 'call', number: 1 }]
+    const once = ops.reduce(apply, day())
+    expect([...ops, ...ops].reduce(apply, day())).toEqual(once)
+  })
+
+  it('stops when the queue has no numbers left', () => {
+    let d = openDay(3, 1, [])
+    d = apply(d, add(d, 'Rosa', 'a')!)
+    d = apply(d, add(d, 'Marta', 'b')!)
+    expect(add(d, 'Pedro', 'c')).toBeNull()
   })
 })
 

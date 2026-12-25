@@ -38,6 +38,27 @@ export const CLIP_NOTES: Partial<Record<ProjectSlug, ClipNote>> = {
       'La app real con clientes inventados: se hace un servicio vencido, la próxima fecha se calcula sola y el cliente sale de la lista.',
     ),
   },
+  cheprecio: {
+    size: [390, 590],
+    note: l(
+      'The real app with real prices, on 24 December 2026: a washing machine, what it costs in each shop and what it comes to per year of use.',
+      'La app real con precios reales, del 24 de diciembre de 2026: un lavarropas, cuánto sale en cada comercio y cuánto termina costando por año de uso.',
+    ),
+  },
+  eike: {
+    size: [640, 500],
+    note: l(
+      'The real app in its test mode: the list keeps handing out numbers with no internet and catches up when it is back. The office and the people are made up, and the cut was staged for the video.',
+      'La app real en su modo prueba: la lista sigue dando números sin internet y se pone al día cuando vuelve. El consultorio y las personas son inventados, y el corte se hizo a propósito para el video.',
+    ),
+  },
+  'cuentas-claras': {
+    size: [440, 456],
+    note: l(
+      'The real panel in its demo mode, with made-up bills and debts: a charge made twice, a bill that went up with the same use, and the plan to get out of debt with different amounts and orders.',
+      'El panel real en su modo demo, con boletas y deudas inventadas: un cobro repetido, una boleta que subió con el mismo consumo y el plan para salir de las deudas con distintos montos y órdenes.',
+    ),
+  },
   auctions: {
     size: [660, 550],
     note: l(

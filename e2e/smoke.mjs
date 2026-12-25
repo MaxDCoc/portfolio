@@ -95,10 +95,10 @@ const scrollTop = (page, selector) =>
   const tabs = await page.locator('#toolbox [role="tab"]').count()
   check('toolbox: every group is visible', groups >= 9 && tabs === 0, `groups=${groups} tabs=${tabs}`)
 
-  // The featured grid: eleven cards in the order of the design, each one a link to its case.
+  // The featured grid: thirteen cards in the order of the design, each one a link to its case.
   const featured = await page.evaluate(() => [...document.querySelectorAll('.feat a')].map((a) => new URL(a.href).pathname))
-  const order = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'deployflow', 'la-fabiana', 'voltcare']
-  check('work: eleven featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
+  const order = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'eike', 'cheprecio', 'climax', 'carpincho', 'auctions', 'cuentas-claras', 'deployflow', 'la-fabiana', 'voltcare']
+  check('work: thirteen featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
 
   // doors can be opened without a mouse (dev server exposes the scene)
   await page.evaluate(() => {
@@ -200,7 +200,7 @@ const scrollTop = (page, selector) =>
     const running = document.getAnimations().filter((a) => a.effect?.target?.closest?.('.mini')).length
     return { count: all.length, empty: all.filter((m) => m.getBoundingClientRect().height < 40).length, running }
   })
-  check('reduced motion: minis show their final frame', minis.count === 11 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
+  check('reduced motion: minis show their final frame', minis.count === 13 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
   await page.screenshot({ path: 'e2e/out/home-reduced-motion.png' })
   check('reduced motion: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
   await context.close()
@@ -225,7 +225,7 @@ const scrollTop = (page, selector) =>
 
 // ---------------------------------------------------------------- interactive pieces
 // Mirrors FEATURED_ORDER in src/content/projects.ts, plus LockIT!, which has its own chapter.
-const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpincho', 'cheprecio', 'auctions', 'deployflow', 'la-fabiana', 'voltcare', 'lockit']
+const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'eike', 'cheprecio', 'climax', 'carpincho', 'auctions', 'cuentas-claras', 'deployflow', 'la-fabiana', 'voltcare', 'lockit']
 {
   const missing = []
   const noisy = []
@@ -264,6 +264,64 @@ const PIECE_CASES = ['susi', 'faro', 'crowdwisdom', 'dataleak', 'climax', 'carpi
     'pieces survive a language switch',
     after === before + 1 && es === 1 && back <= after && sets <= 1 && errors.length === 0,
     JSON.stringify(state) + (errors.length ? ' ' + errors[0] : ''),
+  )
+  await context.close()
+}
+
+// The three pieces of December: a queue without internet, a plan for the debts and what a product costs per year.
+{
+  const { page, context, errors } = await open('/es/work/eike')
+  await page.waitForSelector('.ek')
+  const press = (name) => page.locator('.ek').getByRole('button', { name, exact: true }).click()
+  const numbers = () => page.locator('.ek__list li b').allTextContents()
+  const text = async (selector) => (await page.locator(selector).innerText()).trim()
+  await press('Cortar internet')
+  await press('Anotar')
+  await press('Anotar')
+  await press('Siguiente')
+  await page.waitForTimeout(900)
+  const cut = { list: await numbers(), status: await text('.ek__status'), inside: await text('.ek__inside b'), outside: await text('.ek__number') }
+  await press('Que vuelva internet')
+  await page.waitForFunction(() => document.querySelector('.ek__status')?.dataset.status === 'saved', null, { timeout: 5000 }).catch(() => {})
+  const back = { list: await numbers(), inside: await text('.ek__inside b'), outside: await text('.ek__number') }
+  check(
+    'eike: the list goes on without internet and the page catches up later',
+    cut.list.join() === '2,3,6' && cut.status === 'Sin internet, 3 sin enviar' && cut.inside === '1' && cut.outside === '-' &&
+      back.list.join() === '2,3,6' && back.inside === '1' && back.outside === '1' && errors.length === 0,
+    JSON.stringify({ cut, back }),
+  )
+  await context.close()
+}
+{
+  const { page, context, errors } = await open('/es/work/cuentas-claras')
+  await page.waitForSelector('.cc')
+  const answer = async () => (await page.locator('.cc__answer').innerText()).replace(/\s+/g, ' ')
+  const first = await answer()
+  await page.locator('.cc input[type="range"]').fill('320000')
+  const faster = await answer()
+  await page.locator('.cc').getByRole('button', { name: 'La más chica' }).click()
+  const snowball = await answer()
+  check(
+    'cuentas claras: the plan answers with the figures of the app',
+    /^9 meses.*\$ 226\.316.*cuesta \$ 27\.214 más/.test(first) && /^3 meses.*\$ 40\.208/.test(faster) && /ahorra \$ 15\.561/.test(snowball) && errors.length === 0,
+    JSON.stringify({ first, faster, snowball }),
+  )
+  await context.close()
+}
+{
+  const { page, context, errors } = await open('/es/work/cheprecio')
+  await page.waitForSelector('.cp')
+  const verdicts = async () => (await page.locator('.cp__verdict').allInnerTexts()).map((t) => t.trim()).join(', ')
+  const before = await verdicts()
+  await page.locator('.cp__option').nth(1).locator('input[type="range"]').nth(1).fill('5')
+  const after = await verdicts()
+  const line = await page.locator('.cp__line').innerText()
+  await page.locator('.cp').getByRole('button', { name: 'Jabón líquido' }).click()
+  const litre = await page.locator('.cp__result').first().innerText()
+  check(
+    'cheprecio: a shorter life turns the verdict around',
+    before === 'Está bien, Te conviene' && after === 'Está bien, Hay mejores opciones' && line.startsWith('El modelo A') && /por litro/.test(litre) && errors.length === 0,
+    JSON.stringify({ before, after, line, litre }),
   )
   await context.close()
 }
@@ -491,6 +549,10 @@ for (const [label, path, theme] of [
   ['case faro', '/work/faro', 'dark'],
   ['case carpincho', '/work/carpincho', 'light'],
   ['case dataleak', '/work/dataleak', 'dark'],
+  ['case eike', '/work/eike', 'light'],
+  ['case cuentas claras', '/es/work/cuentas-claras', 'dark'],
+  ['case cheprecio', '/work/cheprecio', 'light'],
+  ['case cheprecio dark', '/es/work/cheprecio', 'dark'],
 ]) {
   const { page, context } = await open(path, { theme })
   await page.waitForTimeout(2500)
@@ -593,7 +655,7 @@ for (const [label, path, theme] of [
     })
   const show = (page, q) => page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), q)
 
-  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho', 'dataleak', 'deployflow']) {
+  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho', 'dataleak', 'deployflow', 'cheprecio', 'eike', 'cuentas-claras']) {
     const { page, context, errors } = await open(`/work/${slug}`)
     await show(page, '.clip')
     await page.waitForTimeout(2500)

@@ -3,7 +3,8 @@
   .clip {
     display: grid;
     gap: 0.9rem;
-    width: min(100%, 40rem);
+    /* The second limit keeps an almost square clip from being taller than the screen. */
+    width: min(100%, 40rem, 36rem * var(--ratio));
   }
   .clip[data-phone] {
     width: min(100%, 18rem);

@@ -6,7 +6,8 @@ import { PROJECT_SLUGS, type ProjectSlug } from './slugs'
  * Every claim below comes from the CV, the project READMEs or the code itself.
  * Where the CV credits a teammate ("with a teammate", "with a team") the copy says "we"
  * or uses a neutral subject, so it never claims more than the CV does.
- * Faro, carpincho and flota-ops are described from their READMEs, in a neutral voice (`neutral: true`).
+ * Faro, carpincho, flota-ops, Eike and Cuentas claras are described from their READMEs, in a neutral
+ * voice (`neutral: true`).
  */
 const GH = 'https://github.com/MaxDCoc'
 
@@ -166,49 +167,160 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
     title: 'ChePrecio',
     featured: true,
     period: l('2026', '2026'),
-    kinds: ['mobile', 'web'],
+    kinds: ['mobile', 'web', 'data'],
     tagline: l(
-      'Photograph a supermarket label and an AI tells you whether the price is expensive, normal or cheap.',
-      'Fotografiá la etiqueta de un supermercado y una IA te dice si el precio está caro, normal o barato.',
+      'An app to buy better in Argentina: where a product is cheapest today, and which one is really worth it.',
+      'Una app para comprar mejor en Argentina: dónde está más barato hoy un producto y cuál te conviene de verdad.',
     ),
     context: l(
-      'Shelf labels are the only price most shoppers see. ChePrecio reads the label with the phone camera and puts that price in context against market data.',
-      'La etiqueta de la góndola es el único precio que ve la mayoría. ChePrecio lee la etiqueta con la cámara del celular y pone ese precio en contexto contra datos del mercado.',
+      'The same product changes price from one shop to the next, and the one that costs less at the till is not always the one that costs less in the end. ChePrecio answers two questions: where it is cheapest, counting nearby branches, online shops and the card and wallet promos of the day, and which one is worth it, by what each kilo, litre or year of use really costs.',
+      'El mismo producto cambia de precio de un comercio a otro, y el que sale menos en la caja no siempre es el que termina costando menos. ChePrecio responde dos preguntas: dónde está más barato, contando las sucursales cercanas, las tiendas online y las promos de tarjetas y billeteras del día, y cuál conviene, según lo que cuesta de verdad cada kilo, cada litro o cada año de uso.',
     ),
     role: l('Full stack developer', 'Desarrollador full stack'),
-    status: null,
+    status: l(
+      'In development. It works from end to end and is not hosted yet.',
+      'En desarrollo. Funciona de punta a punta y todavía no está alojada.',
+    ),
     team: null,
-    stack: ['NestJS', 'TypeORM', 'PostgreSQL', 'Supabase', 'React Native', 'Expo', 'TypeScript', 'Anthropic API', 'GitHub Actions', 'Railway'],
+    stack: ['React Native', 'NestJS', 'PostgreSQL', 'Expo', 'TypeScript', 'TypeORM', 'Supabase', 'Claude API', 'GitHub Actions'],
     metrics: [
-      { value: l('3', '3'), label: l('verdicts: expensive, normal, cheap', 'veredictos: caro, normal, barato') },
-      { value: l('1', '1'), label: l('photo to read a label', 'foto para leer una etiqueta') },
+      { value: l('21', '21'), label: l('online shops compared', 'tiendas online comparadas') },
+      { value: l('90%', '90%'), label: l('of categories guessed right, over 6,698 known products', 'de rubros bien adivinados, sobre 6.698 productos conocidos') },
+      { value: l('425', '425'), label: l('automated tests', 'pruebas automáticas') },
     ],
     highlights: {
       en: [
-        'A mobile app (React Native with Expo) where you photograph a label and get a verdict compared with the market.',
-        'A NestJS API with TypeORM and Passport-based JWT authentication, validating tokens against a remote JWKS.',
-        'Versioned migrations and image storage on Supabase.',
-        'Anthropic’s vision API extracts the product data from the photographed label.',
-        'Prices are compared against Argentina’s SEPA and Precios Claros data.',
-        'GitHub Actions runs continuous integration and deploys to Railway.',
+        'Search by name or by barcode. Each product shows its lowest price of the day, what it costs elsewhere and the promos that apply.',
+        'What lasts is compared by year of use, with lifespans taken from published studies, and what gets used up by kilo or by litre. The verdict always comes with its sum.',
+        'Prices come from SEPA, the official open data, and from 21 online shops. They load every day, almost all of them with GitHub Actions.',
+        'The category of a product is guessed from its name, and that guess is measured: 90% right over 6,698 products whose category is known.',
+        'Claude can recognise a product from a photo. The app only offers it when the server has a key.',
+        'An optional account, alerts when a price drops, a shopping list, light and dark themes, and a first-time tutorial made of four short games.',
       ],
       es: [
-        'Una app móvil (React Native con Expo) donde fotografiás una etiqueta y recibís un veredicto comparado con el mercado.',
-        'Una API en NestJS con TypeORM y autenticación JWT con Passport, que valida los tokens contra un JWKS remoto.',
-        'Migraciones versionadas y almacenamiento de imágenes en Supabase.',
-        'La API de visión de Anthropic extrae los datos del producto desde la etiqueta fotografiada.',
-        'Los precios se comparan con los datos de SEPA y Precios Claros de Argentina.',
-        'GitHub Actions corre la integración continua y despliega en Railway.',
+        'Buscás por nombre o por código de barras. Cada producto muestra su precio más bajo del día, cuánto sale en otros lugares y las promos que le corresponden.',
+        'Lo que dura se compara por año de uso, con vidas útiles sacadas de estudios publicados, y lo que se gasta, por kilo o por litro. El veredicto siempre viene con la cuenta.',
+        'Los precios salen de SEPA, los datos abiertos oficiales, y de 21 tiendas online. Se cargan todos los días, casi todos con GitHub Actions.',
+        'El rubro de un producto se adivina por su nombre, y esa adivinanza está medida: 90% de aciertos sobre 6.698 productos de rubro conocido.',
+        'Claude puede reconocer un producto por una foto. La app solo lo ofrece cuando el servidor tiene una clave.',
+        'Cuenta opcional, avisos cuando baja un precio, lista de compras, temas claro y oscuro, y un tutorial de cuatro juegos cortos para la primera vez.',
       ],
     },
     decision: {
-      title: l('Let a vision model read the label', 'Dejar que un modelo de visión lea la etiqueta'),
+      title: l('Cheap and worth it are two different answers', 'Barato y conveniente son dos respuestas distintas'),
       body: l(
-        'The app photographs the label and Anthropic’s vision API returns the product data. The backend then compares it with market prices, so the user gets one answer instead of a spreadsheet.',
-        'La app fotografía la etiqueta y la API de visión de Anthropic devuelve los datos del producto. El backend los compara con los precios del mercado, así el usuario recibe una respuesta y no una planilla.',
+        'A washing machine that costs more can be the cheaper one if it lasts longer. So the app answers twice: it compares the price with other shops, and it divides that price by the years it lasts, or by what the package brings, to compare it with what is normal for its kind. That is why it can say that a product is a good choice at a bad price.',
+        'Un lavarropas que sale más puede ser el más barato si dura más. Por eso la app responde dos veces: compara el precio con el de otros comercios, y divide ese precio por los años que dura, o por lo que trae el envase, para compararlo con lo normal de su tipo. Por eso puede decir que algo es una buena opción a mal precio.',
       ),
     },
     links: [{ kind: 'code', href: `${GH}/ChePrecio`, label: l('Source on GitHub', 'Código en GitHub') }],
+  },
+
+  eike: {
+    slug: 'eike',
+    title: 'Eike',
+    featured: true,
+    neutral: true,
+    period: l('Dec 2026', 'Dic 2026'),
+    kinds: ['web'],
+    tagline: l(
+      'Turns for small doctor’s offices: take a number from home and follow the queue until it is your turn.',
+      'Turnos para consultorios chicos: sacás número desde tu casa y seguís la fila hasta que te toca.',
+    ),
+    context: l(
+      'In an office that works by order of arrival, people queue early without knowing which number is inside or whether the doctor is coming. Eike does not replace that queue. It puts it in order, and lets anyone see from home if the doctor is in today and which number is being seen.',
+      'En un consultorio que atiende por orden de llegada, la gente hace fila temprano sin saber por qué número van ni si el médico viene. Eike no reemplaza esa fila. La ordena, y deja que cualquiera vea desde su casa si hoy atiende y por qué número van.',
+    ),
+    role: l('Personal project, maintainer', 'Proyecto personal, mantenedor'),
+    status: l(
+      'First version finished. The test in a real office is pending.',
+      'Primera versión terminada. Falta la prueba en un consultorio real.',
+    ),
+    team: null,
+    stack: ['Django', 'React', 'PostgreSQL', 'HTMX', 'TypeScript', 'Service Worker', 'GitHub Actions'],
+    metrics: [
+      { value: l('490', '490'), label: l('automated tests', 'pruebas automáticas') },
+      { value: l('30', '30'), label: l('days until a turn loses its name and account', 'días hasta que un turno pierde el nombre y la cuenta') },
+      { value: l('4', '4'), label: l('digits to join from the counter, new after each use', 'dígitos para anotarse en el mostrador, nuevos en cada uso') },
+    ],
+    highlights: {
+      en: [
+        'The public page says if the doctor is in today and which number is being seen, with no account.',
+        'Patients take a turn with their ID, a mobile number and a code sent by WhatsApp. In test mode those messages are simulated.',
+        'The secretary’s list, in React and TypeScript, keeps working with no internet: it saves every change in the browser and sends it when the connection is back, without repeating a number.',
+        'The doctor confirms the day with one tap on a link. Until that happens, the page asks people to call before going.',
+        'Whoever is already in the queue can join from a phone with a four-digit code from the counter.',
+        'It stores a name, an ID and a mobile number, and nothing about anyone’s health.',
+      ],
+      es: [
+        'La página pública dice si hoy atiende y por qué número van, sin crear una cuenta.',
+        'El paciente saca turno con su DNI, un celular y una clave que llega por WhatsApp. En el modo prueba esos mensajes son simulados.',
+        'La lista de la secretaria, en React y TypeScript, sigue andando sin internet: guarda cada cambio en el navegador y lo manda cuando vuelve la conexión, sin repetir números.',
+        'El médico confirma el día con un toque en un enlace. Mientras no lo haga, la página pide llamar antes de ir.',
+        'Quien ya está en la fila puede anotarse desde el celular con un código de cuatro dígitos del mostrador.',
+        'Guarda nombre, DNI y celular, y nada sobre la salud de nadie.',
+      ],
+    },
+    decision: {
+      title: l('If two numbers clash, the queue wins', 'Si dos números chocan, gana la fila'),
+      body: l(
+        'The numbers of the day are shared out beforehand: some belong to the app and the rest to the queue, spread evenly. That lets the list hand out its own with no connection. If two people still end up with the same one, the person in the queue keeps it, because they already heard it out loud. The other gets the next free number, and their page tells them.',
+        'Los números del día se reparten de antes: algunos son de la app y el resto de la fila, bien intercalados. Así la lista puede dar los suyos sin conexión. Si igual dos personas quedan con el mismo, lo conserva quien está en la fila, porque ya se lo dijeron en voz alta. La otra recibe el siguiente libre, y su página se lo avisa.',
+      ),
+    },
+    links: [{ kind: 'code', href: `${GH}/eike`, label: l('Source on GitHub', 'Código en GitHub') }],
+  },
+
+  'cuentas-claras': {
+    slug: 'cuentas-claras',
+    title: 'Cuentas claras',
+    featured: true,
+    neutral: true,
+    period: l('Dec 2026', 'Dic 2026'),
+    kinds: ['web', 'data'],
+    tagline: l(
+      'It reads bills and card statements, says why one went up and makes a plan to get out of debt.',
+      'Lee boletas y resúmenes de tarjeta, dice por qué subió cada uno y arma un plan para salir de las deudas.',
+    ),
+    context: l(
+      'A bill comes with a higher total and no explanation. Cuentas claras reads the PDF, splits the rise into its causes and points out what is worth checking. It works as a web panel on the computer itself, or as a set of tools for talking about it with Claude.',
+      'Una boleta llega con un total más alto y sin explicación. Cuentas claras lee el PDF, separa el aumento en sus causas y marca lo que conviene revisar. Se usa como un panel web en la propia computadora, o como herramientas para conversarlo con Claude.',
+    ),
+    role: l('Personal project, maintainer', 'Proyecto personal, mantenedor'),
+    status: l('Public on GitHub, with CI and a demo mode', 'Público en GitHub, con CI y un modo demo'),
+    team: null,
+    stack: ['Python', 'React', 'MCP', 'SQLite', 'TypeScript', 'Vite', 'GitHub Actions'],
+    metrics: [
+      { value: l('26', '26'), label: l('tools for Claude, over MCP', 'herramientas para Claude, por MCP') },
+      { value: l('305', '305'), label: l('automated tests', 'pruebas automáticas') },
+      { value: l('5', '5'), label: l('companies whose documents it reads', 'empresas cuyos documentos lee') },
+    ],
+    highlights: {
+      en: [
+        'It reads bills from SECHEEP and Aguas de Corrientes, and statements from Mercado Pago, ARQ and Brubank.',
+        'It says why a bill went up: use, price, fixed charges, taxes and items that came or went. The causes always add up to the whole difference.',
+        'Only one thing is called a probable error: the same charge twice in a day with two operation numbers. Everything else is marked for review.',
+        'The debt plan compares starting with the dearest one, starting with the smallest one or paying only the minimums, with the months and the interest of each.',
+        'It also covers the budget, what happens if something changes, due dates, a letter to negotiate, and subscriptions measured in months of debt.',
+        'Python with exact decimals and SQLite, and a React panel with its charts drawn by hand in SVG.',
+      ],
+      es: [
+        'Lee boletas de SECHEEP y Aguas de Corrientes, y resúmenes de Mercado Pago, ARQ y Brubank.',
+        'Dice por qué subió una boleta: consumo, precio, cargos fijos, impuestos y conceptos que aparecieron o se fueron. Las causas siempre suman la diferencia completa.',
+        'Una sola cosa se marca como error probable: el mismo cobro dos veces en un día con dos números de operación. Lo demás queda para revisar.',
+        'El plan de deudas compara empezar por la más cara, empezar por la más chica o pagar solo los mínimos, con los meses y los intereses de cada camino.',
+        'También cubre el presupuesto, qué pasa si algo cambia, los vencimientos, una carta para negociar y las suscripciones medidas en meses de deuda.',
+        'Python con decimales exactos y SQLite, y un panel en React con los gráficos dibujados a mano en SVG.',
+      ],
+    },
+    decision: {
+      title: l('Claude talks, the code does the sums', 'Claude conversa, el código hace las cuentas'),
+      body: l(
+        'The figures never come from the model. Claude asks the MCP server, which answers with the same calculations as the panel, over the same database and covered by the same tests. Claude only explains the result. Amounts are exact decimals from the PDF to the screen.',
+        'Los números nunca salen del modelo. Claude le pregunta al server MCP, que responde con las mismas cuentas que el panel, sobre la misma base y cubiertas por las mismas pruebas. Claude solo explica el resultado. Los montos son decimales exactos desde el PDF hasta la pantalla.',
+      ),
+    },
+    links: [{ kind: 'code', href: `${GH}/analizador-servicios`, label: l('Source on GitHub', 'Código en GitHub') }],
   },
 
   'la-fabiana': {
@@ -859,10 +971,12 @@ export const FEATURED_ORDER: ProjectSlug[] = [
   'faro',
   'crowdwisdom',
   'dataleak',
+  'eike',
+  'cheprecio',
   'climax',
   'carpincho',
-  'cheprecio',
   'auctions',
+  'cuentas-claras',
   'deployflow',
   'la-fabiana',
   'voltcare',

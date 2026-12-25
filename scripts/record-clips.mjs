@@ -85,7 +85,7 @@ async function shoot(page, clip, sink) {
 }
 
 /** What a clip's script can do. Every action runs for a number of seconds, drawn frame by frame. */
-function stage(page, sink, frameArea) {
+function stage(page, sink, frameArea, touch) {
   let rolling = false
   let frame = 0
   let at = { x: 0, y: 0 }
@@ -176,6 +176,8 @@ function stage(page, sink, frameArea) {
       const from = await box.evaluate((el) => el.scrollTop)
       await during(seconds, (t) => box.evaluate((el, v) => void (el.scrollTop = v), mix(from, y, t)))
     },
+    /** After going to another page of the project: the pointer is drawn again. */
+    dress: () => dress(page, touch),
     /** Waits for the real world (a server, a worker) without drawing: in the clip it takes no time. */
     async until(selector) {
       for (let waited = 0; !(await page.$(selector)); waited += 250) {
@@ -188,6 +190,18 @@ function stage(page, sink, frameArea) {
   return s
 }
 
+/** Draws the pointer on the page, and leaves out what a video does not need. */
+async function dress(page, touch) {
+  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important;scrollbar-width:none;overflow-anchor:none}' })
+  await page.evaluate((mark) => {
+    const el = document.createElement('div')
+    el.id = 'clip-pointer'
+    el.style.cssText = 'position:fixed;left:-2px;top:-2px;z-index:2147483647;pointer-events:none'
+    el.innerHTML = mark
+    document.body.append(el)
+  }, touch ? FINGER : POINTER)
+}
+
 /** Opens the running project with its clock stopped and the pointer drawn on it. */
 async function open(page, clip) {
   await page.clock.install()
@@ -195,14 +209,7 @@ async function open(page, clip) {
   await page.clock.runFor(2500)
   // From here on the time of the page moves only with the frames.
   await page.clock.pauseAt(Date.now() + 4000)
-  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important;scrollbar-width:none}' })
-  await page.evaluate((mark) => {
-    const el = document.createElement('div')
-    el.id = 'clip-pointer'
-    el.style.cssText = 'position:fixed;left:-2px;top:-2px;z-index:2147483647;pointer-events:none'
-    el.innerHTML = mark
-    document.body.append(el)
-  }, clip.touch ? FINGER : POINTER)
+  await dress(page, clip.touch)
 }
 
 async function poster(slug) {
@@ -238,7 +245,7 @@ async function record(browser, slug, clip) {
   let frames
   if (clip.film) frames = await shoot(page, clip, sink)
   else {
-    const s = stage(page, sink, { x: 0, y: skip, width, height })
+    const s = stage(page, sink, { x: 0, y: skip, width, height }, clip.touch)
     await clip.play(s)
     frames = s.frames()
   }

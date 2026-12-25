@@ -430,62 +430,138 @@ export const CLIMAX = {
   ],
 } as const
 
-/** ChePrecio's scan, from the README, backend/src/ai/dto/label-reading.dto.ts and scan.entity.ts. */
+/** ChePrecio's answer to "which one is worth it", from mobile/src/lib/verdict.ts. The products are made up. */
 export const CHEPRECIO = {
   instruction: l(
-    'Pick a label and scan it. The labels and prices are examples, not real market data.',
-    'Elegí una etiqueta y escaneala. Las etiquetas y los precios son de ejemplo, no datos reales del mercado.',
+    'Move the price and how long each one lasts. The products are made up; the sum is the one the app does.',
+    'Mové el precio y cuánto dura cada uno. Los productos son inventados; la cuenta es la que hace la app.',
   ),
-  labelsLabel: l('Example labels', 'Etiquetas de ejemplo'),
-  scan: l('Scan label', 'Escanear etiqueta'),
-  scanning: l('Reading the label', 'Leyendo la etiqueta'),
-  rescan: l('Scan again', 'Escanear de nuevo'),
-  waiting: l('Scan the label to read it.', 'Escaneá la etiqueta para leerla.'),
-  reading: l('What the AI read', 'Lo que leyó la IA'),
-  product: l('Product', 'Producto'),
-  brand: l('Brand', 'Marca'),
-  price: l('Price', 'Precio'),
-  confidence: l('Confidence', 'Confianza'),
-  market: l('Against the market', 'Contra el mercado'),
-  mean: l('Mean price in SEPA', 'Precio medio en SEPA'),
-  diff: l('Difference', 'Diferencia'),
-  scaleMean: l('Market mean', 'Media del mercado'),
-  tag: l('Example shelf label', 'Etiqueta de góndola de ejemplo'),
-  verdicts: { cheap: l('Cheap', 'Barato'), normal: l('Normal', 'Normal'), expensive: l('Expensive', 'Caro') },
+  kindsLabel: l('Kind of product', 'Tipo de producto'),
+  costs: l('It costs', 'Sale'),
+  scaleLabel: l('Against what is normal', 'Contra lo normal'),
+  cheap: l('Cheap', 'Barato'),
+  normal: l('Normal: {cost} {per}', 'Lo normal: {cost} {per}'),
+  expensive: l('Expensive', 'Caro'),
+  levels: {
+    good: l('Worth it', 'Te conviene'),
+    fair: l('It is fine', 'Está bien'),
+    bad: l('There are better ones', 'Hay mejores opciones'),
+  },
+  dearer: l(
+    '{name} costs {more} more at the till and comes out {less} cheaper {per}.',
+    '{name} sale {more} más en la caja y termina costando {less} menos {per}.',
+  ),
+  cheaper: l('{name} costs less at the till, and also {per}: {less} less.', '{name} sale menos en la caja y también {per}: {less} menos.'),
+  same: l('Both come out the same {per}.', 'Los dos salen lo mismo {per}.'),
   source: l(
-    'Claude Vision returns the product, the brand, the price and how sure it is. Market prices come from SEPA / Precios Claros.',
-    'Claude Vision devuelve el producto, la marca, el precio y qué tan segura está. Los precios de mercado salen de SEPA / Precios Claros.',
+    'In the app the price is the one of the shops that day, and the years come from studies on how long each kind of product lasts.',
+    'En la app el precio es el de los comercios ese día, y los años salen de estudios sobre cuánto dura cada tipo de producto.',
   ),
-  labels: [
+  kinds: [
     {
-      id: 'yerba',
-      product: l('Yerba mate, 1 kg', 'Yerba mate 1 kg'),
-      brand: 'Marca A',
-      priceCents: 429_000,
-      meanCents: 548_000,
-      confidence: 0.96,
-      verdict: 'cheap',
+      id: 'durable',
+      label: l('Washing machine', 'Lavarropas'),
+      per: l('per year', 'por año'),
+      amount: l('It lasts', 'Dura'),
+      /** In years. */
+      range: { min: 3, max: 18, step: 1 },
+      price: { min: 200_000, max: 1_200_000, step: 10_000 },
+      normal: 68_000,
+      options: [
+        { name: l('Model A', 'El modelo A'), price: 480_000, amount: 6 },
+        { name: l('Model B', 'El modelo B'), price: 720_000, amount: 12 },
+      ],
     },
     {
-      id: 'leche',
-      product: l('Whole milk, 1 l', 'Leche entera 1 l'),
-      brand: 'Marca B',
-      priceCents: 139_000,
-      meanCents: 136_000,
-      confidence: 0.93,
-      verdict: 'normal',
-    },
-    {
-      id: 'aceite',
-      product: l('Sunflower oil, 1.5 l', 'Aceite de girasol 1,5 l'),
-      brand: 'Marca C',
-      priceCents: 499_000,
-      meanCents: 399_000,
-      confidence: 0.88,
-      verdict: 'expensive',
+      id: 'consumable',
+      label: l('Liquid soap', 'Jabón líquido'),
+      per: l('per litre', 'por litro'),
+      amount: l('It brings', 'Trae'),
+      /** In millilitres. */
+      range: { min: 100, max: 1500, step: 50 },
+      price: { min: 1_000, max: 12_000, step: 100 },
+      normal: 9_000,
+      options: [
+        { name: l('The small bottle', 'La botella chica'), price: 2_400, amount: 200 },
+        { name: l('The big refill', 'El repuesto grande'), price: 5_400, amount: 900 },
+      ],
     },
   ],
 } as const
+
+/** Eike's list and public page, from lista/src/Lista.tsx and docs/2026-12-22-mvp.md. Everyone is made up. */
+export const EIKE = {
+  instruction: l(
+    'Write people down, cut the internet and keep going. The office and the people are made up.',
+    'Anotá gente, cortá internet y seguí. El consultorio y las personas son inventados.',
+  ),
+  desk: l('The secretary’s list', 'La lista de la secretaria'),
+  page: l('What anyone sees from home', 'Lo que ve cualquiera desde su casa'),
+  name: l('Name', 'Nombre'),
+  gets: l('Gets number', 'Le toca'),
+  add: l('Write down', 'Anotar'),
+  next: l('Next', 'Siguiente'),
+  cut: l('Cut the internet', 'Cortar internet'),
+  restore: l('Bring the internet back', 'Que vuelva internet'),
+  saved: l('All saved', 'Todo guardado'),
+  offline: l('No internet', 'Sin internet'),
+  sending: l('Sending', 'Enviando'),
+  unsent: l('not sent', 'sin enviar'),
+  pending: l('{n} to send', '{n} sin enviar'),
+  inside: l('Inside', 'Adentro'),
+  waiting: l('Waiting: {n}', 'Esperan {n}'),
+  nobody: l('Nobody is waiting. Write the first name.', 'Nadie espera. Anotá el primer nombre.'),
+  viaApp: l('from the app', 'por la app'),
+  full: l('The queue has no numbers left', 'A la fila no le quedan números'),
+  office: l('San Martín office', 'Consultorio San Martín'),
+  attends: l('The doctor is in today', 'Hoy atiende'),
+  serving: l('Now on number', 'Van por el número'),
+  notYet: l('Not started yet', 'Todavía no empezó'),
+  stale: l('The page keeps the last number it got.', 'La página muestra el último número que recibió.'),
+  rule: l(
+    'Out of 12 numbers the app gives 3, 6, 9 and 12, and the queue the rest. That way the list can hand them out with no internet, and none comes out twice.',
+    'De 12 números, la app da el 3, el 6, el 9 y el 12, y la fila el resto. Así la lista puede repartirlos sin internet y ninguno sale repetido.',
+  ),
+  booked: [
+    { number: 3, name: 'Lucía Vera' },
+    { number: 6, name: 'Hugo Barrios' },
+  ],
+  people: ['Rosa Giménez', 'Juan Pérez', 'Marta Gómez', 'Pedro Sosa', 'Elena Paz', 'Luisa Acosta', 'Raúl Díaz', 'Nora Luna'],
+}
+
+/** Cuentas claras' plan, from src/servicios/deudas/plan.py. The debts are the ones of its demo mode. */
+export const CUENTAS_CLARAS = {
+  instruction: l(
+    'Move what you can pay each month and choose which one goes first. The debts are the made-up ones of the demo.',
+    'Mové lo que podés pagar por mes y elegí cuál va primero. Las deudas son las inventadas de la demo.',
+  ),
+  monthly: l('What I can pay each month', 'Lo que puedo pagar por mes'),
+  method: l('Which one goes first', 'Cuál va primero'),
+  methods: {
+    avalanche: l('The one that charges the most', 'La que más interés cobra'),
+    snowball: l('The smallest one', 'La más chica'),
+  },
+  done: l('and you owe nothing', 'y no debés nada'),
+  months: l('{n} months', '{n} meses'),
+  interest: l('{x} of interest', '{x} de intereses'),
+  chart: l('What is left to pay, month by month', 'Lo que falta pagar, mes a mes'),
+  today: l('Today', 'Hoy'),
+  order: l('The order they are paid in', 'El orden en que se pagan'),
+  closes: l('closes in month {n}', 'se cierra en el mes {n}'),
+  rate: l('{n}% a year', '{n}% anual'),
+  noRate: l('no interest', 'sin interés'),
+  dearer: l('The other order costs {x} more in interest.', 'El otro orden cuesta {x} más de intereses.'),
+  cheaper: l('The other order saves {x} of interest.', 'El otro orden ahorra {x} de intereses.'),
+  same: l('With this amount, both orders cost the same.', 'Con este monto, los dos órdenes cuestan lo mismo.'),
+  minimums: l('Paying only the minimums: {n} months and {x} of interest.', 'Pagando solo los mínimos: {n} meses y {x} de intereses.'),
+  notice: l('It helps you decide with numbers. It is not financial advice.', 'Ayuda a decidir con números. No es asesoramiento financiero.'),
+  debts: {
+    naranja: l('Tarjeta Naranja X', 'Tarjeta Naranja X'),
+    banco: l('Bank loan', 'Préstamo del banco'),
+    'mercado-pago': l('Mercado Pago', 'Mercado Pago'),
+    ruben: l('Uncle Rubén', 'Tío Rubén'),
+  } as Record<string, L>,
+}
 
 /** La Fabiana's financial page, measured on the fabiana screenshot; facts from src/main.js and data-pipeline. */
 export const LA_FABIANA: HotspotCopy & { live: L } = {
@@ -623,6 +699,8 @@ export const PIECES_COPY = {
   dataleak: DATALEAK,
   climax: CLIMAX,
   cheprecio: CHEPRECIO,
+  eike: EIKE,
+  'cuentas-claras': CUENTAS_CLARAS,
   'la-fabiana': LA_FABIANA,
   lockit: LOCKIT,
 }

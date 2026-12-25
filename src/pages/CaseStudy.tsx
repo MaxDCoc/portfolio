@@ -106,6 +106,8 @@ const STACK_ALIASES: Record<string, string> = {
   'react native': 'react',
   anthropic: 'anthropic',
   'anthropic api': 'anthropic',
+  'claude api': 'anthropic',
+  'service worker': 'pwa',
   expo: 'expo',
   postgresql: 'postgresql',
   'docker compose': 'docker',

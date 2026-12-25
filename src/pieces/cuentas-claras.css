@@ -1,0 +1,177 @@
+@layer components {
+  .cc {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2.4vw, 2rem);
+    align-items: start;
+  }
+  /* The debts keep the colours of the app, tuned to be told apart on both themes. */
+  .cc [data-tone='0'] {
+    --tone: #f0a11a;
+  }
+  .cc [data-tone='1'] {
+    --tone: #3f86d8;
+  }
+  .cc [data-tone='2'] {
+    --tone: #9a6fd6;
+  }
+  .cc [data-tone='3'] {
+    --tone: #2f9d74;
+  }
+
+  .cc__label {
+    font-size: var(--step--1);
+    font-weight: 660;
+    line-height: 1.3;
+    color: var(--ink-2);
+  }
+  .cc__controls {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .cc__monthly {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+  }
+  .cc__monthly .piece-range {
+    grid-column: 1 / -1;
+  }
+  .cc__amount {
+    font-size: var(--step-1);
+    font-weight: 780;
+    font-variant-numeric: tabular-nums;
+  }
+  .cc__method {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cc__answer {
+    display: grid;
+    gap: 0.35rem;
+    padding: clamp(1rem, 1.8vw, 1.5rem);
+    border-radius: 14px;
+    background: #0e6e50;
+    color: #f3faf6;
+  }
+  .cc__months b {
+    display: block;
+    font-size: var(--step-4);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 80;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cc__interest {
+    margin-top: 0.4rem;
+    font-size: var(--step-1);
+    font-weight: 720;
+    font-variant-numeric: tabular-nums;
+  }
+  .cc__versus {
+    min-height: 2.8em;
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+
+  .cc__chart {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .cc__bars {
+    display: flex;
+    align-items: end;
+    gap: clamp(2px, 0.6vw, 8px);
+    height: clamp(13rem, 24vw, 17rem);
+  }
+  .cc__bar {
+    flex: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.4rem;
+    height: 100%;
+    max-width: 5rem;
+  }
+  .cc__stack {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    border-bottom: 2px solid var(--line-strong);
+    overflow: hidden;
+  }
+  .cc__stack span {
+    flex: none;
+    height: calc(var(--h) * 100%);
+    background: var(--tone);
+    box-shadow: inset 0 1px 0 var(--bg-elev);
+  }
+  .cc__tick {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cc__order {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .cc__order ol {
+    display: grid;
+  }
+  .cc__order li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.8rem;
+    padding-block: 0.6rem;
+    font-size: var(--step--1);
+  }
+  .cc__order li + li {
+    border-top: 1px solid var(--line);
+  }
+  .cc__swatch {
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 4px;
+    background: var(--tone);
+  }
+  .cc__debt {
+    display: grid;
+    gap: 0.1rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .cc__debt b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cc__closes {
+    font-weight: 660;
+    text-align: right;
+  }
+  .cc__least {
+    grid-column: 1 / -1;
+    max-width: 75ch;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .cc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* Narrow screens write one month out of three. */
+  @media (max-width: 640px) {
+    .cc__tick[data-every] {
+      visibility: hidden;
+    }
+  }
+}

@@ -595,4 +595,165 @@ export const CLIPS = {
       two.close()
     },
   },
+  // Eike in its own test mode (iniciar.ps1 -NoAbrir), on a copy with its own database, on port 8010.
+  // People and doctor are made up. `before` starts the day over: every browser counts as another device.
+  eike: {
+    url: 'http://localhost:8010/dev/',
+    viewport: { width: 640, height: 500 },
+    locale: 'es-AR',
+    scheme: 'light',
+    async before(page) {
+      const press = (name) => page.getByRole('button', { name }).last().click()
+      await page.goto('http://localhost:8010/dev/')
+      await press(/Empezar de nuevo/)
+      await press('Entrar como médico')
+      await press('Sí, atiendo')
+      await page.getByText('Dijiste que atendés hoy').waitFor()
+    },
+    async play(s) {
+      const next = s.page.getByRole('button', { name: 'Siguiente', exact: true })
+      const field = s.page.getByRole('textbox')
+      const write = async (name) => {
+        for (const letter of name) {
+          await s.page.keyboard.type(letter)
+          await s.hold(2 / 30)
+        }
+        await s.hold(0.2)
+        await s.page.keyboard.press('Enter')
+      }
+      // The secretary's list at five in the afternoon, with the queue half written down.
+      await s.page.getByRole('button', { name: 'Entrar como secretaria' }).last().click()
+      await s.until('.lista input')
+      for (const name of ['Rosa Giménez', 'Juan Pérez', 'Marta Gómez']) {
+        await s.page.keyboard.type(name)
+        await s.page.keyboard.press('Enter')
+        await s.page.clock.runFor(600)
+      }
+      await s.dress()
+      await s.jump((await s.top('.avisos')) - 10)
+      await s.place({ x: 420, y: 250 })
+      s.roll()
+      await s.hold(0.5)
+      await write('Pedro Sosa')
+      await s.hold(0.7)
+      await s.move(next, 0.6)
+      await s.click()
+      await s.hold(0.9)
+      await s.page.context().setOffline(true)
+      await s.until('.sin-red')
+      await s.hold(1.4)
+      await s.move(field, 0.6)
+      await s.click()
+      await write('Elena Paz')
+      await s.hold(0.9)
+      await s.move(next, 0.6)
+      await s.click()
+      await s.hold(1)
+      await s.page.context().setOffline(false)
+      await s.until('body:not(:has(.sin-red))')
+      await s.hold(1)
+      // What anyone sees from home.
+      await s.page.goto('http://localhost:8010/c/san-martin')
+      await s.dress()
+      await s.place({ x: -60, y: -60 })
+      await s.jump((await s.top('.ticket')) - 34)
+      await s.hold(2.4)
+    },
+  },
+  // ChePrecio in the browser (backend on 3000, `npx expo start --web` on 8081), at the size of a phone.
+  // Prices and offers are the ones loaded that day, so the figures change from one take to the next.
+  cheprecio: {
+    url: 'http://localhost:8081/',
+    viewport: { width: 390, height: 590 },
+    locale: 'es-AR',
+    scheme: 'light',
+    storage: { tutorial: '{"isAnswered":true}' },
+    touch: true,
+    crf: 27,
+    async play(s) {
+      const SEARCH = 'lavarropas drean'
+      const washer = s.page.getByText(/Ecoinverter con IA/).first()
+      const verdict = s.page.getByText('Está bien', { exact: true }).last()
+      await s.until('text=Lo que más bajó hoy')
+      await s.hold(3)
+      // The carousel of offers, on its fourth card.
+      await s.page.evaluate(() => {
+        const row = [...document.querySelectorAll('*')].find((el) => el.scrollWidth > el.clientWidth * 3 && /auto|scroll/.test(getComputedStyle(el).overflowX))
+        row.scrollLeft = 296 * 3
+      })
+      // Half-typed searches never answer, so only the results of the whole one are seen.
+      await s.page.route(
+        (url) => /products/.test(url.pathname) && (url.searchParams.get('search') ?? SEARCH) !== SEARCH,
+        () => {},
+      )
+      await s.place({ x: 195, y: -80 })
+      await s.hold(1.5)
+      s.roll()
+      await s.hold(0.9)
+      await s.tap(s.page.getByPlaceholder('Buscá un producto o una marca'))
+      for (const letter of SEARCH) {
+        await s.page.keyboard.type(letter)
+        await s.hold(2 / 30)
+      }
+      await s.until('text=/Ecoinverter con IA/')
+      await s.hold(1.5)
+      await s.tap(washer)
+      await s.until('text=En otros lugares')
+      await s.hold(1.5)
+      await s.glide(verdict, 230, 0.8)
+      await s.hold(1.3)
+      await s.glide(verdict, 672, 1)
+      await s.hold(2.4)
+      await s.glide(verdict, 800, 0.6)
+      await s.hold(1.7)
+    },
+  },
+
+  // Cuentas claras in its own demo mode, which brings made-up bills and debts and a separate database:
+  //   uv run analizador-servicios-web --demo --puerto 8770 --sin-navegador
+  // Start it again before each take: the clip marks an alert as reviewed.
+  'cuentas-claras': {
+    url: 'http://127.0.0.1:8770/',
+    viewport: { width: 440, height: 456 },
+    // Its header stays fixed, with the notice that the data is made up: the note under the clip says it.
+    skip: 146,
+    locale: 'es-AR',
+    scheme: 'light',
+    async play(s) {
+      const button = (name) => s.page.getByRole('button', { name }).first()
+      const under = async (selector) => (await s.top(selector)) - 146 - 26
+      await s.jump(await under('#tit-revisar'))
+      await s.place({ x: 330, y: 470 })
+      s.roll()
+      await s.hold(1.1)
+      await s.move(button('Ya lo revisé'), 0.7)
+      await s.hold(0.3)
+      await s.click()
+      await s.hold(1.4)
+      await s.move(s.page.getByText('Deudas', { exact: true }).first(), 0.5)
+      await s.click()
+      await s.until('#rango-monto')
+      const title = await under('#plan-tit')
+      await s.jump(title)
+      await s.hold(0.8)
+      const slider = s.page.locator('#rango-monto')
+      const track = await slider.boundingBox()
+      const max = Number(await slider.getAttribute('max'))
+      const amount = (v) => ({ x: track.x + 8 + ((track.width - 16) * v) / max, y: track.y + track.height / 2 })
+      await s.move(amount(241_141), 0.6)
+      await s.page.mouse.down()
+      await s.move(amount(120_000), 0.8)
+      await s.hold(1.2)
+      await s.move(amount(241_000), 0.8)
+      await s.page.mouse.up()
+      await s.hold(0.9)
+      await s.scroll(title + 246, 0.8)
+      await s.move(button('La más chica'), 0.4)
+      await s.click()
+      await s.hold(1.5)
+      await s.move(button('La que más interés cobra'), 0.4)
+      await s.click()
+      await s.hold(2)
+    },
+  },
 }

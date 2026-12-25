@@ -30,7 +30,33 @@ export const MINI_COPY = {
     ],
     caption: l('Next visit, in months', 'Próxima visita, en meses'),
   },
-  cheprecio: [l('Product', 'Producto'), l('Price', 'Precio'), l('Unit', 'Unidad')],
+  /** The sum the app does for a real washing machine, the one in its clip. */
+  cheprecio: {
+    steps: [
+      { value: l('$727,272', '$727.272'), label: l('it costs', 'sale') },
+      { value: l('11 years', '11 años'), label: l('it lasts', 'dura') },
+      { value: l('$66,116', '$66.116'), label: l('per year', 'por año') },
+    ],
+    cheap: l('Cheap', 'Barato'),
+    expensive: l('Expensive', 'Caro'),
+    verdict: l('It is fine', 'Está bien'),
+  },
+  /** Numbers of a made-up morning: the list goes on while there is no internet. */
+  eike: {
+    serving: l('Now on number', 'Van por el número'),
+    offline: l('No internet', 'Sin internet'),
+    online: l('All saved', 'Todo guardado'),
+  },
+  /** The demo debts of the project, in the order its plan closes them with 241,141 pesos a month. */
+  'cuentas-claras': {
+    debts: [
+      { name: l('Mercado Pago', 'Mercado Pago'), months: 1 },
+      { name: l('Credit card', 'Tarjeta'), months: 3 },
+      { name: l('Bank loan', 'Préstamo'), months: 4 },
+    ],
+    total: 4,
+    caption: l('Months until each debt closes', 'Meses hasta cerrar cada deuda'),
+  },
   auctions: { closed: l('Closed', 'Cerrada') },
   /** Service and stage names stay as the project names them. */
   deployflow: { path: ['API', 'RabbitMQ', 'Worker'], stages: ['build', 'test', 'deploy'], accepted: '202' },
