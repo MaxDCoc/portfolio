@@ -11,6 +11,7 @@
   .stage__pin {
     position: sticky;
     top: 0;
+    /* The only one that follows the address bar: the flow takes the same height back, so nothing moves. */
     height: 100vh;
     height: 100dvh;
     overflow: clip;
@@ -410,7 +411,7 @@
     width: min(100% - 2 * var(--gutter), var(--wrap));
     margin-inline: auto;
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -481,7 +482,7 @@
   .step {
     width: min(100% - 2 * var(--gutter), var(--wrap));
     margin-inline: auto;
-    min-height: 100dvh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
   }
@@ -554,7 +555,7 @@
   .story__end {
     width: min(100% - 2 * var(--gutter), var(--wrap));
     margin-inline: auto;
-    min-height: 46dvh;
+    min-height: 46svh;
     display: flex;
     align-items: center;
     pointer-events: none;
@@ -650,7 +651,7 @@
     .lockit__intro {
       justify-content: flex-end;
       padding-top: var(--nav-h);
-      padding-bottom: 7dvh;
+      padding-bottom: 7svh;
     }
     .stage__hint {
       right: var(--gutter);
@@ -671,8 +672,8 @@
     }
     .step {
       align-items: flex-end;
-      min-height: 92dvh;
-      padding-bottom: 7dvh;
+      min-height: 92svh;
+      padding-bottom: 7svh;
     }
     .lockit__card,
     .step__card {

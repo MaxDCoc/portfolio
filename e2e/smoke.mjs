@@ -684,6 +684,124 @@ for (const path of ['/es/', '/es/work/faro']) {
   await context.close()
 }
 
+// ---------------------------------------------------------------- the page under a finger
+/** One finger that goes up the screen, so the page goes down. */
+async function swipe(cdp, x, y, dy = -270) {
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + (dy * i) / 6 }] })
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
+// On a phone the address bar hides going down and comes back going up. What is being read must stay
+// where it is. A test window has no such bar, so the units that do not follow it get their height by hand.
+{
+  const [tall, short] = [844, 764]
+  const { page, context } = await open('/es/work/taller', { width: 390, height: short, touch: true })
+  await page.route(/\.css$/, async (route) => {
+    const res = await route.fetch()
+    const body = (await res.text()).replace(/([\d.]+)(svh|lvh|vh)\b/g, (_, n, unit) => `${(Number(n) * (unit === 'svh' ? short : tall)) / 100}px`)
+    await route.fulfill({ response: res, body })
+  })
+  await page.goto(`${BASE}/es/`, { waitUntil: 'networkidle' })
+  const moved = []
+  for (const sel of ['#lockit', '[data-slug="susi"]', '[data-slug="eden"]', '[data-slug="eike"]', '#record', '#contact']) {
+    await page.setViewportSize({ width: 390, height: tall })
+    await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'start', behavior: 'instant' }), sel)
+    await page.waitForTimeout(700)
+    const before = await scrollTop(page, sel)
+    await page.setViewportSize({ width: 390, height: short })
+    await page.waitForTimeout(400)
+    const jump = Math.round((await scrollTop(page, sel)) - before)
+    if (Math.abs(jump) > 2) moved.push(`${sel} ${jump}px`)
+  }
+  check('phone: the address bar comes and goes without moving the page', moved.length === 0, moved.join(', '))
+  await context.close()
+}
+
+// Nothing may keep the finger waiting for the page to answer, and the 3D locker does not load for
+// somebody who only goes past it on the way to the projects.
+{
+  const { page, context, errors } = await open('/es/', { width: 390, height: 844, touch: true })
+  const cdp = await context.newCDPSession(page)
+  const holding = []
+  for (const expression of ['window', 'document', 'document.documentElement', 'document.body', 'document.querySelector(".feat")']) {
+    const { result } = await cdp.send('Runtime.evaluate', { expression })
+    const { listeners } = await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId })
+    for (const l of listeners) if (/^touch(start|move)$/.test(l.type) && !l.passive) holding.push(`${expression} ${l.type}`)
+  }
+  check('phone: no listener holds the finger back', holding.length === 0, holding.join(', '))
+
+  let model = 0
+  page.on('request', (r) => {
+    if (/lockit\.glb/.test(r.url())) model++
+  })
+  await page.locator('.nav__burger').tap()
+  await page.locator('#mobile-menu a[href$="#work"]').tap()
+  await page.waitForTimeout(4500)
+  const top = await scrollTop(page, '#work')
+  check('phone: going past the locker does not load it', model === 0 && top > -120 && top < 220, `model=${model} top=${Math.round(top)}`)
+
+  // A finger on the screen stops a jump that is still on its way.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.waitForTimeout(500)
+  await page.locator('.nav__burger').tap()
+  await page.locator('#mobile-menu a[href$="#contact"]').tap()
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 600 }] })
+  await page.waitForTimeout(60)
+  const caught = await page.evaluate(() => scrollY)
+  await page.waitForTimeout(1800)
+  const held = await page.evaluate(() => scrollY)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  const left = await scrollTop(page, '#contact')
+  check('phone: a finger stops a jump on its way', caught > 0 && Math.abs(held - caught) <= 2 && left > 250, `${Math.round(caught)} -> ${Math.round(held)}, contact is still ${Math.round(left)}px away`)
+
+  await page.evaluate(() => document.querySelector('#lockit').scrollIntoView({ block: 'start', behavior: 'instant' }))
+  await page.waitForFunction(() => document.querySelector('.stage').dataset.status === 'ready', null, { timeout: 60000 }).catch(() => undefined)
+  check('phone: the locker loads when you stop at it', model === 1 && errors.length === 0, `model=${model} ${errors.join(' | ')}`)
+  await context.close()
+}
+
+// The places that have their own use for a finger let the page through too.
+for (const [label, path, sel, swipes] of [
+  ['a sticker', '/es/', '.sticker', 1],
+  // Two, because a list that still has something to show moves first.
+  ['the guests of Eike', '/es/work/eike', '.ek__list', 2],
+  ['the terminal of carpincho', '/es/work/carpincho', '.cli__log', 2],
+]) {
+  const { page, context } = await open(path, { width: 390, height: 844, touch: true })
+  const cdp = await context.newCDPSession(page)
+  await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel)
+  await page.waitForTimeout(700)
+  const at = await page.evaluate((s) => {
+    const r = document.querySelector(s).getBoundingClientRect()
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, page: scrollY }
+  }, sel)
+  for (let i = 0; i < swipes; i++) {
+    await swipe(cdp, at.x, at.y)
+    await page.waitForTimeout(500)
+  }
+  const moved = (await page.evaluate(() => scrollY)) - at.page
+  check(`phone: the page moves with the finger on ${label}`, moved > 150, `moved=${Math.round(moved)}`)
+
+  // Sideways the finger still takes the sticker with it, and a tap still opens its story.
+  if (sel === '.sticker') {
+    const box = () => page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left, y: r.top + scrollY } }, sel)
+    await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), sel)
+    await page.waitForTimeout(500)
+    const from = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, side: r.left < innerWidth / 2 ? 1 : -1 } }, sel)
+    const a = await box()
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from.x, y: from.y }] })
+    for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + from.side * 10 * i, y: from.y + 3 * i }] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await page.waitForTimeout(400)
+    const b = await box()
+    check('phone: a sticker still moves sideways', Math.abs(b.x - a.x) > 40, `moved=${Math.round(b.x - a.x)},${Math.round(b.y - a.y)}`)
+    await page.locator('.sticker[aria-expanded]').nth(1).tap()
+    check('phone: a tap still opens the story of a sticker', await page.locator('.stickers__fact').isVisible())
+  }
+  await context.close()
+}
+
 // ---------------------------------------------------------------- accessibility (axe)
 const axeSource = require.resolve('axe-core/axe.min.js')
 for (const [label, path, theme] of [

@@ -134,7 +134,6 @@
     min-height: 15.4rem;
     max-height: 15.4rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
   }
   .ek__list li {
     display: flex;

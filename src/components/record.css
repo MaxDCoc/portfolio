@@ -197,7 +197,7 @@
       top: calc(var(--nav-h) + 1rem);
     }
     .folder__body {
-      height: clamp(29rem, calc(100dvh - var(--nav-h) - var(--tab-h) - 2.75rem), 44rem);
+      height: clamp(29rem, calc(100svh - var(--nav-h) - var(--tab-h) - 2.75rem), 44rem);
     }
     .folder:not([data-tone='huawei']) .folder__body {
       box-shadow: 0 -0.8rem 1.6rem -1rem rgb(0 0 0 / 0.3);

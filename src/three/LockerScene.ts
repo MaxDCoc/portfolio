@@ -184,6 +184,8 @@ export async function createLockerScene(canvas: HTMLCanvasElement, opts: SceneOp
   renderer.toneMapping = ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
   renderer.setClearColor(0x000000, 0)
+  // Asking each shader for its errors makes the page wait for the graphics card, a quarter of a second on a phone.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV
 
   const scene = new Scene()
   const camera = new PerspectiveCamera(28, 1, 0.1, 60)

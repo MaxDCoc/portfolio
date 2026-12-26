@@ -75,6 +75,17 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de CrowdWisdom si existen: su portada es tipográfica porque no hay imágenes en el repo.
 
+## 28. El scroll en celulares (26 de diciembre de 2026)
+
+Max avisó que en celulares a veces se trababa el scroll, sobre todo en los proyectos destacados. Eran cuatro causas distintas.
+
+- **La página saltaba cuando aparecía la barra de direcciones.** La portada y los pasos del locker medían en `dvh`, que cambia con esa barra. Son ocho alturas seguidas: 80 px de barra corrían 572 px todo lo que está debajo. Ahora miden en `svh`, que no cambia. **Regla:** `dvh` solo en capas que no empujan a nada (el escenario fijo, que devuelve su propia altura, y la paleta).
+- **El dedo esperaba a la página.** Lenis escucha cada toque con permiso para cancelarlo, y con la página ocupada no se movía nada. En pantallas táctiles ya no escucha toques: solo hace los saltos del menú, que se cortan al apoyar el dedo.
+- **El locker 3D se cargaba para quien pasaba de largo.** Ir a Proyectos desde el menú congelaba el celular más de un segundo al llegar. Ahora hay que quedarse cerca del capítulo casi un segundo, y no cuenta si solo asoma el final arriba.
+- **Tres lugares se quedaban con el dedo:** los stickers, la lista de Eike y la terminal de carpincho. Un sticker se mueve de costado; hacia arriba y abajo se mueve la página.
+
+En computadora no cambia ninguna medida.
+
 ## 27. Michicho y Edén (26 de diciembre de 2026)
 
 Max pidió sumar sus proyectos nuevos a los destacados, con todo lo que tienen los otros. Son Michicho, que ayuda a animales rescatados, y Edén, para centros de evacuados.

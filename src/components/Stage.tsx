@@ -7,6 +7,7 @@ import { fill } from '../lib/format'
 import { shot } from '../lib/assets'
 import { gsap, ScrollTrigger, scrollToY } from '../lib/smooth'
 import { canRunScene, clamp, isCoarsePointer, smoothstep, useReducedMotion, whenIdle } from '../lib/motion'
+import { latest as latestOf } from '../lib/seen'
 import type { DoorId, HotspotId, HotspotPoint, SceneHandle } from '../three/LockerScene'
 import { ClipPlayer } from './ClipPlayer'
 import { Magnetic } from './Magnetic'
@@ -16,6 +17,10 @@ import './stage.css'
 const DOOR_IDS: DoorId[] = ['small1', 'small2', 'medium', 'medium2', 'large']
 const SPOT_IDS: HotspotId[] = ['esp32', 'lock', 'sensor', 'keypad', 'scanner']
 const STEP_COUNT = 6
+/** How long the chapter has to stay near before the 3D scene loads, in milliseconds. A jump over it takes less. */
+const STAY = 900
+/** Near is up to three quarters of a screen below, or on the screen under its top quarter, where only the end of it shows. */
+const NEAR = '-25% 0px 75% 0px'
 /** The "+" points show on the chapter's opening view and on the Firmware step. */
 const spotsShowAt = (T: number) => T < 0.3 || (T >= 4.5 && T <= 5.5)
 /** Steps that pop the app's notification, with the copy from the LockIT! landing. */
@@ -129,20 +134,27 @@ export function Stage() {
         })
     }
 
-    // Nothing heavy loads with the page. When the chapter is near, wait for an idle moment and start.
+    // Nothing heavy loads with the page. When the chapter is coming up from below, or on the screen, wait for
+    // an idle moment and start. Starting freezes a phone for a second, so it is not for somebody who jumps
+    // over the chapter to the projects, or who is already past it.
     let cancelIdle = () => {}
+    let dwell = 0
     const io = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return
-        io.disconnect()
-        cancelIdle = whenIdle(begin)
+        window.clearTimeout(dwell)
+        if (!latestOf(entries).isIntersecting) return
+        dwell = window.setTimeout(() => {
+          io.disconnect()
+          cancelIdle = whenIdle(begin)
+        }, STAY)
       },
-      { rootMargin: '75% 0px' },
+      { rootMargin: NEAR },
     )
     io.observe(section)
 
     return () => {
       cancelled = true
+      window.clearTimeout(dwell)
       io.disconnect()
       cancelIdle()
       handle?.dispose()

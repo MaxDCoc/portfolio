@@ -4,8 +4,13 @@
     position: relative;
     display: flex;
     align-items: center;
+    /*
+     * The small viewport, here and in every height that takes part in the flow of the page: it does not
+     * change when a phone hides its address bar. With dvh all of them grew at once, and whoever was
+     * reading the projects saw the page jump by most of a screen.
+     */
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
     padding-top: calc(var(--nav-h) + clamp(1.25rem, 4vh, 3rem));
     padding-bottom: clamp(2.5rem, 7vh, 5rem);
     overflow-x: clip;
@@ -326,7 +331,7 @@
     }
     .hero__visual {
       justify-self: end;
-      width: min(100%, 35rem, calc((100dvh - var(--nav-h) - 6rem) * 0.8));
+      width: min(100%, 35rem, calc((100svh - var(--nav-h) - 6rem) * 0.8));
     }
     .hero__plate {
       font-size: 1.15rem;

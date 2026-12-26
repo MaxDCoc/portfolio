@@ -1,7 +1,7 @@
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { prefersReducedMotion } from './motion'
+import { isCoarsePointer, prefersReducedMotion } from './motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -28,9 +28,20 @@ export async function loadFlip() {
 let lenis: Lenis | null = null
 let tick: ((time: number) => void) | null = null
 
+/** A finger on the screen takes over from a jump that is still on its way. */
+const yieldToFinger = () => {
+  if (lenis?.isScrolling === 'smooth') lenis.scrollTo(window.scrollY, { immediate: true, force: true })
+}
+
 export function startSmooth(): void {
   if (lenis || prefersReducedMotion()) return
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, touchMultiplier: 1.2 })
+  // Lenis listens to every touch with the right to cancel it, so the browser waits for the page to answer
+  // before it moves: with a video or the 3D model starting, the finger drags a page that does not follow.
+  // Phones scroll smoothly on their own. There Lenis only makes the jumps and measures the speed, and its
+  // listeners go to an element that nobody touches.
+  const touch = isCoarsePointer()
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, eventsTarget: touch ? document.createElement('div') : window })
+  if (touch) window.addEventListener('touchstart', yieldToFinger, { passive: true })
   lenis.on('scroll', ScrollTrigger.update)
   tick = (time: number) => lenis?.raf(time * 1000)
   gsap.ticker.add(tick)
@@ -39,6 +50,7 @@ export function startSmooth(): void {
 
 export function stopSmooth(): void {
   if (tick) gsap.ticker.remove(tick)
+  window.removeEventListener('touchstart', yieldToFinger)
   lenis?.destroy()
   lenis = null
   tick = null

@@ -194,7 +194,8 @@
     white-space: nowrap;
     rotate: var(--r);
     cursor: grab;
-    touch-action: none;
+    /* Sideways the finger takes the sticker; up and down it takes the page. */
+    touch-action: pan-y;
     user-select: none;
     box-shadow: 0 6px 16px rgb(var(--shadow-tint) / 0.14);
     transition: scale var(--dur-1) var(--ease-out), rotate var(--dur-2) var(--ease-out),

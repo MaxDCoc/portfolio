@@ -6,7 +6,7 @@ export function NotFound() {
   const { t } = useI18n()
   return (
     <section className="section">
-      <div className="wrap" style={{ minHeight: '56dvh', display: 'grid', alignContent: 'center', gap: '1.5rem' }}>
+      <div className="wrap" style={{ minHeight: '56svh', display: 'grid', alignContent: 'center', gap: '1.5rem' }}>
         <p className="dot" style={{ fontSize: 'var(--step-5)', lineHeight: 0.9, color: 'var(--accent-text)' }}>
           404
         </p>

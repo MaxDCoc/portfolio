@@ -135,6 +135,7 @@ export function StickerBoard({
     z.current += 1
     el.style.zIndex = String(z.current)
     delete el.dataset.moved
+    const { left, top } = el.style
     const move = (ev: PointerEvent) => {
       if (!el.dataset.drag && isTap(start, { x: ev.clientX, y: ev.clientY })) return
       if (!el.dataset.drag) setOpen(null)
@@ -149,8 +150,10 @@ export function StickerBoard({
       el.style.left = `${p.x}px`
       el.style.top = `${p.y}px`
     }
-    const up = () => {
+    const up = (ev: PointerEvent) => {
       delete el.dataset.drag
+      // The browser took the finger to move the page: the sticker goes back to where it was.
+      if (ev.type === 'pointercancel') Object.assign(el.style, { left, top })
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)

@@ -33,7 +33,7 @@ function Shell() {
       <main id="main" key={key}>
         {route.name === 'home' && <Home />}
         {route.name === 'case' && (
-          <Suspense fallback={<div style={{ minHeight: '100dvh' }} aria-hidden="true" />}>
+          <Suspense fallback={<div style={{ minHeight: '100svh' }} aria-hidden="true" />}>
             <CaseStudy slug={route.slug} />
           </Suspense>
         )}
