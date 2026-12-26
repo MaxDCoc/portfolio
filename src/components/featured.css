@@ -1,5 +1,5 @@
 @layer components {
-  /* Eleven featured projects: an asymmetric grid where every card is one link to its case. */
+  /* Thirteen featured projects: an asymmetric grid where every card is one link to its case. */
   .feat {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -7,9 +7,10 @@
     grid-template-areas:
       'susi susi faro cheprecio'
       'susi susi climax cheprecio'
-      'dataleak dataleak eike eike'
-      'carpincho auctions deployflow deployflow'
-      'cuentas-claras voltcare deployflow deployflow';
+      'michicho michicho carpincho eden'
+      'auctions dataleak dataleak eden'
+      'cuentas-claras voltcare deployflow deployflow'
+      'eike eike deployflow deployflow';
     gap: clamp(0.75rem, 1.2vw, 1.25rem);
   }
   .feat__item {
@@ -55,7 +56,7 @@
     --card-accent: #b04a00;
   }
   /* Navy on a mid-tone sky: the secondary text needs more of the navy to stay readable. */
-  .feat__card[data-slug='cheprecio'] {
+  .feat__card:is([data-slug='cheprecio'], [data-slug='michicho']) {
     --card-ink-2: color-mix(in oklab, var(--card-fg) 88%, transparent);
   }
   .feat__card[data-surface='surface'] {
@@ -233,11 +234,13 @@
         'susi susi'
         'faro cheprecio'
         'climax cheprecio'
+        'michicho michicho'
+        'carpincho eden'
+        'auctions eden'
         'dataleak dataleak'
-        'eike eike'
-        'carpincho auctions'
+        'cuentas-claras voltcare'
         'deployflow deployflow'
-        'cuentas-claras voltcare';
+        'eike eike';
     }
   }
 
@@ -250,13 +253,19 @@
         'faro'
         'cheprecio'
         'climax'
-        'dataleak'
-        'eike'
+        'michicho'
         'carpincho'
+        'eden'
         'auctions'
-        'deployflow'
+        'dataleak'
         'cuentas-claras'
-        'voltcare';
+        'voltcare'
+        'deployflow'
+        'eike';
+    }
+    /* Under its scene the card goes on in the colour of the grass. */
+    .feat__card[data-slug='michicho'] {
+      --card-bg: #8fd3a8;
     }
     .feat__card[data-wide] {
       display: flex;

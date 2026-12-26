@@ -1,0 +1,317 @@
+@layer components {
+  /* Edén's own colours in both themes: its night, its water hyacinths and its yellow lights. */
+  .ed {
+    --night: #161f40;
+    --mist: #eff1f7;
+    --bush: #17332c;
+    --leaf: #1f6b4f;
+    --flower: #5d4bba;
+    --light: #ffc93d;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.4vw, 1.1rem);
+    color: var(--bush);
+  }
+  .ed__phone,
+  .ed__card {
+    border-radius: 16px;
+    background: var(--mist);
+  }
+  .ed__phone {
+    display: grid;
+    align-content: start;
+    overflow: clip;
+  }
+  .ed__sky {
+    position: relative;
+    padding: 1.1rem 1.2rem 0;
+    background:
+      linear-gradient(to top, #2d304e, #454361 36%, transparent 36.2%),
+      radial-gradient(circle at var(--moon, calc(100% - 3rem)) 2.7rem, #eef1ff 0 1.15rem, rgb(222 228 255 / 0.16) calc(1.15rem + 1px) 1.75rem, transparent calc(1.75rem + 1px)),
+      radial-gradient(circle at 12% 71%, #fff 0 1px, transparent 1.7px) 0 0 / 17rem 11rem,
+      radial-gradient(circle at 37% 34%, rgb(255 255 255 / 0.7) 0 1px, transparent 1.5px) 0 0 / 17rem 11rem,
+      radial-gradient(circle at 58% 88%, #fff 0 1px, transparent 1.7px) 0 0 / 17rem 11rem,
+      radial-gradient(circle at 79% 52%, rgb(255 255 255 / 0.7) 0 1px, transparent 1.5px) 0 0 / 17rem 11rem,
+      radial-gradient(circle at 28% 95%, rgb(255 255 255 / 0.55) 0 1px, transparent 1.4px) 0 0 / 11rem 9rem,
+      linear-gradient(#161f40, #38437a);
+    color: #fff;
+  }
+  .ed__count {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .ed__count > div {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ed__count dd {
+    font-size: var(--step-3);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 80;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ed__count > div:first-child dd {
+    color: var(--light);
+  }
+  .ed__count dt {
+    max-width: 6em;
+    font-size: var(--step--1);
+    font-weight: 620;
+    line-height: 1.2;
+  }
+  .ed__island {
+    display: block;
+    width: min(100%, 38rem);
+    margin: 0.2rem auto -0.6rem;
+    overflow: visible;
+  }
+  .ed :is(.tent__glow, .tent__door) {
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  .ed__canoe {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-inline: -1.2rem;
+    padding: 0.55rem 1.2rem 0.75rem;
+    background: rgb(17 22 44 / 0.62);
+    font-size: var(--step--1);
+    line-height: 1.3;
+  }
+  .ed__canoe .canoe {
+    flex: none;
+    width: 5.4rem;
+  }
+  .ed__canoe p {
+    display: grid;
+  }
+  .ed__canoe b {
+    font-size: var(--step-0);
+    font-weight: 740;
+  }
+
+  .ed__tents {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.9rem 1.2rem 0;
+    font-size: var(--step--1);
+    font-weight: 660;
+  }
+  .ed__tents li {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  .ed__seats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .ed__seats i {
+    width: 0.68rem;
+    height: 0.95rem;
+    border-radius: 3px;
+    background: #cdd3e3;
+    transition: background-color 0.4s var(--ease-out);
+  }
+  .ed__seats i[data-taken] {
+    background: var(--leaf);
+  }
+
+  .ed button {
+    min-height: 3rem;
+    padding: 0.55rem 1.1rem;
+    border: 0;
+    border-radius: 14px 14px 14px 4px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      transform 0.15s var(--ease-out);
+  }
+  .ed button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+  .ed button:focus-visible {
+    outline: 3px solid var(--flower);
+    outline-offset: 2px;
+  }
+  .ed__actions {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 0.6rem;
+    padding: 1rem 1.2rem 1.2rem;
+  }
+  .ed .ed__arrive {
+    display: grid;
+    align-content: center;
+    background: var(--leaf);
+    color: #fff;
+    line-height: 1.25;
+  }
+  .ed__arrive span {
+    font-size: var(--step--1);
+    font-weight: 560;
+  }
+  .ed .ed__arrive:disabled {
+    background: #d9deea;
+    color: #45584f;
+    cursor: default;
+  }
+  .ed .ed__cut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #dfe3ef;
+    color: var(--bush);
+  }
+  .ed .ed__cut[aria-pressed='true'] {
+    background: var(--light);
+  }
+  @media (hover: hover) {
+    .ed .ed__arrive:hover:not(:disabled) {
+      background: #17543e;
+    }
+    .ed .ed__cut:hover {
+      background: #cfd5e6;
+    }
+    .ed .ed__cut[aria-pressed='true']:hover {
+      background: #ffd566;
+    }
+  }
+
+  .ed__side {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: inherit;
+  }
+  .ed__card {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    padding: clamp(1rem, 1.6vw, 1.35rem);
+  }
+  .ed__title {
+    font-size: var(--step-0);
+    font-weight: 740;
+    line-height: 1.25;
+  }
+  .ed__families {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ed__families li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 5.6rem;
+    align-items: baseline;
+    gap: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ed__families b {
+    font-weight: 680;
+  }
+  .ed__where {
+    justify-self: end;
+    font-size: var(--step--1);
+    font-weight: 660;
+  }
+  .ed__where[data-none] {
+    padding: 0.05rem 0.55rem;
+    border-radius: 99px;
+    background: var(--light);
+  }
+  .ed__day {
+    background: #dcefe3;
+  }
+  .ed__day dl {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .ed__day dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .ed__day dd {
+    font-weight: 740;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ed__notice {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem 1.2rem;
+  }
+  .ed__notice[data-on] {
+    padding: 0.8rem 0.8rem 0.8rem 1.2rem;
+    border-radius: 14px;
+    background: #fdf1cf;
+    font-weight: 620;
+  }
+  .ed__notice p {
+    flex: 1 1 18rem;
+  }
+  .ed__notice button {
+    background: var(--flower);
+    color: #fff;
+  }
+
+  @media (max-width: 899px) {
+    .ed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* The notice goes right under the phone, where it can be seen. */
+    .ed__side {
+      order: 1;
+    }
+  }
+  @media (max-width: 520px) {
+    /* The two figures take the whole width, so the moon stays out. */
+    .ed__sky {
+      --moon: 200%;
+    }
+    .ed__actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ed__tents {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ed__canoe[data-state='rowing'] .canoe__hull {
+      animation: ed-row 0.9s ease-in-out infinite alternate;
+    }
+    .ed__canoe[data-state='rowing'] .canoe__oar {
+      transform-box: fill-box;
+      transform-origin: 40% 20%;
+      animation: ed-oar 0.9s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes ed-row {
+    from {
+      transform: translate(-3px, 1px);
+    }
+    to {
+      transform: translate(5px, -1px);
+    }
+  }
+  @keyframes ed-oar {
+    from {
+      rotate: -10deg;
+    }
+    to {
+      rotate: 12deg;
+    }
+  }
+}

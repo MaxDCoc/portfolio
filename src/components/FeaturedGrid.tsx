@@ -17,7 +17,7 @@ import './featured.css'
 
 type Surface = 'plate' | 'surface' | 'sunk' | 'lcd' | 'accent'
 
-/** Each card gets its own ground, so eleven cards never read as one repeated tile. */
+/** Each card gets its own ground, so thirteen cards never read as one repeated tile. */
 const SURFACE: Partial<Record<ProjectSlug, Surface>> = {
   dataleak: 'lcd',
   climax: 'accent',
@@ -25,7 +25,7 @@ const SURFACE: Partial<Record<ProjectSlug, Surface>> = {
   deployflow: 'surface',
 }
 const DOTTED = new Set<ProjectSlug>(['auctions', 'voltcare'])
-const WIDE = new Set<ProjectSlug>(['dataleak', 'eike'])
+const WIDE = new Set<ProjectSlug>(['michicho', 'dataleak', 'eike'])
 
 /** What the grid keeps of each card, to share out the turns: who can be seen, and how to play it again. */
 interface Player extends Turn {
@@ -122,7 +122,7 @@ function FeaturedCard({ project, players }: { project: Project; players: Players
 }
 
 /**
- * The eleven featured projects in an asymmetric grid. One observer follows which cards can be seen:
+ * The thirteen featured projects in an asymmetric grid. One observer follows which cards can be seen:
  * the first time one shows up it is marked, which starts its preview, and from then on the cards in
  * sight take turns to play theirs again (lib/turns.ts).
  */

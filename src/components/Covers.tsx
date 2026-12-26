@@ -352,6 +352,14 @@ export function Cover({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
       )
     case 'cheprecio':
       return <ChePrecio />
+    case 'michicho':
+    case 'eden':
+      return (
+        <div className="cover cover--duo">
+          <Browser name={`${slug}-desktop`} />
+          <Phone name={`${slug}-mobile`} className="cover__phone cover__phone--c" />
+        </div>
+      )
     case 'eike':
       return (
         <div className="cover cover--duo">

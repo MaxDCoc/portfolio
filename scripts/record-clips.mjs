@@ -100,7 +100,8 @@ function stage(page, sink, frameArea, touch) {
         if (a.playState === 'finished') continue
         a.pause()
         const end = a.effect?.getComputedTiming().endTime
-        const next = Number(a.currentTime ?? 0) + step
+        // A library that starts its animations by the fake clock leaves them before their own beginning.
+        const next = Math.max(0, Number(a.currentTime ?? 0)) + step
         if (typeof end === 'number' && next >= end) a.finish()
         else a.currentTime = next
       }

@@ -75,6 +75,22 @@ Todo dato sale del CV, de los README o del código. Cuando el CV dice "con un co
 - Decidir si Faro, carpincho y flota-ops se quedan en el índice y con qué redacción (hoy siguen a sus README).
 - Sumar capturas reales de CrowdWisdom si existen: su portada es tipográfica porque no hay imágenes en el repo.
 
+## 27. Michicho y Edén (26 de diciembre de 2026)
+
+Max pidió sumar sus proyectos nuevos a los destacados, con todo lo que tienen los otros. Son Michicho, que ayuda a animales rescatados, y Edén, para centros de evacuados.
+
+- **La grilla.** Pasa a trece tarjetas en seis filas y sigue sin huecos. No salió ninguna. Michicho es ancha, porque la perra necesita camino; Edén ocupa dos filas de alto, como el celular donde se usa. El orden de lectura y el del teclado coinciden en los tres anchos.
+- **Los dibujos.** Son los de cada app, hechos de nuevo en SVG con sus colores: la perra y su casita, la isla con carpas y la canoa (`src/components/art/`). La tarjeta, la pieza y el video hablan de lo mismo.
+- **Las vistas previas.** En Michicho la veterinaria sella dos aportes y la perra camina recién después de cada sello, hasta que se enciende su casita. En Edén es de noche: llega una canoa, las carpas se prenden de a una y sube la cantidad de personas.
+- **Las piezas.** Repiten las reglas del código de cada una, con sus tests (`vetbill.ts`, `shelter.ts`):
+  - Michicho: transferir y después contestar como la veterinaria. Un aporte sin confirmar no baja la deuda ni mueve a la perra, y no se puede ofrecer más de lo que falta.
+  - Edén: hacer entrar familias, cortar la señal y hacer entrar a una más. Cuando vuelve, dos celulares dieron la misma carpa: la segunda familia queda registrada sin plaza y hay que buscarle otra. Al lado, la comida, el agua y los pañales del día.
+- **Los videos.** Se grabaron en el modo de prueba de cada app, con datos inventados. En Edén el corte de señal es a propósito y el cielo se fijó de noche; la nota de abajo lo dice. El de Michicho es casi cuadrado, como el lugar de su tarjeta, para que se vean los montos.
+- **La voz.** Se cuentan desde su documentación, sin primera persona, como Eike o Faro.
+- **Sin enlace al código.** Los dos repositorios son privados: un enlace terminaría en un error. Si pasan a ser públicos, se suma en `links` y se saca la excepción de `tests/content.test.ts`.
+- **Herramientas.** Se suman Drizzle, Leaflet y PowerSync.
+- **Qué no se afirma.** Michicho no está publicada ni la usó un refugio, y a Edén le falta un centro piloto. Las dos cosas están dichas en sus páginas.
+
 ## 26. El botón de LockIT! (25 de diciembre de 2026)
 
 Max pidió un botón que resalte más para ver la sección de LockIT!: sentía que siempre estaba escondido. Tenía razón. LockIT! no está en la grilla de proyectos, así que se llega a su página solo desde su capítulo, y ahí el botón era chico y de contorno, y no volvía a aparecer hasta después de los seis pasos.

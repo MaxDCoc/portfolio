@@ -297,6 +297,184 @@
     letter-spacing: -0.015em;
   }
 
+  /* Michicho: the meadow of its cover, with the dog on its way home. The scene runs to the edges of the card. */
+  .mini--michicho,
+  .mini--eden {
+    position: relative;
+    display: grid;
+    align-self: stretch;
+  }
+  .mini__sky {
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--pad, 0px) * -1) calc(var(--pad, 0px) * -1) 0;
+  }
+  /* A column of values behind a window one line high: the last one is where it rests. */
+  .mini__left {
+    display: block;
+    height: 1.1em;
+    overflow: clip;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 84;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .mini__fall {
+    display: grid;
+    transform: translateY(calc(-100% + 1.1em));
+  }
+  .mini__fall > span {
+    height: 1.1em;
+  }
+
+  .mini--michicho {
+    align-content: space-between;
+    gap: 1rem;
+    min-height: 13rem;
+  }
+  .mini__owes {
+    position: relative;
+    justify-self: start;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 1.2rem 0.65rem;
+    border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+    background: #fff;
+    font-size: var(--step--1);
+    font-weight: 660;
+  }
+  .mini__owes .mini__left {
+    min-width: 4.6em;
+    font-size: var(--step-3);
+  }
+  /* The vet's stamp, as the app draws it. */
+  .mini__stamp {
+    position: absolute;
+    left: calc(100% - 1.6rem);
+    bottom: -0.9rem;
+    padding: 0.25rem 0.65rem;
+    border: 3px double #6b2c91;
+    border-radius: 7px;
+    background: #fff;
+    color: #6b2c91;
+    font-weight: 760;
+    white-space: nowrap;
+    rotate: -6deg;
+  }
+  .mini__meadow {
+    --dog: clamp(5.6rem, 34cqw, 8rem);
+    --house: clamp(5.2rem, 31cqw, 7.4rem);
+    position: relative;
+    height: calc(var(--dog) * 0.86 + 0.6rem);
+  }
+  .mini__hills {
+    position: absolute;
+    z-index: -1;
+    left: -2.4rem;
+    bottom: calc(var(--pad, 0px) * -1);
+    width: calc(100% + 2.4rem + var(--pad, 0px));
+    max-width: none;
+    height: calc(100% + var(--pad, 0px) + 0.6rem);
+  }
+  .mini__path {
+    position: absolute;
+    left: 6%;
+    right: var(--house);
+    bottom: 0.35rem;
+    border-top: 4px dashed #fff;
+    opacity: 0.9;
+  }
+  .mini__house {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--house);
+  }
+  .mini__walker {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--dog);
+    transform: translateX(calc(100cqw - var(--dog) - var(--house) * 0.62));
+  }
+  .mini__dog {
+    display: block;
+    width: 100%;
+  }
+  @media (max-width: 767px) {
+    /* The words come under the scene, so the sky ends and the card goes on in the colour of the grass. */
+    .mini--michicho .mini__sky {
+      background: linear-gradient(#b9daf5, #dcedfa);
+    }
+    .mini__hills {
+      left: calc(var(--pad, 0px) * -1);
+      bottom: -1px;
+      width: calc(100% + var(--pad, 0px) * 2);
+      height: calc(100% + 0.6rem);
+    }
+  }
+
+  /* Edén: the island at night. The water at its foot is the colour of the card. */
+  .mini--eden {
+    grid-template-rows: auto 1fr;
+    gap: 1rem;
+    min-height: 15rem;
+  }
+  .mini--eden .mini__sky {
+    --shore: calc(27cqw + 0.4rem);
+    background:
+      radial-gradient(circle at 50% 100%, #1a2a42 68%, transparent 71%) 0 calc(100% - var(--shore)) / 2.3rem 1.1rem repeat-x,
+      linear-gradient(to top, var(--card-bg) 0, #454361 var(--shore), transparent calc(var(--shore) + 1px)),
+      radial-gradient(circle at 81% 4.4rem, #eef1ff 0 1.15rem, rgb(222 228 255 / 0.16) calc(1.15rem + 1px) 1.75rem, transparent calc(1.75rem + 1px)),
+      radial-gradient(circle at 12% 71%, #fff 0 1px, transparent 1.7px) 0 0 / 13rem 15rem,
+      radial-gradient(circle at 37% 34%, rgb(255 255 255 / 0.7) 0 1px, transparent 1.5px) 0 0 / 13rem 15rem,
+      radial-gradient(circle at 58% 88%, #fff 0 1px, transparent 1.7px) 0 0 / 13rem 15rem,
+      radial-gradient(circle at 79% 52%, rgb(255 255 255 / 0.7) 0 1px, transparent 1.5px) 0 0 / 13rem 15rem,
+      radial-gradient(circle at 91% 79%, #fff 0 1px, transparent 1.7px) 0 0 / 13rem 15rem,
+      radial-gradient(circle at 28% 95%, rgb(255 255 255 / 0.55) 0 1px, transparent 1.4px) 0 0 / 9rem 11rem,
+      radial-gradient(circle at 66% 8%, rgb(255 255 255 / 0.55) 0 1px, transparent 1.4px) 0 0 / 9rem 11rem,
+      linear-gradient(#161f40, #38437a calc(100% - var(--shore)), var(--card-bg) calc(100% - var(--shore)));
+  }
+  .mini__sleep {
+    display: grid;
+    gap: 0.1rem;
+    font-size: var(--step--1);
+    font-weight: 660;
+    line-height: 1.25;
+  }
+  .mini__sleep .mini__left {
+    font-size: calc(var(--step-4) * 1.15);
+    color: #ffc93d;
+  }
+  .mini__isle {
+    position: relative;
+    align-self: end;
+    margin-inline: -4cqw;
+  }
+  .mini__isle > svg:first-child {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .mini__canoe {
+    position: absolute;
+    right: 0;
+    bottom: -1.6rem;
+    width: 27%;
+    color: #fff;
+  }
+
+  /* The lights of the tents, here and in the piece of its case. */
+  .tent__glow {
+    opacity: calc(0.12 + var(--light) * 0.16);
+  }
+  .tent__door {
+    opacity: calc(0.55 + var(--light) * 0.45);
+  }
+  .tent:not([data-lit]) :is(.tent__glow, .tent__door) {
+    opacity: 0;
+  }
+
   /* Eike: a paper number out of its slot. The number moves on even while the line is cut. */
   .mini--eike {
     --violet: #3d2a8c;
@@ -690,6 +868,63 @@
       animation-delay: 1.35s;
     }
 
+    .mini__walker {
+      animation-name: mini-walk;
+      animation-duration: 2.7s;
+      animation-timing-function: var(--ease-in-out);
+      animation-delay: 0.4s;
+    }
+    .mini__owes .mini__fall {
+      animation-name: mini-owes;
+      animation-duration: 2.7s;
+      animation-delay: 0.4s;
+    }
+    .mini__stamp {
+      animation-name: mini-stamp;
+      animation-duration: 2.7s;
+      animation-timing-function: linear;
+      animation-delay: 0.1s;
+    }
+    .mini__dog .dog__leg {
+      animation-name: dog-step;
+      animation-duration: 2.7s;
+      animation-timing-function: linear;
+      animation-delay: 0.4s;
+    }
+    .mini__dog .dog__leg--b {
+      animation-name: dog-step-b;
+    }
+    .mini__dog .dog__tail {
+      animation-name: dog-wag;
+      animation-duration: 0.3s;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: 6;
+      animation-direction: alternate;
+      animation-delay: 2.9s;
+    }
+    .mini__house .doghouse__light {
+      animation-name: mini-fade;
+      animation-delay: 2.8s;
+    }
+
+    .mini--eden :is(.tent__glow, .tent__door) {
+      animation-name: mini-fade;
+      animation-duration: 0.45s;
+      animation-delay: calc(var(--i) * 0.5s + 0.3s);
+    }
+    .mini__sleep .mini__fall {
+      animation-name: mini-people;
+      animation-duration: 2.5s;
+      animation-timing-function: linear;
+      animation-delay: 0.3s;
+    }
+    .mini__canoe {
+      animation-name: mini-row;
+      animation-duration: 2.7s;
+      animation-timing-function: var(--ease-in-out);
+      animation-delay: 0.2s;
+    }
+
     .mini__sum li {
       animation-name: mini-rise;
       animation-delay: calc(var(--i) * 0.45s + 0.1s);
@@ -767,6 +1002,120 @@
     }
   }
 
+  /* Two transfers, two walks: it waits for the vet in between. */
+  @keyframes mini-walk {
+    0% {
+      transform: translateX(calc((100cqw - var(--dog) - var(--house) * 0.62) * 0.12));
+    }
+    38%,
+    56% {
+      transform: translateX(calc((100cqw - var(--dog) - var(--house) * 0.62) * 0.55));
+    }
+  }
+  @keyframes mini-owes {
+    0%,
+    10% {
+      transform: translateY(0);
+    }
+    26%,
+    62% {
+      transform: translateY(-1.1em);
+    }
+    80% {
+      transform: translateY(calc(-100% + 1.1em));
+    }
+  }
+  @keyframes mini-stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+    9%,
+    54% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    60% {
+      transform: scale(1.35);
+    }
+    66% {
+      transform: scale(0.94);
+    }
+  }
+  @keyframes dog-step {
+    0%,
+    36%,
+    58%,
+    98% {
+      rotate: 0deg;
+    }
+    5%,
+    21%,
+    65%,
+    81% {
+      rotate: 17deg;
+    }
+    13%,
+    29%,
+    73%,
+    89% {
+      rotate: -17deg;
+    }
+  }
+  @keyframes dog-step-b {
+    0%,
+    36%,
+    58%,
+    98% {
+      rotate: 0deg;
+    }
+    5%,
+    21%,
+    65%,
+    81% {
+      rotate: -17deg;
+    }
+    13%,
+    29%,
+    73%,
+    89% {
+      rotate: 17deg;
+    }
+  }
+  @keyframes dog-wag {
+    from {
+      rotate: -13deg;
+    }
+    to {
+      rotate: 15deg;
+    }
+  }
+  @keyframes mini-people {
+    0%,
+    16% {
+      transform: translateY(0);
+    }
+    22%,
+    36% {
+      transform: translateY(-1.1em);
+    }
+    42%,
+    56% {
+      transform: translateY(-2.2em);
+    }
+    62%,
+    76% {
+      transform: translateY(-3.3em);
+    }
+    82% {
+      transform: translateY(-4.4em);
+    }
+  }
+  @keyframes mini-row {
+    from {
+      transform: translateX(-88cqw);
+    }
+  }
   @keyframes mini-pop {
     from {
       opacity: 0;

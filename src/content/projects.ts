@@ -216,6 +216,116 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
     links: [{ kind: 'code', href: `${GH}/ChePrecio`, label: l('Source on GitHub', 'Código en GitHub') }],
   },
 
+  michicho: {
+    slug: 'michicho',
+    title: name('Michicho'),
+    featured: true,
+    neutral: true,
+    period: l('Dec 2026', 'Dic 2026'),
+    kinds: ['web'],
+    tagline: l(
+      'Helps rescued animals in Argentina: their vet bill, an adoption, a trip or the way back home.',
+      'Ayuda a animales rescatados de Argentina: su deuda en la veterinaria, una adopción, un traslado o la vuelta a casa.',
+    ),
+    context: l(
+      'Whoever rescues an animal often ends up owing the vet, and whoever wants to help cannot tell if the debt is real or if the money arrived. In Michicho the vet confirms both things, and the money goes straight to the vet without passing through the app. The name joins michi and pichicho, two everyday words for a cat and a dog.',
+      'Quien rescata a un animal suele quedar debiendo en la veterinaria, y quien quiere ayudar no sabe si la deuda es cierta ni si la plata llegó. En Michicho la veterinaria confirma las dos cosas, y la plata va directo a ella sin pasar por la app. El nombre junta michi y pichicho.',
+    ),
+    role: l('Personal project, maintainer', 'Proyecto personal, mantenedor'),
+    status: l(
+      'Works from end to end with made-up data. It is not published yet, and no shelter has used it so far.',
+      'Funciona de punta a punta con datos inventados. Todavía no está publicada ni la usó un refugio.',
+    ),
+    team: null,
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Drizzle', 'Zod', 'Leaflet', 'Web Push'],
+    metrics: [
+      { value: l('121', '121'), label: l('automated tests of its rules', 'pruebas automáticas de sus reglas') },
+      { value: l('30', '30'), label: l('days to show the receipt of what a rescuer received', 'días para mostrar el ticket de lo que recibió quien rescata') },
+      { value: l('49', '49'), label: l('steps in the guided tour of its demo', 'pasos en el recorrido guiado de su demo') },
+    ],
+    highlights: {
+      en: [
+        'A debt only counts with the stamp of an approved vet, and a transfer only once whoever received it confirms it.',
+        'A rescuer can also receive money, but has to prove who they are and show the receipt of what they spent within 30 days.',
+        'Lost and found animals are matched by area, traits and the colours of the photo.',
+        'It also covers adoption, transport, foster homes, the health booklet and a QR code for the collar.',
+        'In a flood it gathers who needs help and who can give it, and the emergency guides open with no signal.',
+        'If there is a key, Claude drafts the animal’s file from a few notes. Without one, the app’s own rules do it.',
+      ],
+      es: [
+        'Una deuda cuenta solo con el sello de una veterinaria aprobada, y un aporte solo cuando lo confirma quien lo recibió.',
+        'Quien rescata también puede recibir plata, pero tiene que probar quién es y mostrar en 30 días el ticket de lo que gastó.',
+        'Cruza animales perdidos y encontrados por zona, señas y colores de la foto.',
+        'También cubre adopción, traslados, hogares de tránsito, libreta sanitaria y un QR para el collar.',
+        'En una inundación junta a quienes necesitan ayuda con quienes pueden darla, y las guías de emergencia se abren sin señal.',
+        'Si hay una clave, Claude arma el borrador de la ficha con unas pocas notas. Si no, lo hacen reglas propias.',
+      ],
+    },
+    decision: {
+      title: l('The app never holds the money', 'La app nunca tiene la plata'),
+      body: l(
+        'Collecting the donations would have been simpler to build and harder to trust. Michicho shows the vet’s own account instead, and people transfer to it. What the app keeps is the proof: the vet stamps the debt, and stamps each transfer when it arrives. Until then it shows as waiting and does not lower what is left.',
+        'Juntar las donaciones era más fácil de programar y más difícil de creer. Michicho muestra la cuenta de la propia veterinaria y cada persona le transfiere a ella. Lo que guarda la app es la prueba: la veterinaria sella la deuda y sella cada aporte cuando llega. Hasta entonces figura como pendiente y no baja lo que falta.',
+      ),
+    },
+    links: [],
+  },
+
+  eden: {
+    slug: 'eden',
+    title: name('Edén'),
+    featured: true,
+    neutral: true,
+    period: l('Dec 2026', 'Dic 2026'),
+    kinds: ['web'],
+    tagline: l(
+      'For evacuation centres: who is staying, what they need and how much room is left, even with no signal.',
+      'Para centros de evacuados: quién está alojado, qué necesita y cuánto lugar queda, también sin señal.',
+    ),
+    context: l(
+      'When a river rises, a school or a sports hall fills with families in a few hours, and often there is no signal either. Edén runs on the phones of the people in charge. It registers who arrives, finds them a place to sleep and works out the food, water and nappies of the day.',
+      'Cuando crece el río, una escuela o un polideportivo se llena de familias en pocas horas, y muchas veces tampoco hay señal. Edén corre en los celulares de quienes están a cargo. Registra a quien llega, le busca un lugar para dormir y calcula la comida, el agua y los pañales del día.',
+    ),
+    role: l('Personal project, maintainer', 'Proyecto personal, mantenedor'),
+    status: l(
+      'Works and is tested with made-up data. It needs a pilot centre before it can hold real people’s data.',
+      'Funciona y está probada con datos inventados. Falta un centro piloto antes de cargar personas reales.',
+    ),
+    team: null,
+    stack: ['React', 'NestJS', 'PostgreSQL', 'PowerSync', 'SQLite', 'TypeScript', 'Docker', 'Playwright'],
+    metrics: [
+      { value: l('163', '163'), label: l('automated tests, 41 of them in a real browser', 'pruebas automáticas, 41 de ellas en un navegador real') },
+      { value: l('6', '6'), label: l('digits of the PIN that encrypts what the phone keeps', 'números del PIN que cifra lo que guarda el celular') },
+      { value: l('180', '180'), label: l('days until the data loses the names', 'días hasta que los datos pierden los nombres') },
+    ],
+    highlights: {
+      en: [
+        'It installs as an app and keeps working with no signal: each phone writes to its own encrypted database and sends the changes when the signal is back.',
+        'A family is registered in four steps, scanning their IDs or from a spreadsheet.',
+        'It suggests the tent or room with the tightest fit, and never splits a family.',
+        'The same rules, written once in TypeScript, run on the phone and on the server.',
+        'PostgreSQL decides what each role can read. The province only gets totals, and the public page shows no names.',
+        'Without an account, anyone can see what each centre needs today and say they are bringing it.',
+      ],
+      es: [
+        'Se instala como app y sigue andando sin señal: cada celular escribe en su propia base cifrada y manda los cambios cuando la señal vuelve.',
+        'Una familia se registra en cuatro pasos, escaneando el DNI o desde una planilla.',
+        'Sugiere el módulo o la carpa donde sobra menos lugar, y nunca separa a una familia.',
+        'Las mismas reglas, escritas una sola vez en TypeScript, corren en el celular y en el servidor.',
+        'PostgreSQL decide qué puede leer cada rol. La provincia recibe solo totales, y la página pública no muestra nombres.',
+        'Sin una cuenta, cualquiera ve qué necesita hoy cada centro y avisa que lo lleva.',
+      ],
+    },
+    decision: {
+      title: l('No record is ever lost', 'Nunca se pierde un registro'),
+      body: l(
+        'Two phones with no signal can give away the same last place, or register the same person. Edén does not pick a winner in silence. The server lets one change in at a time: the second family stays registered without a place, and the team gets a notice to find them another. Two files that look like the same person are both kept until someone decides.',
+        'Dos celulares sin señal pueden dar el mismo último lugar, o cargar a la misma persona. Edén no elige a un ganador en silencio. El servidor deja entrar los cambios de a uno: la segunda familia queda registrada sin plaza y al equipo le llega un aviso para buscarle otra. Dos fichas que parecen de la misma persona se conservan hasta que alguien decide.',
+      ),
+    },
+    links: [],
+  },
+
   eike: {
     slug: 'eike',
     title: name('Eike'),
@@ -971,13 +1081,15 @@ export const FEATURED_ORDER: ProjectSlug[] = [
   'faro',
   'cheprecio',
   'climax',
-  'dataleak',
-  'eike',
+  'michicho',
   'carpincho',
+  'eden',
   'auctions',
-  'deployflow',
+  'dataleak',
   'cuentas-claras',
   'voltcare',
+  'deployflow',
+  'eike',
 ]
 export const FEATURED: Project[] = FEATURED_ORDER.map((s) => PROJECTS[s])
 /** LockIT! is the final degree project and has its own chapter on the home page, so the work lists leave it out. */

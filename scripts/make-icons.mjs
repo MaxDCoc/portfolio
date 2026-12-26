@@ -12,8 +12,8 @@ import { writeFile } from 'node:fs/promises'
 // key used in content/toolbox.ts and BrandIcon -> simple-icons export
 const KEYS = [
   'anthropic', 'apacheecharts', 'arduino', 'blender', 'clickup', 'cloudinary', 'cplusplus', 'django', 'docker',
-  'dotnet', 'espressif', 'expo', 'express', 'fastapi', 'fastify', 'git', 'github', 'githubactions', 'gnubash', 'go',
-  'greensock', 'htmx', 'huawei', 'javascript', 'jest', 'jira', 'jsonwebtokens', 'linux', 'mariadb', 'modelcontextprotocol', 'mqtt', 'mysql', 'n8n',
+  'dotnet', 'drizzle', 'espressif', 'expo', 'express', 'fastapi', 'fastify', 'git', 'github', 'githubactions', 'gnubash', 'go',
+  'greensock', 'htmx', 'huawei', 'javascript', 'jest', 'jira', 'jsonwebtokens', 'leaflet', 'linux', 'mariadb', 'modelcontextprotocol', 'mqtt', 'mysql', 'n8n',
   'nestjs', 'nextdotjs', 'numpy', 'ollama', 'pandas', 'postgresql', 'prisma', 'prometheus', 'pwa', 'pytest', 'python',
   'railway', 'raspberrypi', 'react', 'redis', 'scikitlearn', 'socketdotio', 'sqlalchemy', 'sqlite', 'supabase', 'svelte',
   'tailwindcss', 'threedotjs', 'timescale', 'traefikproxy', 'trello', 'typeorm', 'typescript', 'vercel', 'vite',

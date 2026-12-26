@@ -1,0 +1,312 @@
+@layer components {
+  /* Michicho's own colours in both themes, like the other pieces that show a project's screens. */
+  .mc {
+    --ink: #1c2747;
+    --pen: #2b46d9;
+    --stamp: #6b2c91;
+    --yes: #17754a;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(0.75rem, 1.4vw, 1.1rem);
+    color: var(--ink);
+  }
+  .mc__scene {
+    --dog: clamp(6rem, 17cqw, 8.6rem);
+    --house: clamp(5.8rem, 16cqw, 8rem);
+    grid-column: 1 / -1;
+    position: relative;
+    height: clamp(12.5rem, 30cqw, 15.5rem);
+    border-radius: 18px;
+    background: linear-gradient(#b9daf5, #e2f0fb);
+    overflow: clip;
+    container-type: inline-size;
+  }
+  .mc__left {
+    position: absolute;
+    z-index: 1;
+    top: 1rem;
+    left: 1rem;
+    display: grid;
+    padding: 0.6rem 1.1rem;
+    border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+    background: #fff;
+    font-size: var(--step--1);
+    font-weight: 660;
+  }
+  .mc__left b {
+    font-size: var(--step-2);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 86;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .mc__left .mc__home {
+    font-size: var(--step-1);
+  }
+  .mc__hills {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 66%;
+  }
+  .mc__path {
+    position: absolute;
+    left: 1.2rem;
+    right: calc(var(--house) + 0.6rem);
+    bottom: 1.15rem;
+    border-top: 4px dashed #fff;
+  }
+  .mc__house,
+  .mc__walker {
+    position: absolute;
+    bottom: 0.7rem;
+  }
+  .mc__house {
+    right: 1rem;
+    width: var(--house);
+  }
+  .mc .doghouse__light {
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out) 1.2s;
+  }
+  .mc[data-home] .doghouse__light {
+    opacity: 1;
+  }
+  .mc__walker {
+    left: 0.8rem;
+    width: var(--dog);
+    transform: translateX(calc((100cqw - var(--dog) - var(--house) * 0.62 - 1.8rem) * var(--p)));
+  }
+  .mc__dog {
+    display: block;
+    width: 100%;
+  }
+
+  .mc__card {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding: clamp(1rem, 1.7vw, 1.4rem);
+    border-radius: 14px;
+    background: #f2f6fb;
+  }
+  .mc__title {
+    font-size: var(--step-0);
+    font-weight: 740;
+    line-height: 1.25;
+  }
+  .mc__note {
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: #46527a;
+  }
+  .mc__expenses {
+    display: grid;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .mc__expenses li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    padding: 0.8rem 0.9rem;
+  }
+  .mc__expenses li + li {
+    border-top: 1px solid #dde5f2;
+  }
+  .mc__expenses b,
+  .mc__totals dd {
+    font-weight: 740;
+    font-variant-numeric: tabular-nums;
+  }
+  .mc__stamp {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 0.15rem 0.6rem;
+    border: 3px double currentColor;
+    border-radius: 7px;
+    color: var(--stamp);
+    font-size: var(--step--1);
+    font-weight: 720;
+    rotate: -2.5deg;
+  }
+  .mc__totals {
+    display: grid;
+    gap: 0.35rem;
+    padding-inline: 0.9rem;
+  }
+  .mc__totals > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .mc__totals [data-paid] {
+    color: var(--yes);
+  }
+  .mc__totals [data-left] {
+    padding-top: 0.45rem;
+    border-top: 1px solid #cfd9ea;
+    font-size: var(--step-1);
+    font-weight: 740;
+  }
+  /* It keeps its place, so the bill does not jump when a transfer comes in. */
+  .mc__waiting {
+    min-height: 2.9em;
+    padding-inline: 0.9rem;
+    font-size: var(--step--1);
+    line-height: 1.45;
+    color: #46527a;
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-out);
+  }
+  .mc__waiting[data-on] {
+    opacity: 1;
+  }
+
+  .mc__sides {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: inherit;
+  }
+  .mc__amounts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .mc button {
+    min-height: 2.75rem;
+    border-radius: 12px;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      transform 0.15s var(--ease-out);
+  }
+  .mc button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+  .mc button:focus-visible {
+    outline: 3px solid var(--pen);
+    outline-offset: 2px;
+  }
+  .mc .mc__amount {
+    padding: 0.4rem 0.3rem;
+    border: 2px solid #c3cfe4;
+    background: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .mc .mc__amount[aria-pressed='true'] {
+    border-color: var(--pen);
+    background: #e4e9ff;
+  }
+  .mc .mc__send {
+    padding: 0.7rem 1rem;
+    border: 0;
+    background: var(--pen);
+    color: #fff;
+  }
+  .mc .mc__send:disabled {
+    background: #dbe3f0;
+    color: #46527a;
+    cursor: default;
+  }
+  .mc__inbox {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .mc__inbox li:not(.mc__note) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .mc__inbox b {
+    flex: 1 1 5rem;
+    font-weight: 780;
+    font-variant-numeric: tabular-nums;
+  }
+  .mc .mc__yes {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border: 0;
+    background: var(--yes);
+    color: #fff;
+  }
+  .mc .mc__no {
+    padding: 0.4rem 0.7rem;
+    border: 2px solid #c3cfe4;
+    background: none;
+  }
+  .mc__done span {
+    padding: 0.2rem 0.7rem;
+    border-radius: 99px;
+    background: #d6f0df;
+    color: #0f5535;
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+  .mc__done span[data-state='rejected'] {
+    background: #fbdedd;
+    color: #8c1d1a;
+  }
+  @media (hover: hover) {
+    .mc .mc__send:hover:not(:disabled) {
+      background: #1f36b4;
+    }
+    .mc .mc__yes:hover {
+      background: #105c39;
+    }
+    .mc .mc__amount:hover,
+    .mc .mc__no:hover {
+      background: #e4e9ff;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .mc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mc__scene {
+      height: 13.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mc__walker {
+      transition: transform 1.6s var(--ease-in-out);
+    }
+    .mc__walker[data-walking] .dog__leg {
+      animation: mc-step 0.42s linear infinite;
+    }
+    .mc__walker[data-walking] .dog__leg--b {
+      animation-delay: -0.21s;
+    }
+    .mc[data-home] .mc__walker:not([data-walking]) .dog__tail {
+      animation: mc-wag 0.3s ease-in-out 8 alternate;
+    }
+  }
+  @keyframes mc-step {
+    25% {
+      rotate: 17deg;
+    }
+    75% {
+      rotate: -17deg;
+    }
+  }
+  @keyframes mc-wag {
+    from {
+      rotate: -13deg;
+    }
+    to {
+      rotate: 15deg;
+    }
+  }
+}

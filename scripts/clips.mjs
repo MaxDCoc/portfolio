@@ -4,7 +4,7 @@
  * A clip is either a running project (`url` and `play`, with the actions of the recorder's stage) or
  * a `film`: a screen recording in the folder FILMS, cut in shots, with a camera that moves over it.
  */
-import { connect } from 'node:net'
+import { connect, createServer } from 'node:net'
 import { once } from 'node:events'
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -144,6 +144,37 @@ async function lockitServer(page) {
     const answer = answers[`${method} ${url.pathname.replace('/api', '')}`]
     return route.fulfill({ status: answer ? 200 : 404, headers, json: answer ? { data: answer(url.searchParams) } : { error: { message: 'Not in the demo' } } })
   })
+}
+
+/**
+ * The signal of a phone: a tunnel to the running project that can be cut, as in the project's own tests.
+ * Cutting it also leaves the workers of the page without a network, which `setOffline` alone does not.
+ */
+const SIGNAL = 10001
+const signal = {
+  plugs: new Set(),
+  on: () =>
+    new Promise((ready, fail) => {
+      signal.server = createServer((phone) => {
+        const server = connect(10000, '127.0.0.1')
+        for (const end of [phone, server]) {
+          signal.plugs.add(end)
+          end.on('error', () => {})
+          end.on('close', () => {
+            signal.plugs.delete(end)
+            phone.destroy()
+            server.destroy()
+          })
+        }
+        phone.pipe(server).pipe(phone)
+      })
+      signal.server.once('error', fail).listen(SIGNAL, '127.0.0.1', ready)
+    }),
+  off() {
+    const closed = new Promise((done) => signal.server.close(done))
+    for (const plug of signal.plugs) plug.destroy()
+    return closed
+  },
 }
 
 export const CLIPS = {
@@ -754,6 +785,163 @@ export const CLIPS = {
       await s.move(button('La que más interés cobra'), 0.4)
       await s.click()
       await s.hold(2)
+    },
+  },
+
+  // Michicho in its own test mode, with made-up animals and a folder of data apart from the real one:
+  //   MICHICHO_DATOS=.datos/video MODO_DEMO=1 npx next start -p 3100
+  // Every take starts the examples over, so the last transfer to Canela is waiting again.
+  michicho: {
+    url: 'http://localhost:3100/animales',
+    // Almost square, like the space of its card: the amounts are on the right.
+    viewport: { width: 520, height: 500 },
+    // Its header and its bottom menu stay fixed: the note under the clip says that the data is made up.
+    skip: 68,
+    below: 80,
+    locale: 'es-AR',
+    scheme: 'light',
+    async before(page) {
+      await page.goto('http://localhost:3100/demo')
+      await page.getByRole('button', { name: 'Volver a empezar' }).click()
+      await page.getByText('Preparando los ejemplos').waitFor()
+      await page.getByRole('button', { name: 'Volver a empezar' }).waitFor()
+      await page.goto('http://localhost:3100/demo?volver=/panel/aportes')
+      await page.locator('li', { hasText: 'Veterinaria El Ceibo' }).getByRole('button', { name: 'Entrar' }).first().click()
+      await page.waitForURL('**/panel/aportes')
+    },
+    async play(s) {
+      const see = async (path, y) => {
+        await s.page.goto(`http://localhost:3100${path}`, { waitUntil: 'networkidle' })
+        // The page shows its parts as they arrive, with timers: until they run it is short and cannot scroll.
+        await s.page.clock.runFor(1500)
+        await s.dress()
+        // On the way down the photos load and push the rest, so the place is looked for again.
+        for (let i = 0; i < 4; i++) {
+          await s.jump(typeof y === 'string' ? (await s.top(y)) - 68 - 170 : y)
+          await new Promise((r) => setTimeout(r, 350))
+          await s.page.clock.runFor(200)
+        }
+      }
+      const canela = await s.page.evaluate(() => document.querySelector('main a[href^="/animales/canela"]').getAttribute('href'))
+      await see(canela, 116)
+      await s.place({ x: 330, y: 500 })
+      s.roll()
+      await s.hold(1.2)
+      const account = await s.page.evaluate(() => [...document.querySelectorAll('h2')].find((h) => /Su cuenta/.test(h.textContent)).getBoundingClientRect().top + scrollY)
+      await s.scroll(account - 68 - 16, 1.2)
+      await s.hold(1.9)
+      // The vet, who is the one that can say the money arrived.
+      await see('/panel/aportes', 116)
+      const yes = s.page.getByRole('button', { name: 'Sí, llegó' }).first()
+      await s.place({ x: 420, y: 470 })
+      await s.hold(0.7)
+      await s.move(yes, 0.6)
+      await s.hold(0.25)
+      await s.click()
+      await s.until('text=No queda nada por confirmar')
+      await s.hold(1.6)
+      // Back on Canela's page: the walk starts from the beginning of the path and ends at home.
+      await see(canela, '.camino.grande')
+      await s.place({ x: 700, y: 700 })
+      await s.page.evaluate(() => {
+        for (const a of document.getAnimations()) {
+          if (!a.effect?.target?.closest('.camino')) continue
+          a.pause()
+          a.currentTime = 0
+        }
+      })
+      await s.hold(3.6)
+    },
+  },
+  // Edén in its own demo container (`docker run --rm -p 10000:10000 eden-demo`), at the size of a phone. Its
+  // notice that the data is made up is left out of the frame: the note under the video says it.
+  // The app draws the sky of the real hour, and here it is always a quarter to ten at night.
+  eden: {
+    url: `http://127.0.0.1:${SIGNAL}/app`,
+    viewport: { width: 390, height: 590 },
+    locale: 'es-AR',
+    scheme: 'light',
+    touch: true,
+    crf: 27,
+    async before(page) {
+      await signal.on()
+      await page.context().addInitScript(() => {
+        const { get } = Object.getOwnPropertyDescriptor(Intl.DateTimeFormat.prototype, 'format')
+        Object.defineProperty(Intl.DateTimeFormat.prototype, 'format', {
+          get() {
+            const { locale, minute } = this.resolvedOptions()
+            return locale === 'en-GB' && minute ? () => '21:45' : get.call(this)
+          },
+        })
+      })
+      await page.goto(`http://127.0.0.1:${SIGNAL}/ingresar`)
+      await page.getByRole('button', { name: 'Responsable del centro' }).click()
+      for (const step of ['Elegí un PIN', 'Repetilo']) {
+        await page.getByRole('heading', { name: step }).waitFor()
+        await page.keyboard.type('284917', { delay: 20 })
+      }
+      await page.locator('.marco').waitFor({ timeout: 40_000 })
+      await page.evaluate(() => navigator.serviceWorker.ready.then(() => null))
+    },
+    async play(s) {
+      const press = (name, exact = false) => s.page.getByRole('button', { name, exact }).last()
+      const write = async (text) => {
+        for (const letter of text) {
+          await s.page.keyboard.type(letter)
+          await s.hold(2 / 30)
+        }
+      }
+      await s.page.addStyleTag({ content: '.aviso-demo{display:none!important}' })
+      await s.until('text=/^Hola/')
+      await s.page.keyboard.type('284917', { delay: 20 })
+      await s.until('.hoy-escena .envio-al_dia')
+      await s.hold(3)
+      await s.place({ x: 195, y: -80 })
+      s.roll()
+      await s.hold(0.9)
+      await signal.off()
+      await s.page.context().setOffline(true)
+      await s.until('.hoy-escena .envio-sin_senial')
+      await s.hold(1.4)
+      // A family comes in while there is no signal.
+      await s.tap({ x: 195, y: 540 })
+      await s.until('text=¿A quién registrás?')
+      await s.hold(0.4)
+      await s.tap(s.page.getByLabel('Apellido o DNI'))
+      await write('Ojeda')
+      await s.hold(0.3)
+      await s.tap(press('No es ninguna, registrar'))
+      const sheet = s.page.getByRole('dialog', { name: 'Datos de la persona' })
+      await sheet.getByLabel('Nombre').waitFor()
+      await s.hold(0.35)
+      await s.tap(sheet.getByLabel('Nombre'))
+      await write('Rosa')
+      await s.tap(sheet.getByLabel('Edad'))
+      await write('34')
+      await s.tap(sheet.getByRole('button', { name: 'Guardar y agregar otra', exact: true }))
+      // Her daughter goes in off camera.
+      await s.page.clock.runFor(600)
+      await sheet.getByLabel('Nombre').fill('Uma')
+      await sheet.getByLabel('Edad').fill('5')
+      await sheet.getByRole('button', { name: 'Guardar', exact: true }).click()
+      await s.hold(0.6)
+      await s.tap(press(/^Seguir con/))
+      await s.hold(0.4)
+      await s.tap(press(/elegir dónde duermen/i))
+      await s.hold(0.9)
+      await s.tap(press(/^Registrar (en|sin plaza)/))
+      await s.until('text=/ya está registrada/')
+      await s.hold(1.2)
+      await s.tap(s.page.getByText('Volver a Hoy', { exact: true }))
+      await s.until('.hoy-escena .envio-sin_senial')
+      await s.hold(1.5)
+      await signal.on()
+      await s.page.context().setOffline(false)
+      await s.until('.hoy-escena :is(.envio-enviando, .envio-al_dia)')
+      await s.hold(0.9)
+      await s.until('.hoy-escena .envio-al_dia')
+      await s.hold(1.8)
+      await signal.off()
     },
   },
 }

@@ -13,6 +13,8 @@ const PLATES: Record<string, Plate> = {
   crowdwisdom: { bg: '#0f1713', fg: '#e9f3ed', tone: 'dark' },
   climax: { bg: '#071a33', fg: '#e8f3ff', tone: 'dark' },
   cheprecio: { bg: '#8dbde6', fg: '#14215c', tone: 'light' },
+  michicho: { bg: '#cbe4f7', fg: '#1c2747', tone: 'light' },
+  eden: { bg: '#2d304e', fg: '#eef0fb', tone: 'dark' },
   eike: { bg: '#3d2a8c', fg: '#f2effc', tone: 'dark' },
   'cuentas-claras': { bg: '#0e6e50', fg: '#f1f8f4', tone: 'dark' },
   faro: { bg: '#0b1622', fg: '#e6eef7', tone: 'dark' },

@@ -35,19 +35,21 @@ describe('projects', () => {
     expect(new Set(PROJECT_SLUGS).size).toBe(PROJECT_SLUGS.length)
   })
 
-  it('features eleven projects in the grid order, each with metrics', () => {
+  it('features thirteen projects in the grid order, each with metrics', () => {
     expect(FEATURED.map((p) => p.slug)).toEqual([
       'susi',
       'faro',
       'cheprecio',
       'climax',
-      'dataleak',
-      'eike',
+      'michicho',
       'carpincho',
+      'eden',
       'auctions',
-      'deployflow',
+      'dataleak',
       'cuentas-claras',
       'voltcare',
+      'deployflow',
+      'eike',
     ])
     // The flag and the grid say the same, so no project is on both lists or on neither.
     expect(PROJECT_LIST.filter((p) => p.featured).map((p) => p.slug).sort()).toEqual(FEATURED.map((p) => p.slug).sort())
@@ -105,16 +107,18 @@ describe('projects', () => {
     expect(same.sort()).toEqual(
       [
         'bienal', 'carpincho', 'cheprecio', 'climax', 'crowdwisdom', 'cuentas-claras', 'dataleak',
-        'deployflow', 'eike', 'faro', 'flota-ops', 'lockit', 'susi', 'voltcare',
+        'deployflow', 'eden', 'eike', 'faro', 'flota-ops', 'lockit', 'michicho', 'susi', 'voltcare',
       ].sort(),
     )
   })
 
-  it('describes README-sourced projects in a neutral voice, with a link to the repository', () => {
+  it('describes README-sourced projects in a neutral voice, with a link to the repository if it is public', () => {
     const neutral = PROJECT_LIST.filter((p) => p.neutral)
-    expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'cuentas-claras', 'eike', 'faro', 'flota-ops'])
+    expect(neutral.map((p) => p.slug).sort()).toEqual(['carpincho', 'cuentas-claras', 'eden', 'eike', 'faro', 'flota-ops', 'michicho'])
     for (const p of neutral) {
-      expect(p.links.some((link) => link.kind === 'code'), `${p.slug} links to its code`).toBe(true)
+      // Two of them are still private on GitHub: a link there would end in a 404.
+      const open = !['eden', 'michicho'].includes(p.slug)
+      expect(p.links.some((link) => link.kind === 'code'), `${p.slug} links to its code`).toBe(open)
       const copy = [p.context.en, p.role.en, ...p.highlights.en, p.decision?.body.en ?? '', CLIP_NOTES[p.slug]?.note.en ?? ''].join(' ')
       expect(/\b(I|we|my|our)\b/.test(copy), `${p.slug} uses a first-person claim`).toBe(false)
     }

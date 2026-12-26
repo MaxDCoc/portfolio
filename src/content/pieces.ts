@@ -529,6 +529,77 @@ export const EIKE = {
   people: ['Rosa Giménez', 'Juan Pérez', 'Marta Gómez', 'Pedro Sosa', 'Elena Paz', 'Luisa Acosta', 'Raúl Díaz', 'Nora Luna'],
 }
 
+/** Michicho's bill for Canela, the example dog of its demo, from src/dominio/cuenta.ts. */
+export const MICHICHO = {
+  instruction: l(
+    'Help Canela, and then answer as the vet: the dog only walks when the money really arrived. It is an example.',
+    'Ayudá a Canela y después contestá como la veterinaria: la perra camina solo cuando la plata llegó de verdad. Es un ejemplo.',
+  ),
+  bill: l('Her bill at the vet', 'Su cuenta en la veterinaria'),
+  expenses: [
+    { label: l('Leg surgery', 'Operación de la pata'), amount: 280_000 },
+    { label: l('Three nights in care', 'Internación de 3 días'), amount: 90_000 },
+  ],
+  stamp: l('Confirmed by the vet', 'Confirmado por la veterinaria'),
+  owed: l('Confirmed debt', 'Deuda confirmada'),
+  paid: l('Already paid', 'Ya se pagó'),
+  left: l('Still needed', 'Falta'),
+  waiting: l('{x} sent that the vet has not confirmed yet.', 'Hay {x} transferidos que la veterinaria todavía no confirmó.'),
+  amount: l('How much I transfer to the vet', 'Cuánto le transfiero a la veterinaria'),
+  tell: l('I sent {x}', 'Ya transferí {x}'),
+  enough: l('What is waiting is already enough.', 'Con lo que está por confirmar ya alcanza.'),
+  desk: l('What the vet sees', 'Lo que ve la veterinaria'),
+  check: l('Look for it in the account and confirm it. Only then it counts.', 'Fijate en la cuenta si llegó y confirmala. Recién ahí cuenta.'),
+  yes: l('Yes, it arrived', 'Sí, llegó'),
+  no: l('I cannot find it', 'No la encuentro'),
+  nothing: l('Nothing left to confirm.', 'No queda nada por confirmar.'),
+  states: { confirmed: l('Arrived', 'Llegó'), rejected: l('Not found', 'No se encontró') },
+  home: l('She made it! Her debt is covered.', '¡Llegó! Su deuda está cubierta.'),
+  progress: l('{n}% of the debt is covered', 'Está cubierto el {n}% de la deuda'),
+}
+
+/** Edén's shelter on a small scale. The families are made up. */
+export const EDEN = {
+  instruction: l(
+    'Let the families in, cut the signal and let in one more. When it comes back, two phones have given away the same tent.',
+    'Hacé entrar a las familias, cortá la señal y hacé entrar a una más. Cuando vuelve, dos celulares dieron la misma carpa.',
+  ),
+  phone: l('Your phone', 'Tu celular'),
+  people: l('people staying', 'personas alojadas'),
+  free: l('places left', 'plazas libres'),
+  tent: l('Tent {n}', 'Carpa {n}'),
+  taken: l('{used} of {places}', '{used} de {places}'),
+  arrive: l('A family arrives', 'Llega una familia'),
+  next: l('{name}, {n} people', '{name}, {n} personas'),
+  nobody: l('Everyone is in', 'Ya entraron todas'),
+  cut: l('Cut the signal', 'Cortar la señal'),
+  restore: l('Bring the signal back', 'Que vuelva la señal'),
+  canoe: {
+    moored: l('All sent', 'Todo enviado'),
+    rowing: l('Sending', 'Enviando'),
+    anchored: l('No signal', 'Sin señal'),
+  },
+  detail: {
+    moored: l('The other phones can see it.', 'Lo ven los demás celulares.'),
+    rowing: l('Changes on their way: {n}', 'Cargas en camino: {n}'),
+    anchored: l('Changes kept on this phone: {n}', 'Cargas guardadas en este celular: {n}'),
+    free: l('You can go on all the same.', 'Podés cargar igual.'),
+  },
+  clash: l('The {name} family was left without a place: {tent} was taken from another phone.', 'La familia {name} quedó sin plaza: {tent} se ocupó desde otro celular.'),
+  find: l('Find them another tent', 'Buscarle otra carpa'),
+  none: l('There is no tent left where they all fit.', 'No queda una carpa donde entren todos.'),
+  other: l('The other phone', 'El otro celular'),
+  noTent: l('no place', 'sin plaza'),
+  day: l('What today takes', 'Lo que hace falta hoy'),
+  needs: {
+    plates: l('plates of food', 'platos de comida'),
+    drinking: l('litres to drink', 'litros para tomar'),
+    washing: l('litres to wash and cook', 'litros para higiene y cocina'),
+    nappies: l('nappies', 'pañales'),
+    petFood: l('kilos of pet food', 'kilos de alimento para mascotas'),
+  },
+}
+
 /** Cuentas claras' plan, from src/servicios/deudas/plan.py. The debts are the ones of its demo mode. */
 export const CUENTAS_CLARAS = {
   instruction: l(
@@ -698,6 +769,8 @@ export const PIECES_COPY = {
   dataleak: DATALEAK,
   climax: CLIMAX,
   cheprecio: CHEPRECIO,
+  michicho: MICHICHO,
+  eden: EDEN,
   eike: EIKE,
   'cuentas-claras': CUENTAS_CLARAS,
   'la-fabiana': LA_FABIANA,

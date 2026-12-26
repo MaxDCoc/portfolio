@@ -45,6 +45,20 @@ export const CLIP_NOTES: Partial<Record<ProjectSlug, ClipNote>> = {
       'La app real con precios reales, del 24 de diciembre de 2026: un lavarropas, cuánto sale en cada comercio y cuánto termina costando por año de uso.',
     ),
   },
+  michicho: {
+    size: [520, 500],
+    note: l(
+      'The real app in its test mode: the vet confirms the last transfer and Canela gets home, with her debt covered. The animals, the people and the bill are made up.',
+      'La app real en su modo de prueba: la veterinaria confirma el último aporte y Canela llega a su cucha, con la deuda cubierta. Los animales, las personas y la cuenta son inventados.',
+    ),
+  },
+  eden: {
+    size: [390, 590],
+    note: l(
+      'The real app with made-up data: a family is registered with no signal, and the change goes out by canoe when it is back. The cut was staged for the video, and the sky was set to night.',
+      'La app real con datos inventados: una familia se registra sin señal y el cambio sale en canoa cuando la señal vuelve. El corte se hizo a propósito para el video, con el cielo puesto de noche.',
+    ),
+  },
   eike: {
     size: [640, 500],
     note: l(

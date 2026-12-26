@@ -41,6 +41,17 @@ export const MINI_COPY = {
     expensive: l('Expensive', 'Caro'),
     verdict: l('It is fine', 'Está bien'),
   },
+  /** Canela is the example dog of the project: what she owes goes down with each transfer the vet confirms. */
+  michicho: {
+    owes: l('Canela still needs', 'A Canela le faltan'),
+    left: [l('$225,000', '$225.000'), l('$130,000', '$130.000'), l('$0', '$0')],
+    stamp: l('It arrived', 'Sí, llegó'),
+  },
+  /** Made-up families, one tent after the other: how many people sleep on the island. */
+  eden: {
+    people: [4, 7, 11, 13, 18],
+    label: l('people sleep here tonight', 'personas duermen acá esta noche'),
+  },
   /** Numbers of a made-up morning: the list goes on while there is no internet. */
   eike: {
     serving: l('Now on number', 'Van por el número'),

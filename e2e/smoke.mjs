@@ -95,10 +95,10 @@ const scrollTop = (page, selector) =>
   const tabs = await page.locator('#toolbox [role="tab"]').count()
   check('toolbox: every group is visible', groups >= 9 && tabs === 0, `groups=${groups} tabs=${tabs}`)
 
-  // The featured grid: eleven cards in the order of the design, each one a link to its case.
+  // The featured grid: thirteen cards in the order of the design, each one a link to its case.
   const featured = await page.evaluate(() => [...document.querySelectorAll('.feat a')].map((a) => new URL(a.href).pathname))
-  const order = ['susi', 'faro', 'cheprecio', 'climax', 'dataleak', 'eike', 'carpincho', 'auctions', 'deployflow', 'cuentas-claras', 'voltcare']
-  check('work: eleven featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
+  const order = ['susi', 'faro', 'cheprecio', 'climax', 'michicho', 'carpincho', 'eden', 'auctions', 'dataleak', 'cuentas-claras', 'voltcare', 'deployflow', 'eike']
+  check('work: thirteen featured cards in order', featured.join() === order.map((s) => `/work/${s}`).join(), featured.join(','))
 
   // doors can be opened without a mouse (dev server exposes the scene)
   await page.evaluate(() => {
@@ -251,7 +251,7 @@ const scrollTop = (page, selector) =>
     const running = document.getAnimations().filter((a) => a.effect?.target?.closest?.('.mini')).length
     return { count: all.length, empty: all.filter((m) => m.getBoundingClientRect().height < 40).length, running }
   })
-  check('reduced motion: minis show their final frame', minis.count === 11 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
+  check('reduced motion: minis show their final frame', minis.count === 13 && minis.empty === 0 && minis.running === 0, JSON.stringify(minis))
   await page.screenshot({ path: 'e2e/out/home-reduced-motion.png' })
   check('reduced motion: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
   await context.close()
@@ -277,7 +277,7 @@ const scrollTop = (page, selector) =>
 // ---------------------------------------------------------------- interactive pieces
 // Mirrors FEATURED_ORDER in src/content/projects.ts, plus LockIT!, which has its own chapter, and
 // the two of the index that have a piece.
-const PIECE_CASES = ['susi', 'faro', 'cheprecio', 'climax', 'dataleak', 'eike', 'carpincho', 'auctions', 'deployflow', 'cuentas-claras', 'voltcare', 'lockit', 'crowdwisdom', 'la-fabiana']
+const PIECE_CASES = ['susi', 'faro', 'cheprecio', 'climax', 'michicho', 'carpincho', 'eden', 'auctions', 'dataleak', 'cuentas-claras', 'voltcare', 'deployflow', 'eike', 'lockit', 'crowdwisdom', 'la-fabiana']
 {
   const missing = []
   const noisy = []
@@ -320,7 +320,62 @@ const PIECE_CASES = ['susi', 'faro', 'cheprecio', 'climax', 'dataleak', 'eike', 
   await context.close()
 }
 
-// The three pieces of December: a queue without internet, a plan for the debts and what a product costs per year.
+// The pieces of December: a dog that walks when the vet confirms, a shelter where two phones clash, a queue
+// without internet, a plan for the debts and what a product costs per year.
+{
+  const { page, context, errors } = await open('/es/work/michicho')
+  await page.waitForSelector('.mc')
+  const press = (name) => page.locator('.mc').getByRole('button', { name, exact: true }).first().click()
+  const left = async () => (await page.locator('.mc__totals [data-left] dd').innerText()).trim()
+  const at = () => page.locator('.mc__walker').evaluate((el) => el.style.getPropertyValue('--p'))
+  const start = { left: await left(), at: await at() }
+  await press('Ya transferí $75.000')
+  const sent = { left: await left(), at: await at(), waiting: await page.locator('.mc__waiting').innerText() }
+  await press('No la encuentro')
+  const lost = { left: await left(), at: await at() }
+  await press('$125.000')
+  await press('Ya transferí $125.000')
+  await press('Ya transferí $100.000')
+  const enough = await page.locator('.mc__send').isDisabled()
+  await press('Sí, llegó')
+  await press('Sí, llegó')
+  const home = { left: await left(), at: await at(), text: (await page.locator('.mc__left').innerText()).trim() }
+  check(
+    'michicho: the dog only walks when the vet confirms the money',
+    start.left === '$225.000' && start.at === '0.39' && sent.left === start.left && sent.at === start.at && sent.waiting.includes('$75.000') &&
+      lost.left === start.left && enough && home.left === '$0' && home.at === '1' && /^¡Llegó!/.test(home.text) && errors.length === 0,
+    JSON.stringify({ start, sent, lost, enough, home }),
+  )
+  await context.close()
+}
+{
+  const { page, context, errors } = await open('/es/work/eden')
+  await page.waitForSelector('.ed')
+  const press = (name) => page.locator('.ed').getByRole('button', { name }).click()
+  const state = (value) => page.waitForSelector(`.ed__canoe[data-state="${value}"]`, { timeout: 6000 })
+  const families = () => page.locator('.ed__families li').evaluateAll((all) => all.map((li) => [...li.children].map((c) => c.textContent).join(' ')))
+  await press(/Llega una familia/)
+  await state('moored')
+  const first = await families()
+  await press('Cortar la señal')
+  await press(/Llega una familia/)
+  const cut = { seen: await families(), canoe: (await page.locator('.ed__canoe p').innerText()).replace(/\s+/g, ' ') }
+  await press('Que vuelva la señal')
+  await state('moored')
+  const notice = (await page.locator('.ed__notice p').innerText()).trim()
+  const back = await families()
+  await press('Buscarle otra carpa')
+  await state('moored')
+  const found = (await families()).find((f) => f.startsWith('Gauna'))
+  check(
+    'eden: a family that loses its tent to another phone stays registered and gets another one',
+    first.join() === 'Aquino 3 Carpa 2,Ojeda 4 Carpa 1' && cut.seen.includes('Paredes 4 Carpa 5') && !cut.seen.some((f) => f.startsWith('Gauna')) &&
+      cut.canoe === 'Sin señal Cargas guardadas en este celular: 1' && notice === 'La familia Gauna quedó sin plaza: Carpa 5 se ocupó desde otro celular.' &&
+      back.includes('Gauna 3 sin plaza') && found === 'Gauna 3 Carpa 4' && errors.length === 0,
+    JSON.stringify({ first, cut, notice, back, found }),
+  )
+  await context.close()
+}
 {
   const { page, context, errors } = await open('/es/work/eike')
   await page.waitForSelector('.ek')
@@ -640,6 +695,10 @@ for (const [label, path, theme] of [
   ['case faro', '/work/faro', 'dark'],
   ['case carpincho', '/work/carpincho', 'light'],
   ['case dataleak', '/work/dataleak', 'dark'],
+  ['case michicho', '/work/michicho', 'dark'],
+  ['case michicho light', '/es/work/michicho', 'light'],
+  ['case eden', '/es/work/eden', 'dark'],
+  ['case eden light', '/work/eden', 'light'],
   ['case eike', '/work/eike', 'light'],
   ['case cuentas claras', '/es/work/cuentas-claras', 'dark'],
   ['case cheprecio', '/work/cheprecio', 'light'],
@@ -705,7 +764,7 @@ for (const [label, path, theme] of [
     await page.waitForTimeout(400)
     const off = await clip(page)
     check('clip: it closes and stops when the mouse leaves', !off.open && off.paused, JSON.stringify(off))
-    await page.locator('.feat__card[data-slug="dataleak"]').focus()
+    await page.locator('.feat__card[data-slug="deployflow"]').focus()
     await page.keyboard.press('Tab')
     check('clip: the keyboard opens it too', await opened(page))
     check('clip: no console errors', errors.length === 0, errors.slice(0, 2).join(' | '))
@@ -746,7 +805,7 @@ for (const [label, path, theme] of [
     })
   const show = (page, q) => page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), q)
 
-  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho', 'dataleak', 'deployflow', 'cheprecio', 'eike', 'cuentas-claras']) {
+  for (const slug of ['lockit', 'la-fabiana', 'voltcare', 'climax', 'auctions', 'susi', 'faro', 'carpincho', 'dataleak', 'deployflow', 'cheprecio', 'michicho', 'eden', 'eike', 'cuentas-claras']) {
     const { page, context, errors } = await open(`/work/${slug}`)
     await show(page, '.clip')
     await page.waitForTimeout(2500)

@@ -2,8 +2,9 @@
 
 Software Engineer. Bilingual (EN default, ES at `/es/`), light and dark themes.
 The home page opens with the person (hero, then About), then the final degree project (LockIT!, with the live 3D locker), then the rest of the work.
-Eleven featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
-piece that replays something true about the project (a queue, a Redis-compatible CLI, a SQL agent, a price check).
+Thirteen featured projects sit in an asymmetric grid with live previews, and every case study opens with an interactive
+piece that replays something true about the project (a queue, a Redis-compatible CLI, a SQL agent, a price check,
+a shelter with no signal).
 
 The build writes one HTML file per address (`/es/`, `/work/<slug>`, `/es/work/<slug>`). The app is the same bundle
 everywhere; only the head changes, so a shared link and a crawler see the right title, description and language.
@@ -28,21 +29,21 @@ npm run og         # rebuilds public/og.jpg, the social share image
 Requires Node 20.19 or newer. The browser scripts use the Microsoft Edge that ships with Windows through
 `playwright-core`, so no browser is downloaded.
 
-## Checks that run clean today (25 December 2026)
+## Checks that run clean today (26 December 2026)
 
 - `tsc --noEmit` with `strict`, `noUnusedLocals` and `verbatimModuleSyntax`.
-- 162 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
+- 170 unit tests, including: no em or en dashes in any visible string, identical keys in English and Spanish,
   which project names are translated and which are proper names, the language of a visit to the bare address,
   no part of the locker's panel level with its wall, every LCD line fits 16 columns and the 5x7 font, the final project stays out of the work lists, projects
   described from their README never use the first person, the phone number is never published, and the logic
   each piece replays (Faro's incident state machine, carpincho's commands, the auction close, Climax's next visit, the
-  ChePrecio cost per year, Eike's queue without internet, the Cuentas claras debt plan, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
+  ChePrecio cost per year, Eike's queue without internet, the Cuentas claras debt plan, Michicho's vet bill, Edén's tents and rations, the LockIT! hotspots) and the helpers behind the motion details (the marquee wrap, the
   text scramble, the letter weights near the pointer, the sticker bounds, the count-up and the lit words), and the
   contact form's rules and its function, with Resend replaced by a stub, when a project clip plays, how much it weighs and that it has a still and a
   note, whose turn it is to repeat its preview, that everything that waits to be on the screen goes by the latest notice, where the squirrel of the contact form looks, the order of the hero photos
   and of the piles of event photos, and that every photo exists and is described in both languages.
-- 176 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
-  final project gets close, the orange LockIT! button within reach all along its chapter, the eleven featured cards in order, the two animations that live in their own page, every toolbox group visible, the HTML served for each
+- 184 end-to-end checks against the production build: navigation in page order, the 3D scene loading only when the
+  final project gets close, the orange LockIT! button within reach all along its chapter, the thirteen featured cards in order, the two animations that live in their own page, every toolbox group visible, the HTML served for each
   address, theme and language switching (no text or label stays in the language before), the command palette, 404, reduced motion, print, every case rendering its
   piece, a piece that keeps its state through a language switch, no horizontal scroll on a phone (every featured
   case at 375 px), the contact form on a desktop and on a phone (errors, failures, the door that shuts when a message

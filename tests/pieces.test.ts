@@ -4,6 +4,8 @@ import { createStore, run } from '../src/pieces/logic/carpincho'
 import { INTERVAL_MONTHS, daysUntil, nextService, toContact, urgency } from '../src/pieces/logic/climax'
 import { costPerUse, levelOf, positionOf } from '../src/pieces/logic/cheprecio'
 import { DEMO_DEBTS, minimums, onlyMinimums, plan } from '../src/pieces/logic/debts'
+import { balance, settle } from '../src/pieces/logic/vetbill'
+import { needs, register, room, suggest, type Family } from '../src/pieces/logic/shelter'
 import { add, appNumbers, apply, callNext, nextFree, openDay, type Op } from '../src/pieces/logic/queue'
 import { hotspotVisible } from '../src/lib/hotspot'
 import { bid, open, tick } from '../src/pieces/logic/auction'
@@ -301,6 +303,72 @@ describe('eike: a list that never repeats a number', () => {
     d = apply(d, add(d, 'Rosa', 'a')!)
     d = apply(d, add(d, 'Marta', 'b')!)
     expect(add(d, 'Pedro', 'c')).toBeNull()
+  })
+})
+
+describe('michicho: a debt only goes down when the vet says the money arrived', () => {
+  const bill = [90_000, 280_000]
+
+  it('does not count what nobody has confirmed yet', () => {
+    const b = balance(bill, [
+      { id: 1, amount: 145_000, state: 'confirmed' },
+      { id: 2, amount: 95_000, state: 'pending' },
+    ])
+    expect(b).toEqual({ owed: 370_000, paid: 145_000, left: 225_000, waiting: 95_000, percent: 39, covered: false })
+  })
+
+  it('leaves out a transfer the vet did not find', () => {
+    expect(balance(bill, [{ id: 1, amount: 95_000, state: 'rejected' }])).toMatchObject({ paid: 0, left: 370_000, waiting: 0, percent: 0 })
+  })
+
+  it('never shows 100% while something is still owed', () => {
+    expect(balance(bill, [{ id: 1, amount: 369_999, state: 'confirmed' }])).toMatchObject({ percent: 99, covered: false })
+    expect(balance(bill, [{ id: 1, amount: 400_000, state: 'confirmed' }])).toMatchObject({ percent: 100, left: 0, covered: true })
+  })
+
+  it('settles each transfer once, even if the vet taps twice', () => {
+    const once = settle([{ id: 1, amount: 50_000, state: 'pending' }], 1, true)
+    expect(once[0].state).toBe('confirmed')
+    expect(settle(once, 1, false)).toEqual(once)
+  })
+})
+
+describe('eden: places, needs and two phones that clash', () => {
+  const tents = [
+    { id: 1, places: 4 },
+    { id: 2, places: 3 },
+    { id: 3, places: 6 },
+  ]
+  const family = (id: string, adults: number, more: Partial<Family> = {}): Family => ({
+    id, name: id, adults, children: 0, babies: 0, dogs: 0, cats: 0, ...more,
+  })
+
+  it('offers the tent with the tightest fit, and none if the family does not fit whole', () => {
+    expect(suggest([], tents, 2)).toBe(2)
+    expect(suggest([], tents, 4)).toBe(1)
+    expect(suggest([], tents, 5)).toBe(3)
+    expect(suggest([{ family: family('a', 2), tent: 3 }], tents, 5)).toBeNull()
+  })
+
+  it('works out what a day takes from who is there', () => {
+    const camp = [
+      { family: family('a', 2, { children: 1, babies: 1, dogs: 1, cats: 1 }), tent: 1 },
+      { family: family('b', 1), tent: null },
+    ]
+    expect(needs(camp)).toEqual({ people: 5, drinking: 15, washing: 60, plates: 16, nappies: 6, petFood: 0.36 })
+  })
+
+  it('keeps a family that lost its place: it stays registered, without a tent', () => {
+    const server = register([], tents, { family: family('Acuña', 3), tent: 2 })
+    const late = register(server, tents, { family: family('Ojeda', 3), tent: 2 })
+    expect(late).toHaveLength(2)
+    expect(late[1]).toMatchObject({ family: { id: 'Ojeda' }, tent: null })
+    expect(room(late, tents).find((t) => t.id === 2)).toMatchObject({ used: 3, free: 0 })
+  })
+
+  it('registers the same family once, and moves it if it gets a tent later', () => {
+    const first = register([], tents, { family: family('Ojeda', 3), tent: null })
+    expect(register(first, tents, { family: family('Ojeda', 3), tent: 1 })).toEqual([{ family: family('Ojeda', 3), tent: 1 }])
   })
 })
 

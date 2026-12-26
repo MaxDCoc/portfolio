@@ -3,6 +3,8 @@ import { Gavel } from '@phosphor-icons/react'
 import type { ProjectSlug } from '../../content/slugs'
 import { MINI_COPY as C } from '../../content/minis'
 import { useI18n } from '../../lib/i18n'
+import { Canoe, Island, Tent, TENT_X } from '../art/Eden'
+import { Dog, Doghouse } from '../art/Michicho'
 import './minis.css'
 
 /*
@@ -136,6 +138,68 @@ function ChePrecio() {
         </p>
       </div>
       <p className="mini__verdict">{pick(c.verdict)}</p>
+    </div>
+  )
+}
+
+/** Michicho: the vet stamps each transfer, what is left goes down and the dog gets closer to its house. */
+function Michicho() {
+  const { pick } = useI18n()
+  const c = C.michicho
+  return (
+    <div className="mini mini--michicho">
+      <span className="mini__sky" />
+      <p className="mini__owes">
+        <span>{pick(c.owes)}</span>
+        <span className="mini__left">
+          <span className="mini__fall">
+            {c.left.map((v) => (
+              <span key={v.en}>{pick(v)}</span>
+            ))}
+          </span>
+        </span>
+        <span className="mini__stamp">{pick(c.stamp)}</span>
+      </p>
+      <div className="mini__meadow">
+        <svg className="mini__hills" viewBox="0 0 400 120" preserveAspectRatio="none">
+          <path d="M0 120C50 72 140 24 232 24s118 20 168 10v86z" fill="#a9dcbb" />
+          <path d="M0 120C50 88 150 70 250 72s110 12 150 6v42z" fill="#8fd3a8" />
+        </svg>
+        <span className="mini__path" />
+        <Doghouse className="mini__house" />
+        <span className="mini__walker">
+          <Dog className="mini__dog" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/** Edén: night on the island. The tents light up one by one as the families come in. */
+function Eden() {
+  const { pick } = useI18n()
+  const c = C.eden
+  return (
+    <div className="mini mini--eden">
+      <span className="mini__sky" />
+      <p className="mini__sleep">
+        <span className="mini__left">
+          <span className="mini__fall">
+            {c.people.map((n) => (
+              <span key={n}>{n}</span>
+            ))}
+          </span>
+        </span>
+        <span>{pick(c.label)}</span>
+      </p>
+      <div className="mini__isle">
+        <Island>
+          {TENT_X.map((x, i) => (
+            <Tent key={x} x={x} i={i} light={1} style={at(i)} />
+          ))}
+        </Island>
+        <Canoe className="mini__canoe" state="moored" />
+      </div>
     </div>
   )
 }
@@ -295,6 +359,8 @@ const MINIS: Partial<Record<ProjectSlug, ComponentType>> = {
   climax: Climax,
   carpincho: Carpincho,
   cheprecio: ChePrecio,
+  michicho: Michicho,
+  eden: Eden,
   eike: Eike,
   'cuentas-claras': CuentasClaras,
   auctions: Auctions,

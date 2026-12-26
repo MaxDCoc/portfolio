@@ -4,6 +4,8 @@ export const PROJECT_SLUGS = [
   'crowdwisdom',
   'climax',
   'cheprecio',
+  'michicho',
+  'eden',
   'eike',
   'cuentas-claras',
   'susi',
